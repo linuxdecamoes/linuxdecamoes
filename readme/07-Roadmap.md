@@ -35,7 +35,7 @@
 
 | # | Item | Descrição | Complexidade | Dependências |
 |---|------|-----------|:------------:|--------------|
-| 4 | **Acessibilidade** | `focus-visible:` ring nos cartões-click do dashboard | 🟢 Baixa | Nenhuma |
+| 4 | ~~**Acessibilidade**~~ | ~~`focus-visible:` ring nos cartões-click do dashboard~~ — **Concluído 2026-12-09** (anel nos 5 cartões + D8 contraste: tokens `*-text` dos acentos ≥4.5:1) | ~~🟢 Baixa~~ | ✅ |
 | 5 | **ADR-002** | Documentar estratégia de dados do dashboard — Server Components (Next.js) vs FastAPI como fonte de truth | 🟡 Média | Análise de performance e manutenibilidade |
 | 6 | **Breakpoints** | Decidir teto 1920px vs breakpoints explícitos para 2K/4K; impacto no design system e nos componentes shadcn | 🟢 Baixa | Discussão de produto; sem dependências técnicas |
 
@@ -90,7 +90,7 @@ Três correções fundamentais no mesmo dia: (1) tokens OKLCH migrados para `@th
 ### Prioridade Média — Qualidade e documentação
 
 - [ ] **ADR-002 publicado**: estratégia de dados do dashboard documentada e justificada
-- [ ] **Acessibilidade básica**: todos os elementos interativos com `focus-visible` adequado
+- [x] **Acessibilidade básica**: cartões do dashboard com `focus-visible` (anel ring); contraste AA dos acentos como texto (tokens `*-text`, D8)
 - [ ] **Breakpoints definidos**: política de responsive para ecrãs ≥1920px documentada no design system
 
 ### Prioridade Baixa — Refinamento

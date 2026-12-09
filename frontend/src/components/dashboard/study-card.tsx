@@ -9,7 +9,10 @@ type StudyCardProps = {
 
 export function StudyCard({ progress }: StudyCardProps) {
   return (
-    <Link href="/dashboard/study" className="group block h-full">
+    <Link
+      href="/dashboard/study"
+      className="group block h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+    >
       <div className="surface-card">
         <div className="corner-tick corner-tick--tl" />
         <div className="corner-tick corner-tick--br" />

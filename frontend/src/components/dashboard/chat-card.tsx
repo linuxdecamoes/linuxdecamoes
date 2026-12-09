@@ -2,7 +2,10 @@ import Link from "next/link"
 
 export function ChatCard() {
   return (
-    <Link href="/dashboard/chat" className="group block h-full">
+    <Link
+      href="/dashboard/chat"
+      className="group block h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+    >
       <div className="surface-card">
         <div className="corner-tick corner-tick--tl" />
         <div className="corner-tick corner-tick--br" />

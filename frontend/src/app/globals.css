@@ -41,10 +41,13 @@
   --color-card: var(--card);
   --color-coral: var(--coral);
   --color-coral-soft: var(--coral-soft);
+  --color-coral-text: var(--coral-text);
   --color-amber: var(--amber);
   --color-amber-soft: var(--amber-soft);
+  --color-amber-text: var(--amber-text);
   --color-sage: var(--sage);
   --color-sage-soft: var(--sage-soft);
+  --color-sage-text: var(--sage-text);
   --color-terracotta: var(--terracotta);
   --color-peach: var(--peach);
   --color-cream: var(--cream);
@@ -53,6 +56,7 @@
   /* Acento frio para diferenciação de manuais (LPIC-1 Parte 2) */
   --color-iris: var(--iris);
   --color-iris-soft: var(--iris-soft);
+  --color-iris-text: var(--iris-text);
   --color-cta: var(--cta);
   --color-cta-foreground: var(--cta-foreground);
   --shadow-bento: none;
@@ -145,6 +149,13 @@
   --amber-soft: oklch(0.95 0.04 85);
   --sage: oklch(0.72 0.10 150);
   --sage-soft: oklch(0.95 0.03 150);
+  /* Variantes de TEXTO dos acentos (D8): os acentos brutos falham AA como
+     texto sobre card/soft (coral 3.4:1, sage 2.3:1, amber 2.2:1); estes
+     tokens escurecidos cumprem >=4.5:1 nos dois fundos. Os acentos brutos
+     continuam a servir graphics/bordas (não-texto). */
+  --coral-text: oklch(0.45 0.19 40);
+  --amber-text: oklch(0.45 0.15 85);
+  --sage-text: oklch(0.42 0.10 150);
   --terracotta: oklch(0.25 0.03 260);
   --peach: oklch(0.93 0.008 250);
   --cream: oklch(0.97 0.003 250);
@@ -153,6 +164,8 @@
   /* Acento frio (iris) — complementa a paleta azul */
   --iris: oklch(0.55 0.13 265);
   --iris-soft: oklch(0.94 0.04 265);
+  /* Texto de iris sobre iris-soft falhava AA (4.14:1) — variante escurecida. */
+  --iris-text: oklch(0.50 0.13 265);
   /* CTA — botão de destaque dark */
   --cta: oklch(0.13 0.03 260);
   --cta-foreground: oklch(0.99 0 0);

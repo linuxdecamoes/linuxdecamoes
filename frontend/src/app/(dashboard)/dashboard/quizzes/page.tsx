@@ -51,9 +51,9 @@ export default async function QuizzesPage() {
         return (
           <div key={manual.code} className="mb-8">
             <div className="mb-3 flex items-center gap-3">
-              {/* accentClasses (a.badge) usa bg-sage-soft/text-sage, que falha
-                  AA. O código de cor por manual precisa de ser redesenhado por
-                  inteiro — aqui usa-se a superfície neutra do Blueprint. */}
+              {/* Superfície neutra do Blueprint para o código do manual; os
+                  acentos por manual vivem nos badges dos cartões
+                  (accentClasses, variantes *-text acessíveis — D8). */}
               <span className="inline-flex items-center gap-1.5 border border-border bg-muted px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-foreground">
                 <BookOpen className="h-3 w-3" />
                 {manual.code}

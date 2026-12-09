@@ -9,7 +9,10 @@ export function QuizzesCard({ dueCount = 0, totalCount = 0 }: QuizzesCardProps) 
   const pct = totalCount > 0 ? Math.round(((totalCount - dueCount) / totalCount) * 100) : 0
 
   return (
-    <Link href="/dashboard/quizzes" className="group block h-full">
+    <Link
+      href="/dashboard/quizzes"
+      className="group block h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+    >
       <div className="surface-card">
         <div className="corner-tick corner-tick--tl" />
         <div className="corner-tick corner-tick--br" />

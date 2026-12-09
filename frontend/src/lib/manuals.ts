@@ -22,22 +22,24 @@ export const accentClasses: Record<
   Accent,
   { badge: string; soft: string; strong: string; dot: string }
 > = {
+  // Texto usa as variantes *-text (D8): os acentos brutos falham AA como
+  // texto sobre card/soft; dots e fundos soft mantêm o acento bruto (graphics).
   sage: {
-    badge: "bg-sage-soft text-sage",
+    badge: "bg-sage-soft text-sage-text",
     soft: "bg-sage-soft",
-    strong: "text-sage",
+    strong: "text-sage-text",
     dot: "bg-sage",
   },
   coral: {
-    badge: "bg-coral-soft text-coral",
+    badge: "bg-coral-soft text-coral-text",
     soft: "bg-coral-soft",
-    strong: "text-coral",
+    strong: "text-coral-text",
     dot: "bg-coral",
   },
   amber: {
-    badge: "bg-amber-soft text-amber",
+    badge: "bg-amber-soft text-amber-text",
     soft: "bg-amber-soft",
-    strong: "text-amber",
+    strong: "text-amber-text",
     dot: "bg-amber",
   },
   terracotta: {
@@ -47,9 +49,9 @@ export const accentClasses: Record<
     dot: "bg-terracotta",
   },
   iris: {
-    badge: "bg-iris-soft text-iris",
+    badge: "bg-iris-soft text-iris-text",
     soft: "bg-iris-soft",
-    strong: "text-iris",
+    strong: "text-iris-text",
     dot: "bg-iris",
   },
 }
