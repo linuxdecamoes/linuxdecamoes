@@ -35,11 +35,11 @@ function cssVar(name: string, fallback: string): string {
   return value || fallback
 }
 
-/** Constrói o URL do WebSocket a partir do base público ou same-origin (prod). */
-function terminalWsUrl(token: string): string {
-  const base = process.env.NEXT_PUBLIC_API_URL
-  if (base) {
-    const url = new URL(base)
+/** Constrói o URL do WebSocket a partir da base pública (vinda de /api/config)
+ *  ou same-origin em produção (NGINX faz proxy de /api/ → backend). */
+function terminalWsUrl(token: string, apiBaseUrl: string): string {
+  if (apiBaseUrl) {
+    const url = new URL(apiBaseUrl)
     url.protocol = url.protocol === "https:" ? "wss:" : "ws:"
     url.pathname = "/api/terminal/ws"
     url.searchParams.set("token", token)
@@ -47,6 +47,18 @@ function terminalWsUrl(token: string): string {
   }
   const proto = window.location.protocol === "https:" ? "wss:" : "ws:"
   return `${proto}//${window.location.host}/api/terminal/ws?token=${encodeURIComponent(token)}`
+}
+
+/** Base pública da API lida em runtime (o bundle nunca vê NEXT_PUBLIC_*). */
+async function fetchApiBaseUrl(): Promise<string> {
+  try {
+    const res = await fetch("/api/config", { cache: "no-store" })
+    if (!res.ok) return ""
+    const data = (await res.json()) as { apiBaseUrl?: string }
+    return data.apiBaseUrl ?? ""
+  } catch {
+    return ""
+  }
 }
 
 export function TerminalSession() {
@@ -57,6 +69,7 @@ export function TerminalSession() {
   const wsRef = useRef<WebSocket | null>(null)
   const pingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const connectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const [state, setState] = useState<SessionState>("idle")
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -81,6 +94,10 @@ export function TerminalSession() {
 
   /** Encerra temporizadores e a ligação WebSocket atual. */
   const teardown = useCallback(() => {
+    if (connectTimeoutRef.current) {
+      clearTimeout(connectTimeoutRef.current)
+      connectTimeoutRef.current = null
+    }
     if (pingTimerRef.current) {
       clearInterval(pingTimerRef.current)
       pingTimerRef.current = null
@@ -114,7 +131,12 @@ export function TerminalSession() {
 
     let token: string | null = null
     try {
-      token = await getToken()
+      // Timeout defensivo: se o SDK do Clerk pendurar, não deixar o spinner
+      // infinito (o utilizador fica com um erro acionável em vez de ecrã morto).
+      token = await Promise.race([
+        getToken(),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 5_000)),
+      ])
     } catch {
       // Clerk indisponível — segue como não autenticado
     }
@@ -124,11 +146,27 @@ export function TerminalSession() {
       return
     }
 
-    const ws = new WebSocket(terminalWsUrl(token))
+    const apiBaseUrl = await fetchApiBaseUrl()
+    const ws = new WebSocket(terminalWsUrl(token, apiBaseUrl))
     ws.binaryType = "arraybuffer"
     wsRef.current = ws
 
+    // Timeout de handshake: se o servidor não responder, o spinner não fica
+    // infinito (lição de 2026-12-09: upgrade WS num origin sem proxy pendura).
+    connectTimeoutRef.current = setTimeout(() => {
+      if (wsRef.current === ws && ws.readyState !== WebSocket.OPEN) {
+        setErrorMessage(
+          "O terminal não respondeu. Confirma que o backend está a correr e tenta reconectar."
+        )
+        ws.close()
+      }
+    }, 8_000)
+
     ws.onmessage = (event) => {
+      if (connectTimeoutRef.current) {
+        clearTimeout(connectTimeoutRef.current)
+        connectTimeoutRef.current = null
+      }
       if (typeof event.data === "string") {
         let message: { type?: string; message?: string; container?: string }
         try {
@@ -158,6 +196,10 @@ export function TerminalSession() {
     ws.onclose = () => {
       if (wsRef.current !== ws) return // substituída por nova ligação
       wsRef.current = null
+      if (connectTimeoutRef.current) {
+        clearTimeout(connectTimeoutRef.current)
+        connectTimeoutRef.current = null
+      }
       if (pingTimerRef.current) {
         clearInterval(pingTimerRef.current)
         pingTimerRef.current = null
