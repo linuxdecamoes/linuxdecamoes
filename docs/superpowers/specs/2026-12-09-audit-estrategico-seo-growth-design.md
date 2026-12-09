@@ -54,7 +54,7 @@
 ### Riscos (priorizados)
 | # | Risco | Evidência | Prioridade |
 |---|---|---|---|
-| P0 | **Licença:** materiais LPI = CC BY-NC-ND 4.0; o repo MIT + site público distribuem **traduções/adaptações derivadas** (ND proíbe derivados; NC proíbe uso comercial; MIT é incompatível com NC/ND). Risco de DMCA/takedown e de dano de marca. | learning.lpi.org rodapé + lição PT; LICENSE MIT no repo; conteúdo = MDX derivado (vault) | **P0** |
+| ~~P0~~ → **P2** | **Licença do conteúdo — RECLASSIFICADO (2026-12-09):** o dono do projeto declara que leu os manuais LPI e **escreveu o conteúdo originamente**. Spot-check de um tópico (`010/001-1-a-evolucao…mdx` vs lição LPI PT 011.1 v2.0) mostra **expressão original**: reorganização própria (tabelas-resumo, bullets, PT-PT «planeia/ficheiros/eletrónica»), sem correspondência verbatim com o texto LPI (PT-BR). Factos, sílabo e estrutura de objetivos não são expressão protegida. Risco residual: expressão copiada não amostrada noutros tópicos → **varrimento de similaridade one-off dos 114 tópicos vs LPI PT/EN recomendado** (diff ao nível de frase). Copy do site corrigida no mesmo dia: alegações de proveniência removidas, disclaimer de independência adicionado, referências nominais aos exames mantidas (uso nominativo + SEO). | spot-check MDX vs learning.lpi.org PT 011.1; commits de copy 2026-12-09 | P2 |
 | P0 | **Exactidão vs exame:** conteúdo 010 baseado em v1.6; exame actual 2.0 → utilizadores preparam-se para objectives desactualizados; confiança destruída em reviews/comunidades. | tabela de traduções LPI (2.0 NEW) vs chunks RAG (numeração 1.6) | **P0** (conteúdo), P1 (comm) |
 | P1 | Marca incoerente («Kubernetes» no site vs produto sandbox Linux) confunde posicionamento e norma interna. | homepage/rodapé ao vivo | P1 |
 | P1 | Sem dados: sem GSC/analytics → qualquer estratégia de growth é às cegas. | não há verifies de GSC/GA4 no repo/docs | P1 |
@@ -159,7 +159,7 @@
 ### P0 — risco existencial
 | Item | Impacte | Esforço | Dependências | Critério de conclusão |
 |---|---|---|---|---|
-| **D1. Estratégia de licença do conteúdo LPI** (decisão + contacto LPI) | Existencial | M (pessoal) | Decisão do dono do projeto | Escrito e aceite: (a) pedido de licença/parceria à LPI (contact + publishing partners), (b) OU reestruturação: retirar MDX derivados do repo público, manter conteúdo original MIT (comandos, guias, quizzes, labs) + links oficiais LPI, (c) OU servir conteúdo derivado sob termos compatíveis com CC BY-NC-ND (attribution + NC + no-derivatives) e remover do escopo MIT — com aviso legal visível. **Sem prova de conformidade, tratar como não-conforme.** |
+| **D1. Declarar autoria + disclaimer (copy do site actualizada 2026-12-09); varrimento de similaridade one-off dos 114 tópicos vs LPI PT/EN; carta opcional à LPI** | Alto (segurança jurídica) | M | — | Copy sem alegações de proveniência + disclaimer visível (feito); script de similaridade executado com relatório guardado em `docs/`; sem correspondências verbatim relevantes |
 | **D2. Alinhar 010 ao Linux Essentials 2.0 (010-200)** | Alto (confiança/SEO) | L | D1 (licença permite reescrita?) | Mapa objetivo-a-objetivo 1.6→2.0 publicado; tópicos 011–015 reescritos ou marcados «v1.6 (legado)» com aviso; quizzes regenerados para 2.0 |
 | **D3. Colocar 050 Open Source Essentials + planeamento LPIC-2 (201/202 v4.5)** | Médio | M | D1 | Cobertura declarada no roadmap público + primeiro tópico 050 publicado |
 
