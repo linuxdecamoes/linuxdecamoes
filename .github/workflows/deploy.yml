@@ -85,45 +85,47 @@ jobs:
             fi
 
             echo "▶ Diagnostico do reverse proxy (quem escuta em 80/443)..."
+            echo "  utilizador: $(whoami) (uid $(id -u))"
             (ss -tlnp 2>/dev/null || netstat -tlnp 2>/dev/null) | head -n 25
             for prog in nginx caddy traefik haproxy; do
               if command -v $prog >/dev/null 2>&1; then echo "  presente: $prog"; fi
             done
-            if command -v nginx >/dev/null 2>&1; then
-              echo "  --- nginx -T (localizacoes/proxy) ---"
-              nginx -T 2>/dev/null | grep -n "configuration file\|server_name\|location\|proxy_pass\|listen" | head -n 60
-              echo "  --- ficheiros de config (sites-enabled + conf.d) ---"
-              ls -la /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null
-              for f in /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*; do
-                [ -f "$f" ] || continue
-                echo "== $f"
-                cat "$f"
-              done
-            fi
-
             echo "▶ NGINX: diagnostico do location /api/..."
-            NGINX_CONF=$(grep -rl "location /api/" /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ /etc/nginx/nginx.conf 2>/dev/null | head -n 1 || true)
+            # sites-enabled contém symlinks para sites-available: grep -r NÃO
+            # os segue, daí a deteção por glob explícito.
+            NGINX_CONF=""
+            for f in /etc/nginx/sites-enabled/* /etc/nginx/conf.d/* /etc/nginx/nginx.conf; do
+              [ -f "$f" ] || continue
+              if grep -q "location /api/" "$f"; then NGINX_CONF="$f"; break; fi
+            done
+            # Escrita em /etc/nginx e reload exigem root; sudo -n se aplicável.
+            SUDO=""
+            if [ "$(id -u)" != "0" ] && command -v sudo >/dev/null 2>&1; then SUDO="sudo -n"; fi
             if [ -n "$NGINX_CONF" ]; then
               echo "  ficheiro: $NGINX_CONF"
               grep -n -A 12 "location /api/" "$NGINX_CONF" || true
               # Headers de upgrade para WebSockets (Terminal Lab): insertion
               # idempotente dentro do location /api/ existente. Sem isto o
               # handshake WS falha a nivel HTTP (close 1006 no browser).
-              if ! grep -q "proxy_set_header Upgrade" "$NGINX_CONF"; then
+              CAN_PATCH=0
+              if [ "$(id -u)" = "0" ] || [ -n "$SUDO" ]; then CAN_PATCH=1; fi
+              if [ "$CAN_PATCH" != "1" ]; then
+                echo "  AVISO: sem root/sudo — patch NGINX pendente (aplicar a mao na VPS)"
+              elif ! grep -q "proxy_set_header Upgrade" "$NGINX_CONF"; then
                 echo "  a inserir headers de upgrade WS..."
-                cp "$NGINX_CONF" /tmp/nginx-api-conf.bak
+                $SUDO cp "$NGINX_CONF" /tmp/nginx-api-conf.bak
                 printf '%s\n' '        proxy_http_version 1.1;' '        proxy_set_header Upgrade $http_upgrade;' '        proxy_set_header Connection "upgrade";' '        proxy_set_header Host $host;' '        proxy_set_header X-Real-IP $remote_addr;' '        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;' '        proxy_set_header X-Forwarded-Proto $scheme;' '        proxy_read_timeout 3600s;' '        proxy_send_timeout 3600s;' > /tmp/ws-headers.conf
-                sed -i "/location \/api\/ {/r /tmp/ws-headers.conf" "$NGINX_CONF"
+                $SUDO sed -i "/location \/api\/ {/r /tmp/ws-headers.conf" "$NGINX_CONF"
                 if ! grep -q "proxy_set_header Upgrade" "$NGINX_CONF"; then
                   echo "  AVISO: sed nao matchou 'location /api/ {' — patch nao aplicado"
-                  cp /tmp/nginx-api-conf.bak "$NGINX_CONF"
+                  $SUDO cp /tmp/nginx-api-conf.bak "$NGINX_CONF"
                 fi
-                if nginx -t; then
-                  systemctl reload nginx && echo "  patch aplicado e nginx recarregado"
+                if $SUDO nginx -t; then
+                  $SUDO systemctl reload nginx && echo "  patch aplicado e nginx recarregado"
                 else
                   echo "  nginx -t FALHOU — a reverter o patch a partir do backup"
-                  cp /tmp/nginx-api-conf.bak "$NGINX_CONF"
-                  nginx -t && systemctl reload nginx
+                  $SUDO cp /tmp/nginx-api-conf.bak "$NGINX_CONF"
+                  $SUDO nginx -t && $SUDO systemctl reload nginx
                 fi
               else
                 echo "  headers de upgrade ja presentes"
