@@ -77,6 +77,40 @@ jobs:
             git fetch origin
             git reset --hard origin/$(git rev-parse --abbrev-ref HEAD)
 
+            echo "▶ Imagem sandbox do Terminal Lab (construir se faltar)..."
+            if ! docker image inspect linuxdecamoes/sandbox:latest >/dev/null 2>&1; then
+              docker build -t linuxdecamoes/sandbox:latest backend/sandbox/
+            else
+              echo "  imagem ja existe, a saltar"
+            fi
+
+            echo "▶ NGINX: diagnostico do location /api/..."
+            NGINX_CONF=$(grep -rl "location /api/" /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null | head -n 1 || true)
+            if [ -n "$NGINX_CONF" ]; then
+              echo "  ficheiro: $NGINX_CONF"
+              grep -n -A 12 "location /api/" "$NGINX_CONF" || true
+              # Headers de upgrade para WebSockets (Terminal Lab): insertion
+              # idempotente dentro do location /api/ existente. Sem isto o
+              # handshake WS falha a nivel HTTP (close 1006 no browser).
+              if ! grep -q "proxy_set_header Upgrade" "$NGINX_CONF"; then
+                echo "  a inserir headers de upgrade WS..."
+                cp "$NGINX_CONF" /tmp/nginx-api-conf.bak
+                printf '%s\n' '        proxy_http_version 1.1;' '        proxy_set_header Upgrade $http_upgrade;' '        proxy_set_header Connection "upgrade";' '        proxy_set_header Host $host;' '        proxy_set_header X-Real-IP $remote_addr;' '        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;' '        proxy_set_header X-Forwarded-Proto $scheme;' '        proxy_read_timeout 3600s;' '        proxy_send_timeout 3600s;' > /tmp/ws-headers.conf
+                sed -i "/location \/api\/ {/r /tmp/ws-headers.conf" "$NGINX_CONF"
+                if nginx -t; then
+                  systemctl reload nginx && echo "  patch aplicado e nginx recarregado"
+                else
+                  echo "  nginx -t FALHOU — a reverter o patch a partir do backup"
+                  cp /tmp/nginx-api-conf.bak "$NGINX_CONF"
+                  nginx -t && systemctl reload nginx
+                fi
+              else
+                echo "  headers de upgrade ja presentes"
+              fi
+            else
+              echo "  AVISO: location /api/ nao encontrado na config do NGINX"
+            fi
+
             echo "▶ A reconstruir e reiniciar containers..."
             docker compose down backend frontend
             docker compose up --build -d --remove-orphans
