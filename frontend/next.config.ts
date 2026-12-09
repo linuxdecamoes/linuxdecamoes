@@ -10,7 +10,7 @@ const csp = [
   "font-src 'self' data:",
   // connect-src inclui as origens WebSocket do Terminal Lab: 'self' NÃO
   // cobre ws:/wss: — sem isto o browser bloqueia a ligação do xterm.js.
-  "connect-src 'self' ws://localhost:8000 ws://localhost:3000 ws://localhost:3001 wss://linuxdecamoes.com wss://*.linuxdecamoes.com wss://*.clerk.accounts.dev wss://*.clerk.com https://*.clerk.accounts.dev https://*.clerk.com https://clerk.linuxdecamoes.com https://accounts.linuxdecamoes.com https://clerk-telemetry.com https://api.github.com https://challenges.cloudflare.com",
+  "connect-src 'self' http://localhost:8000 ws://localhost:8000 ws://localhost:3000 ws://localhost:3001 wss://linuxdecamoes.com wss://*.linuxdecamoes.com wss://*.clerk.accounts.dev wss://*.clerk.com https://*.clerk.accounts.dev https://*.clerk.com https://clerk.linuxdecamoes.com https://accounts.linuxdecamoes.com https://clerk-telemetry.com https://api.github.com https://challenges.cloudflare.com",
   "frame-src 'self' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.linuxdecamoes.com https://accounts.linuxdecamoes.com https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "object-src 'none'",

@@ -101,5 +101,16 @@ recebe um erro acionável com botão de reconexão.
 `{"apiBaseUrl":"http://localhost:8000"}`; CSP servida inclui
 `ws://localhost:8000`; lint 0 erros; build OK.
 
+**E2E final no browser (sessão real do utilizador):** `/lab` → «Sandbox
+ativa» → comando `id` escrito no xterm → `uid=1000(aluno) gid=1000(aluno)
+groups=1000(aluno)` no output; captura de ecrã confirmada.
+
+**4.ª armadilha descoberta no E2E:** `docker compose up -d <serviço>`
+sem envs no shell **recria os contentores dependentes com envs vazias**
+(`depends_on` + interpolação `${VAR}`), apagando segredos como
+`CLERK_JWKS_URL` do backend. Correção: `.env` de desenvolvimento na raiz do
+repo (gitignored), lido automaticamente pelo compose; armadilha documentada
+em [[05-Docker]].
+
 ## Ordem de execução
 T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8 (commits por task).

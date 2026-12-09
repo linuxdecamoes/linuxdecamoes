@@ -128,6 +128,14 @@ docker compose up --build
 
 Força reconstrução dos Dockerfiles. Usar sempre que houver alterações em `package.json` ou no código fonte.
 
+> **⚠️ Armadilha de envs (Fase 7):** o compose interpola `${VAR}` a partir do
+> shell **ou** de um `.env` na raiz do repo. Se correres
+> `docker compose up -d <serviço>` sem as envs no shell, o compose recria os
+> contentores dependentes com envs vazias (e apaga segredos como
+> `CLERK_JWKS_URL` do backend). Solução: manter um `.env` na raiz (ver
+> `.env.example`, gitignored) com as vars de desenvolvimento — o compose lê-o
+> automaticamente em qualquer comando.
+
 ### Parar e limpar
 
 ```bash
