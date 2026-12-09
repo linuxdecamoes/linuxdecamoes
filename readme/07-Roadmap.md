@@ -15,6 +15,7 @@
 | 4 — RAG | ✅ | IA generativa integrada | FAISS + `paraphrase-multilingual-MiniLM-L12-v2` (384 dims) + Groq (`openai/gpt-oss-20b`); 114 tópicos LPI → 1831 chunks; pipeline em `../rag/pipeline.py` |
 | 5 — Quizzes | ✅ | Sistema de quizzes completo, dados a 100% | Código: API client (`lib/api.ts`), endpoint geração LLM, quiz-taker interativo, QuizzesCard, spaced repetition SM-2. **Dados:** 92/92 tópicos gerados (460 quizzes). Concluído 2026-07-23. |
 | 6 — Deploy Automático | ✅ | CI/CD GitHub → VPS configurado | Workflow `deploy.yml` (verify: lint+build → deploy: SSH); Vault removido do build docker (os `.mdx` estão commitados); branch canónica `master`; backups (cron + S3 + restore). Concluído 2026-08-01 — ver [[08-Deploy]]. |
+| 7 — Terminal Lab (Sandbox Linux) | 🟡 Em implementação | Sandbox Linux por utilizador no browser: contentor Docker efémero por sessão, terminal xterm.js ⇄ WebSocket ⇄ FastAPI, JWT Clerk obrigatório. Substitui a ideia original "Terminal K8s" (fora de âmbito). | Ramo `feat/terminal-sandbox-linux`; spec `docs/superpowers/specs/2026-12-09-terminal-sandbox-linux-design.md` |
 
 ---
 
@@ -26,6 +27,7 @@
 |---|------|-----------|:------------:|--------------|
 | 1 | ~~**Fase 6 — Quizzes (dados)**~~ | ~~Gerar quizzes para 30 tópicos restantes~~ — **Concluído 2026-07-23** (92/92, 460 quizzes) | ~~🟡 Média~~ | ✅ |
 | 2 | **Bugs do dashboard** | Corrigir cartão Streak: dias `Q` duplicados, `activeDays` hardcoded em vez de calculado a partir dos dados reais | 🟢 Baixa | Nenhuma |
+| 3 | **Fase 7 — Terminal Lab** | Implementar sandbox Linux por utilizador (ver spec 2026-12-09); ramo `feat/terminal-sandbox-linux` em curso | 🟠 Alta | Docker sock na VPS, `CLERK_JWKS_URL`, imagem `linuxdecamoes/sandbox` |
 
 ### 🟠 Média prioridade
 

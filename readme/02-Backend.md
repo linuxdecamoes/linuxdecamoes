@@ -17,9 +17,14 @@ backend/
 │   ├── manuals.py         # Listagem e detalhe de manuais/tópicos
 │   ├── quizzes.py         # Quizzes: submissão, SM-2, geração LLM
 │   ├── study.py           # Progresso de estudo, gating por módulo
-│   └── chat.py            # Chat IA RAG + pesquisa vetorial
+│   ├── chat.py            # Chat IA RAG + pesquisa vetorial
+│   └── terminal.py        # WebSocket do Terminal Lab (sandbox Linux)
 ├── core/
 │   └── config.py          # Settings via pydantic-settings (.env)
+├── sandbox/               # Fase 7 — Terminal Lab
+│   ├── auth.py            # Verificação JWT Clerk via JWKS (fail-closed)
+│   ├── manager.py         # Contentores sandbox + reaper TTL + ExecSocket
+│   └── Dockerfile         # Imagem linuxdecamoes/sandbox (user aluno)
 ├── db/
 │   └── base.py            # Engine async SQLAlchemy + session factory
 ├── models/
@@ -72,6 +77,8 @@ Conexão PostgreSQL via SQLAlchemy async (`asyncpg`). Alembic disponível para m
 | `GET` | `/api/study/users/{clerk_id}/progress` | Progresso global do utilizador | `study` |
 | `POST` | `/api/search` | Pesquisa vetorial (FAISS) | `chat` |
 | `POST` | `/api/chat` | Chat IA com contexto RAG | `chat` |
+| `GET` | `/api/terminal/status` | Estado do Terminal Lab (enabled/configured) | `terminal` |
+| `WS` | `/api/terminal/ws` | Terminal sandbox Linux por utilizador (JWT Clerk + ponte Docker exec) | `terminal` |
 
 ## Modelos de Dados (6 tabelas)
 
