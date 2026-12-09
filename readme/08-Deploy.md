@@ -211,6 +211,41 @@ python3 scripts/backup_s3.py
 ./scripts/restore.sh backups/pg_2026-08-01_030000.dump
 ```
 
+## 9. Reverse proxy (NGINX) e Terminal Lab (Fase 7)
+
+O browser liga o terminal por **WebSocket** ao backend. Se o NGINX fizer
+proxy de `/api/` sem os headers de upgrade, o handshake pendura (o cliente
+tem timeout de 8s e mostra erro, mas o terminal não funciona). Configuração
+mínima para o location do backend:
+
+```nginx
+location /api/ {
+    proxy_pass http://127.0.0.1:8000;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    # sessões de terminal vivem até 30 min de inatividade
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+}
+```
+
+Requisitos adicionais do Terminal Lab na VPS:
+
+1. **Imagem sandbox:** `docker build -t linuxdecamoes/sandbox:latest backend/sandbox/`
+   (ou pull de imagem pública e `SANDBOX_IMAGE` ajustado).
+2. **`CLERK_JWKS_URL`** no `.env` da VPS: JWKS da instância de produção
+   (ex.: `https://clerk.linuxdecamoes.com/.well-known/jwks.json`). Sem isto,
+   o endpoint devolve 503/4403 (fail-closed) — deliberado.
+3. **Socket Docker no backend:** já vem no `docker-compose.yml`
+   (`/var/run/docker.sock`); risco aceite e documentado na spec da Fase 7.
+4. **`API_BASE_URL`** (frontend): vazio ⇒ same-origin via NGINX (recomendado
+   em produção); definir apenas se o browser alcançar o backend noutro host.
+
 ## Troubleshooting
 
 | Problema | Causa provável | Solução |
