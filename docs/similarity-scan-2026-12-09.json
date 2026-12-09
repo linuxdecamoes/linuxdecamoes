@@ -1,0 +1,2630 @@
+[
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\001-1-a-evolucao-do-linux-e-sistemas-operacionais-populares.mdx",
+    "code": "010",
+    "objective": "1.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1096,
+      "n_our_sentences": 75
+    },
+    "pt": {
+      "ngram_overlap": 0.0246,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1096,
+      "n_our_sentences": 75
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\001-2-principais-aplicacoes-open-source.mdx",
+    "code": "010",
+    "objective": "1.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0021,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1935,
+      "n_our_sentences": 124
+    },
+    "pt": {
+      "ngram_overlap": 0.0403,
+      "sentence_verbatim": 0.0161,
+      "n_our_grams": 1935,
+      "n_our_sentences": 124
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\001-3-entendendo-o-software-open-source-e-suas-licencas.mdx",
+    "code": "010",
+    "objective": "1.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0135,
+      "sentence_verbatim": 0.0081,
+      "n_our_grams": 1927,
+      "n_our_sentences": 123
+    },
+    "pt": {
+      "ngram_overlap": 0.0623,
+      "sentence_verbatim": 0.0244,
+      "n_our_grams": 1927,
+      "n_our_sentences": 123
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\001-4-habilidades-ict-e-trabalhando-no-linux.mdx",
+    "code": "010",
+    "objective": "1.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0005,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 2117,
+      "n_our_sentences": 125
+    },
+    "pt": {
+      "ngram_overlap": 0.0255,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 2117,
+      "n_our_sentences": 125
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\002-1-o-basico-sobre-a-linha-de-comando.mdx",
+    "code": "010",
+    "objective": "2.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0188,
+      "sentence_verbatim": 0.0111,
+      "n_our_grams": 1598,
+      "n_our_sentences": 90
+    },
+    "pt": {
+      "ngram_overlap": 0.0413,
+      "sentence_verbatim": 0.0111,
+      "n_our_grams": 1598,
+      "n_our_sentences": 90
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\002-2-usando-a-linha-de-comando-para-conseguir-ajuda.mdx",
+    "code": "010",
+    "objective": "2.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0116,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1731,
+      "n_our_sentences": 99
+    },
+    "pt": {
+      "ngram_overlap": 0.0774,
+      "sentence_verbatim": 0.0101,
+      "n_our_grams": 1731,
+      "n_our_sentences": 99
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\002-3-usando-diretorios-e-listando-arquivos.mdx",
+    "code": "010",
+    "objective": "2.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0138,
+      "sentence_verbatim": 0.0106,
+      "n_our_grams": 1811,
+      "n_our_sentences": 94
+    },
+    "pt": {
+      "ngram_overlap": 0.0232,
+      "sentence_verbatim": 0.0106,
+      "n_our_grams": 1811,
+      "n_our_sentences": 94
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\002-4-criando-movendo-e-deletando-arquivos.mdx",
+    "code": "010",
+    "objective": "2.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.006,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1003,
+      "n_our_sentences": 56
+    },
+    "pt": {
+      "ngram_overlap": 0.0179,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1003,
+      "n_our_sentences": 56
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\003-1-empacotando-arquivos-na-linha-de-comando.mdx",
+    "code": "010",
+    "objective": "3.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0354,
+      "sentence_verbatim": 0.0159,
+      "n_our_grams": 1216,
+      "n_our_sentences": 63
+    },
+    "pt": {
+      "ngram_overlap": 0.0535,
+      "sentence_verbatim": 0.0159,
+      "n_our_grams": 1216,
+      "n_our_sentences": 63
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\003-2-pesquisando-e-extraindo-dados-de-arquivos.mdx",
+    "code": "010",
+    "objective": "3.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 853,
+      "n_our_sentences": 40
+    },
+    "pt": {
+      "ngram_overlap": 0.0094,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 853,
+      "n_our_sentences": 40
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\003-3-transformando-comandos-em-scripts.mdx",
+    "code": "010",
+    "objective": "3.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0463,
+      "sentence_verbatim": 0.0294,
+      "n_our_grams": 1554,
+      "n_our_sentences": 68
+    },
+    "pt": {
+      "ngram_overlap": 0.0515,
+      "sentence_verbatim": 0.0294,
+      "n_our_grams": 1554,
+      "n_our_sentences": 68
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\004-1-escolhendo-um-sistema-operacional.mdx",
+    "code": "010",
+    "objective": "4.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0027,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1119,
+      "n_our_sentences": 66
+    },
+    "pt": {
+      "ngram_overlap": 0.0098,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1119,
+      "n_our_sentences": 66
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\004-2-entendendo-o-hardware-do-computador.mdx",
+    "code": "010",
+    "objective": "4.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.008,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1757,
+      "n_our_sentences": 126
+    },
+    "pt": {
+      "ngram_overlap": 0.0393,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1757,
+      "n_our_sentences": 126
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\004-3-onde-os-dados-sao-armazenados.mdx",
+    "code": "010",
+    "objective": "4.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0359,
+      "sentence_verbatim": 0.0075,
+      "n_our_grams": 2309,
+      "n_our_sentences": 134
+    },
+    "pt": {
+      "ngram_overlap": 0.0736,
+      "sentence_verbatim": 0.0149,
+      "n_our_grams": 2309,
+      "n_our_sentences": 134
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\004-4-seu-computador-na-rede.mdx",
+    "code": "010",
+    "objective": "4.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0292,
+      "sentence_verbatim": 0.0115,
+      "n_our_grams": 1539,
+      "n_our_sentences": 87
+    },
+    "pt": {
+      "ngram_overlap": 0.0455,
+      "sentence_verbatim": 0.023,
+      "n_our_grams": 1539,
+      "n_our_sentences": 87
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\005-1-seguranca-basica-e-identificacao-de-tipos-de-usuarios.mdx",
+    "code": "010",
+    "objective": "5.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0271,
+      "sentence_verbatim": 0.04,
+      "n_our_grams": 1293,
+      "n_our_sentences": 75
+    },
+    "pt": {
+      "ngram_overlap": 0.0495,
+      "sentence_verbatim": 0.04,
+      "n_our_grams": 1293,
+      "n_our_sentences": 75
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\005-2-criando-usuarios-e-grupos.mdx",
+    "code": "010",
+    "objective": "5.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0646,
+      "sentence_verbatim": 0.0636,
+      "n_our_grams": 1996,
+      "n_our_sentences": 110
+    },
+    "pt": {
+      "ngram_overlap": 0.0746,
+      "sentence_verbatim": 0.0636,
+      "n_our_grams": 1996,
+      "n_our_sentences": 110
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\005-3-gerenciando-permissoes-e-donos-de-arquivos.mdx",
+    "code": "010",
+    "objective": "5.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0093,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1610,
+      "n_our_sentences": 75
+    },
+    "pt": {
+      "ngram_overlap": 0.0193,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1610,
+      "n_our_sentences": 75
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\005-4-diretorios-e-arquivos-especiais.mdx",
+    "code": "010",
+    "objective": "5.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0082,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1223,
+      "n_our_sentences": 64
+    },
+    "pt": {
+      "ngram_overlap": 0.0155,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1223,
+      "n_our_sentences": 64
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\a-evolucao-do-linux-e-sistemas-operacionais-populares.mdx",
+    "code": "010",
+    "objective": "1.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1096,
+      "n_our_sentences": 75
+    },
+    "pt": {
+      "ngram_overlap": 0.0246,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1096,
+      "n_our_sentences": 75
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\criando-movendo-e-deletando-arquivos.mdx",
+    "code": "010",
+    "objective": "2.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.006,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1003,
+      "n_our_sentences": 56
+    },
+    "pt": {
+      "ngram_overlap": 0.0179,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1003,
+      "n_our_sentences": 56
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\criando-usuarios-e-grupos.mdx",
+    "code": "010",
+    "objective": "5.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0646,
+      "sentence_verbatim": 0.0636,
+      "n_our_grams": 1996,
+      "n_our_sentences": 110
+    },
+    "pt": {
+      "ngram_overlap": 0.0746,
+      "sentence_verbatim": 0.0636,
+      "n_our_grams": 1996,
+      "n_our_sentences": 110
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\diretorios-e-arquivos-especiais.mdx",
+    "code": "010",
+    "objective": "5.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0082,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1223,
+      "n_our_sentences": 64
+    },
+    "pt": {
+      "ngram_overlap": 0.0155,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1223,
+      "n_our_sentences": 64
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\empacotando-arquivos-na-linha-de-comando.mdx",
+    "code": "010",
+    "objective": "3.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0354,
+      "sentence_verbatim": 0.0159,
+      "n_our_grams": 1216,
+      "n_our_sentences": 63
+    },
+    "pt": {
+      "ngram_overlap": 0.0535,
+      "sentence_verbatim": 0.0159,
+      "n_our_grams": 1216,
+      "n_our_sentences": 63
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\entendendo-o-hardware-do-computador.mdx",
+    "code": "010",
+    "objective": "4.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.008,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1757,
+      "n_our_sentences": 126
+    },
+    "pt": {
+      "ngram_overlap": 0.0393,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1757,
+      "n_our_sentences": 126
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\entendendo-o-software-open-source-e-suas-licencas.mdx",
+    "code": "010",
+    "objective": "1.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0135,
+      "sentence_verbatim": 0.0081,
+      "n_our_grams": 1927,
+      "n_our_sentences": 123
+    },
+    "pt": {
+      "ngram_overlap": 0.0623,
+      "sentence_verbatim": 0.0244,
+      "n_our_grams": 1927,
+      "n_our_sentences": 123
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\escolhendo-um-sistema-operacional.mdx",
+    "code": "010",
+    "objective": "4.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0027,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1119,
+      "n_our_sentences": 66
+    },
+    "pt": {
+      "ngram_overlap": 0.0098,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1119,
+      "n_our_sentences": 66
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\gerenciando-permissoes-e-donos-de-arquivos.mdx",
+    "code": "010",
+    "objective": "5.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0093,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1610,
+      "n_our_sentences": 75
+    },
+    "pt": {
+      "ngram_overlap": 0.0193,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1610,
+      "n_our_sentences": 75
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\habilidades-ict-e-trabalhando-no-linux.mdx",
+    "code": "010",
+    "objective": "1.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0005,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 2117,
+      "n_our_sentences": 125
+    },
+    "pt": {
+      "ngram_overlap": 0.0255,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 2117,
+      "n_our_sentences": 125
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\o-basico-sobre-a-linha-de-comando.mdx",
+    "code": "010",
+    "objective": "2.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0188,
+      "sentence_verbatim": 0.0111,
+      "n_our_grams": 1598,
+      "n_our_sentences": 90
+    },
+    "pt": {
+      "ngram_overlap": 0.0413,
+      "sentence_verbatim": 0.0111,
+      "n_our_grams": 1598,
+      "n_our_sentences": 90
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\onde-os-dados-sao-armazenados.mdx",
+    "code": "010",
+    "objective": "4.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0359,
+      "sentence_verbatim": 0.0075,
+      "n_our_grams": 2309,
+      "n_our_sentences": 134
+    },
+    "pt": {
+      "ngram_overlap": 0.0736,
+      "sentence_verbatim": 0.0149,
+      "n_our_grams": 2309,
+      "n_our_sentences": 134
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\pesquisando-e-extraindo-dados-de-arquivos.mdx",
+    "code": "010",
+    "objective": "3.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 853,
+      "n_our_sentences": 40
+    },
+    "pt": {
+      "ngram_overlap": 0.0094,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 853,
+      "n_our_sentences": 40
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\principais-aplicacoes-open-source.mdx",
+    "code": "010",
+    "objective": "1.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0021,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1935,
+      "n_our_sentences": 124
+    },
+    "pt": {
+      "ngram_overlap": 0.0403,
+      "sentence_verbatim": 0.0161,
+      "n_our_grams": 1935,
+      "n_our_sentences": 124
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\seguranca-basica-e-identificacao-de-tipos-de-usuarios.mdx",
+    "code": "010",
+    "objective": "5.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0271,
+      "sentence_verbatim": 0.04,
+      "n_our_grams": 1293,
+      "n_our_sentences": 75
+    },
+    "pt": {
+      "ngram_overlap": 0.0495,
+      "sentence_verbatim": 0.04,
+      "n_our_grams": 1293,
+      "n_our_sentences": 75
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\seu-computador-na-rede.mdx",
+    "code": "010",
+    "objective": "4.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0292,
+      "sentence_verbatim": 0.0115,
+      "n_our_grams": 1539,
+      "n_our_sentences": 87
+    },
+    "pt": {
+      "ngram_overlap": 0.0455,
+      "sentence_verbatim": 0.023,
+      "n_our_grams": 1539,
+      "n_our_sentences": 87
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\transformando-comandos-em-scripts.mdx",
+    "code": "010",
+    "objective": "3.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0463,
+      "sentence_verbatim": 0.0294,
+      "n_our_grams": 1554,
+      "n_our_sentences": 68
+    },
+    "pt": {
+      "ngram_overlap": 0.0515,
+      "sentence_verbatim": 0.0294,
+      "n_our_grams": 1554,
+      "n_our_sentences": 68
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\usando-a-linha-de-comando-para-conseguir-ajuda.mdx",
+    "code": "010",
+    "objective": "2.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0116,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1731,
+      "n_our_sentences": 99
+    },
+    "pt": {
+      "ngram_overlap": 0.0774,
+      "sentence_verbatim": 0.0101,
+      "n_our_grams": 1731,
+      "n_our_sentences": 99
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\010\\usando-diretorios-e-listando-arquivos.mdx",
+    "code": "010",
+    "objective": "2.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0138,
+      "sentence_verbatim": 0.0106,
+      "n_our_grams": 1811,
+      "n_our_sentences": 94
+    },
+    "pt": {
+      "ngram_overlap": 0.0232,
+      "sentence_verbatim": 0.0106,
+      "n_our_grams": 1811,
+      "n_our_sentences": 94
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\021-1-objetivos-funcoes-e-atores.mdx",
+    "code": "020",
+    "objective": "021.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1319,
+      "n_our_sentences": 80
+    },
+    "pt": {
+      "ngram_overlap": 0.282,
+      "sentence_verbatim": 0.0625,
+      "n_our_grams": 1319,
+      "n_our_sentences": 80
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\021-2-avaliacao-e-gestao-de-riscos.mdx",
+    "code": "020",
+    "objective": "021.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0008,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1332,
+      "n_our_sentences": 81
+    },
+    "pt": {
+      "ngram_overlap": 0.1847,
+      "sentence_verbatim": 0.037,
+      "n_our_grams": 1332,
+      "n_our_sentences": 81
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\021-3-comportamento-etico.mdx",
+    "code": "020",
+    "objective": "021.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1378,
+      "n_our_sentences": 91
+    },
+    "pt": {
+      "ngram_overlap": 0.2025,
+      "sentence_verbatim": 0.044,
+      "n_our_grams": 1378,
+      "n_our_sentences": 91
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\022-1-criptografia-e-pki.mdx",
+    "code": "020",
+    "objective": "022.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0006,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1685,
+      "n_our_sentences": 106
+    },
+    "pt": {
+      "ngram_overlap": 0.3407,
+      "sentence_verbatim": 0.1132,
+      "n_our_grams": 1685,
+      "n_our_sentences": 106
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\022-2-criptografia-na-web.mdx",
+    "code": "020",
+    "objective": "022.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0245,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1141,
+      "n_our_sentences": 75
+    },
+    "pt": {
+      "ngram_overlap": 0.1946,
+      "sentence_verbatim": 0.0533,
+      "n_our_grams": 1141,
+      "n_our_sentences": 75
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\022-3-criptografia-de-email.mdx",
+    "code": "020",
+    "objective": "022.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0095,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1163,
+      "n_our_sentences": 92
+    },
+    "pt": {
+      "ngram_overlap": 0.1539,
+      "sentence_verbatim": 0.087,
+      "n_our_grams": 1163,
+      "n_our_sentences": 92
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\022-4-criptografia-de-armazenamento.mdx",
+    "code": "020",
+    "objective": "022.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0007,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1468,
+      "n_our_sentences": 95
+    },
+    "pt": {
+      "ngram_overlap": 0.2909,
+      "sentence_verbatim": 0.0842,
+      "n_our_grams": 1468,
+      "n_our_sentences": 95
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\023-1-seguranca-de-hardware.mdx",
+    "code": "020",
+    "objective": "023.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0007,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1422,
+      "n_our_sentences": 96
+    },
+    "pt": {
+      "ngram_overlap": 0.166,
+      "sentence_verbatim": 0.0521,
+      "n_our_grams": 1422,
+      "n_our_sentences": 96
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\023-2-seguranca-de-aplicativos.mdx",
+    "code": "020",
+    "objective": "023.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.002,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1012,
+      "n_our_sentences": 68
+    },
+    "pt": {
+      "ngram_overlap": 0.2905,
+      "sentence_verbatim": 0.0735,
+      "n_our_grams": 1012,
+      "n_our_sentences": 68
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\023-3-malware.mdx",
+    "code": "020",
+    "objective": "023.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1073,
+      "n_our_sentences": 79
+    },
+    "pt": {
+      "ngram_overlap": 0.2283,
+      "sentence_verbatim": 0.0633,
+      "n_our_grams": 1073,
+      "n_our_sentences": 79
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\023-4-disponibilidade-de-dados.mdx",
+    "code": "020",
+    "objective": "023.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1154,
+      "n_our_sentences": 90
+    },
+    "pt": {
+      "ngram_overlap": 0.1551,
+      "sentence_verbatim": 0.0778,
+      "n_our_grams": 1154,
+      "n_our_sentences": 90
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\024-1-redes-servicos-de-rede-e-internet.mdx",
+    "code": "020",
+    "objective": "024.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0049,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1631,
+      "n_our_sentences": 102
+    },
+    "pt": {
+      "ngram_overlap": 0.4629,
+      "sentence_verbatim": 0.1863,
+      "n_our_grams": 1631,
+      "n_our_sentences": 102
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\024-2-seguranca-de-rede-e-internet.mdx",
+    "code": "020",
+    "objective": "024.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0007,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1366,
+      "n_our_sentences": 92
+    },
+    "pt": {
+      "ngram_overlap": 0.2584,
+      "sentence_verbatim": 0.0326,
+      "n_our_grams": 1366,
+      "n_our_sentences": 92
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\024-3-criptografia-e-anonimato-na-rede.mdx",
+    "code": "020",
+    "objective": "024.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1839,
+      "n_our_sentences": 123
+    },
+    "pt": {
+      "ngram_overlap": 0.1843,
+      "sentence_verbatim": 0.0488,
+      "n_our_grams": 1839,
+      "n_our_sentences": 123
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\025-1-identidade-e-autenticacao.mdx",
+    "code": "020",
+    "objective": "025.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1095,
+      "n_our_sentences": 77
+    },
+    "pt": {
+      "ngram_overlap": 0.1945,
+      "sentence_verbatim": 0.0779,
+      "n_our_grams": 1095,
+      "n_our_sentences": 77
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\025-2-confidencialidade-da-informacao.mdx",
+    "code": "020",
+    "objective": "025.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1222,
+      "n_our_sentences": 82
+    },
+    "pt": {
+      "ngram_overlap": 0.1989,
+      "sentence_verbatim": 0.0244,
+      "n_our_grams": 1222,
+      "n_our_sentences": 82
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\025-3-protecao-da-privacidade.mdx",
+    "code": "020",
+    "objective": "025.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1498,
+      "n_our_sentences": 98
+    },
+    "pt": {
+      "ngram_overlap": 0.0841,
+      "sentence_verbatim": 0.0102,
+      "n_our_grams": 1498,
+      "n_our_sentences": 98
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\020\\visao-geral.mdx",
+    "code": "020",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 357,
+      "n_our_sentences": 6
+    },
+    "pt": {
+      "ngram_overlap": 0.0784,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 357,
+      "n_our_sentences": 6
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\031-1-nocoes-basicas-de-desenvolvimento-de-software.mdx",
+    "code": "030",
+    "objective": "031.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0449,
+      "sentence_verbatim": 0.0118,
+      "n_our_grams": 1335,
+      "n_our_sentences": 85
+    },
+    "pt": {
+      "ngram_overlap": 0.1416,
+      "sentence_verbatim": 0.0588,
+      "n_our_grams": 1335,
+      "n_our_sentences": 85
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\031-2-arquitetura-de-aplicativos-web.mdx",
+    "code": "030",
+    "objective": "031.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1314,
+      "n_our_sentences": 79
+    },
+    "pt": {
+      "ngram_overlap": 0.1735,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1314,
+      "n_our_sentences": 79
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\031-3-nocoes-basicas-de-http.mdx",
+    "code": "030",
+    "objective": "031.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0447,
+      "sentence_verbatim": 0.012,
+      "n_our_grams": 1432,
+      "n_our_sentences": 83
+    },
+    "pt": {
+      "ngram_overlap": 0.1487,
+      "sentence_verbatim": 0.0241,
+      "n_our_grams": 1432,
+      "n_our_sentences": 83
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\032-1-a-anatomia-do-documento-html.mdx",
+    "code": "030",
+    "objective": "032.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0073,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 821,
+      "n_our_sentences": 53
+    },
+    "pt": {
+      "ngram_overlap": 0.1255,
+      "sentence_verbatim": 0.0377,
+      "n_our_grams": 821,
+      "n_our_sentences": 53
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\032-2-a-semantica-do-html-e-a-hierarquia-de-documentos.mdx",
+    "code": "030",
+    "objective": "032.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0022,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 891,
+      "n_our_sentences": 57
+    },
+    "pt": {
+      "ngram_overlap": 0.1145,
+      "sentence_verbatim": 0.1754,
+      "n_our_grams": 891,
+      "n_our_sentences": 57
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\032-3-referencias-e-recursos-incorporados-do-html.mdx",
+    "code": "030",
+    "objective": "032.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.012,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 915,
+      "n_our_sentences": 53
+    },
+    "pt": {
+      "ngram_overlap": 0.0601,
+      "sentence_verbatim": 0.0189,
+      "n_our_grams": 915,
+      "n_our_sentences": 53
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\032-4-formularios-html.mdx",
+    "code": "030",
+    "objective": "032.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.003,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1000,
+      "n_our_sentences": 58
+    },
+    "pt": {
+      "ngram_overlap": 0.019,
+      "sentence_verbatim": 0.0172,
+      "n_our_grams": 1000,
+      "n_our_sentences": 58
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\033-1-nocoes-basicas-de-css.mdx",
+    "code": "030",
+    "objective": "033.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0063,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 956,
+      "n_our_sentences": 67
+    },
+    "pt": {
+      "ngram_overlap": 0.1161,
+      "sentence_verbatim": 0.0149,
+      "n_our_grams": 956,
+      "n_our_sentences": 67
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\033-2-seletores-de-css-e-aplicacao-de-estilo.mdx",
+    "code": "030",
+    "objective": "033.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0337,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1098,
+      "n_our_sentences": 64
+    },
+    "pt": {
+      "ngram_overlap": 0.1494,
+      "sentence_verbatim": 0.0312,
+      "n_our_grams": 1098,
+      "n_our_sentences": 64
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\033-3-estilizacao-com-css.mdx",
+    "code": "030",
+    "objective": "033.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0706,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 935,
+      "n_our_sentences": 47
+    },
+    "pt": {
+      "ngram_overlap": 0.2332,
+      "sentence_verbatim": 0.0638,
+      "n_our_grams": 935,
+      "n_our_sentences": 47
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\033-4-layout-e-modelo-de-caixa-css.mdx",
+    "code": "030",
+    "objective": "033.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0119,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1179,
+      "n_our_sentences": 78
+    },
+    "pt": {
+      "ngram_overlap": 0.1781,
+      "sentence_verbatim": 0.0128,
+      "n_our_grams": 1179,
+      "n_our_sentences": 78
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\034-1-execucao-e-sintaxe-de-javascript.mdx",
+    "code": "030",
+    "objective": "034.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0214,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1262,
+      "n_our_sentences": 67
+    },
+    "pt": {
+      "ngram_overlap": 0.0666,
+      "sentence_verbatim": 0.0149,
+      "n_our_grams": 1262,
+      "n_our_sentences": 67
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\034-2-estruturas-de-dados-em-javascript.mdx",
+    "code": "030",
+    "objective": "034.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0348,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 978,
+      "n_our_sentences": 47
+    },
+    "pt": {
+      "ngram_overlap": 0.1595,
+      "sentence_verbatim": 0.0213,
+      "n_our_grams": 978,
+      "n_our_sentences": 47
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\034-3-estruturas-de-controle-e-funcoes-do-javascript.mdx",
+    "code": "030",
+    "objective": "034.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0903,
+      "sentence_verbatim": 0.0189,
+      "n_our_grams": 1107,
+      "n_our_sentences": 53
+    },
+    "pt": {
+      "ngram_overlap": 0.1626,
+      "sentence_verbatim": 0.0377,
+      "n_our_grams": 1107,
+      "n_our_sentences": 53
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\034-4-manipulacao-de-conteudo-e-estilo-de-websites-com-javascript.mdx",
+    "code": "030",
+    "objective": "034.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0516,
+      "sentence_verbatim": 0.0185,
+      "n_our_grams": 1027,
+      "n_our_sentences": 54
+    },
+    "pt": {
+      "ngram_overlap": 0.1792,
+      "sentence_verbatim": 0.1111,
+      "n_our_grams": 1027,
+      "n_our_sentences": 54
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\035-1-nocoes-basicas-de-node-js.mdx",
+    "code": "030",
+    "objective": "035.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.1016,
+      "sentence_verbatim": 0.0476,
+      "n_our_grams": 1092,
+      "n_our_sentences": 63
+    },
+    "pt": {
+      "ngram_overlap": 0.2097,
+      "sentence_verbatim": 0.0476,
+      "n_our_grams": 1092,
+      "n_our_sentences": 63
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\035-2-nocoes-basicas-de-nodejs-express.mdx",
+    "code": "030",
+    "objective": "035.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0856,
+      "sentence_verbatim": 0.0635,
+      "n_our_grams": 1378,
+      "n_our_sentences": 63
+    },
+    "pt": {
+      "ngram_overlap": 0.3019,
+      "sentence_verbatim": 0.1746,
+      "n_our_grams": 1378,
+      "n_our_sentences": 63
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\035-3-nocoes-basicas-de-sql.mdx",
+    "code": "030",
+    "objective": "035.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0786,
+      "sentence_verbatim": 0.1013,
+      "n_our_grams": 1234,
+      "n_our_sentences": 79
+    },
+    "pt": {
+      "ngram_overlap": 0.2245,
+      "sentence_verbatim": 0.1392,
+      "n_our_grams": 1234,
+      "n_our_sentences": 79
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\a-anatomia-do-documento-html.mdx",
+    "code": "030",
+    "objective": "032.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0073,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 821,
+      "n_our_sentences": 53
+    },
+    "pt": {
+      "ngram_overlap": 0.1255,
+      "sentence_verbatim": 0.0377,
+      "n_our_grams": 821,
+      "n_our_sentences": 53
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\a-semantica-do-html-e-a-hierarquia-de-documentos.mdx",
+    "code": "030",
+    "objective": "032.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0022,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 891,
+      "n_our_sentences": 57
+    },
+    "pt": {
+      "ngram_overlap": 0.1145,
+      "sentence_verbatim": 0.1754,
+      "n_our_grams": 891,
+      "n_our_sentences": 57
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\estilizacao-com-css.mdx",
+    "code": "030",
+    "objective": "033.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0706,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 935,
+      "n_our_sentences": 47
+    },
+    "pt": {
+      "ngram_overlap": 0.2332,
+      "sentence_verbatim": 0.0638,
+      "n_our_grams": 935,
+      "n_our_sentences": 47
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\formularios-html.mdx",
+    "code": "030",
+    "objective": "032.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.003,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1000,
+      "n_our_sentences": 58
+    },
+    "pt": {
+      "ngram_overlap": 0.019,
+      "sentence_verbatim": 0.0172,
+      "n_our_grams": 1000,
+      "n_our_sentences": 58
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\layout-e-modelo-de-caixa-css.mdx",
+    "code": "030",
+    "objective": "033.4",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0119,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1179,
+      "n_our_sentences": 78
+    },
+    "pt": {
+      "ngram_overlap": 0.1781,
+      "sentence_verbatim": 0.0128,
+      "n_our_grams": 1179,
+      "n_our_sentences": 78
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\nocoes-basicas-de-css.mdx",
+    "code": "030",
+    "objective": "033.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0063,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 956,
+      "n_our_sentences": 67
+    },
+    "pt": {
+      "ngram_overlap": 0.1161,
+      "sentence_verbatim": 0.0149,
+      "n_our_grams": 956,
+      "n_our_sentences": 67
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\referencias-e-recursos-incorporados-do-html.mdx",
+    "code": "030",
+    "objective": "032.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.012,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 915,
+      "n_our_sentences": 53
+    },
+    "pt": {
+      "ngram_overlap": 0.0601,
+      "sentence_verbatim": 0.0189,
+      "n_our_grams": 915,
+      "n_our_sentences": 53
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\seletores-de-css-e-aplicacao-de-estilo.mdx",
+    "code": "030",
+    "objective": "033.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0337,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1098,
+      "n_our_sentences": 64
+    },
+    "pt": {
+      "ngram_overlap": 0.1494,
+      "sentence_verbatim": 0.0312,
+      "n_our_grams": 1098,
+      "n_our_sentences": 64
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\030\\visao-geral.mdx",
+    "code": "030",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 424,
+      "n_our_sentences": 19
+    },
+    "pt": {
+      "ngram_overlap": 0.1722,
+      "sentence_verbatim": 0.2632,
+      "n_our_grams": 424,
+      "n_our_sentences": 19
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\051-1-componentes-de-software.mdx",
+    "code": "050",
+    "objective": "051.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1470,
+      "n_our_sentences": 98
+    },
+    "pt": {
+      "ngram_overlap": 0.3592,
+      "sentence_verbatim": 0.1633,
+      "n_our_grams": 1470,
+      "n_our_sentences": 98
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\051-2-arquitetura-de-software.mdx",
+    "code": "050",
+    "objective": "051.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1330,
+      "n_our_sentences": 81
+    },
+    "pt": {
+      "ngram_overlap": 0.4797,
+      "sentence_verbatim": 0.2099,
+      "n_our_grams": 1330,
+      "n_our_sentences": 81
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\051-3-computacao-local-e-em-nuvem.mdx",
+    "code": "050",
+    "objective": "051.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1224,
+      "n_our_sentences": 80
+    },
+    "pt": {
+      "ngram_overlap": 0.3015,
+      "sentence_verbatim": 0.0875,
+      "n_our_grams": 1224,
+      "n_our_sentences": 80
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\052-1-conceitos-de-licencas-de-software-de-codigo-aberto.mdx",
+    "code": "050",
+    "objective": "052.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0015,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1298,
+      "n_our_sentences": 91
+    },
+    "pt": {
+      "ngram_overlap": 0.2227,
+      "sentence_verbatim": 0.1209,
+      "n_our_grams": 1298,
+      "n_our_sentences": 91
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\052-2-licencas-de-software-copyleft.mdx",
+    "code": "050",
+    "objective": "052.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0208,
+      "sentence_verbatim": 0.0128,
+      "n_our_grams": 1201,
+      "n_our_sentences": 78
+    },
+    "pt": {
+      "ngram_overlap": 0.1823,
+      "sentence_verbatim": 0.0128,
+      "n_our_grams": 1201,
+      "n_our_sentences": 78
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\052-3-licencas-de-software-permissivas.mdx",
+    "code": "050",
+    "objective": "052.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0031,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1301,
+      "n_our_sentences": 82
+    },
+    "pt": {
+      "ngram_overlap": 0.2529,
+      "sentence_verbatim": 0.1098,
+      "n_our_grams": 1301,
+      "n_our_sentences": 82
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\053-1-conceitos-de-licencas-de-conteudo-aberto.mdx",
+    "code": "050",
+    "objective": "053.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1030,
+      "n_our_sentences": 74
+    },
+    "pt": {
+      "ngram_overlap": 0.3214,
+      "sentence_verbatim": 0.1081,
+      "n_our_grams": 1030,
+      "n_our_sentences": 74
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\053-2-licencas-creative-commons.mdx",
+    "code": "050",
+    "objective": "053.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0019,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1032,
+      "n_our_sentences": 63
+    },
+    "pt": {
+      "ngram_overlap": 0.3556,
+      "sentence_verbatim": 0.0635,
+      "n_our_grams": 1032,
+      "n_our_sentences": 63
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\053-3-outras-licencas-de-conteudo-aberto.mdx",
+    "code": "050",
+    "objective": "053.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0098,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1019,
+      "n_our_sentences": 63
+    },
+    "pt": {
+      "ngram_overlap": 0.2601,
+      "sentence_verbatim": 0.0635,
+      "n_our_grams": 1019,
+      "n_our_sentences": 63
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\054-1-modelos-de-negocios-para-desenvolvimento-de-software.mdx",
+    "code": "050",
+    "objective": "054.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1173,
+      "n_our_sentences": 69
+    },
+    "pt": {
+      "ngram_overlap": 0.3197,
+      "sentence_verbatim": 0.087,
+      "n_our_grams": 1173,
+      "n_our_sentences": 69
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\054-2-modelos-de-negocios-para-prestadores-de-servicos.mdx",
+    "code": "050",
+    "objective": "054.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1130,
+      "n_our_sentences": 59
+    },
+    "pt": {
+      "ngram_overlap": 0.377,
+      "sentence_verbatim": 0.1186,
+      "n_our_grams": 1130,
+      "n_our_sentences": 59
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\054-3-conformidade-e-reducao-de-riscos.mdx",
+    "code": "050",
+    "objective": "054.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0017,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1201,
+      "n_our_sentences": 71
+    },
+    "pt": {
+      "ngram_overlap": 0.4005,
+      "sentence_verbatim": 0.1268,
+      "n_our_grams": 1201,
+      "n_our_sentences": 71
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\055-1-modelos-de-desenvolvimento-de-software.mdx",
+    "code": "050",
+    "objective": "055.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1348,
+      "n_our_sentences": 97
+    },
+    "pt": {
+      "ngram_overlap": 0.1602,
+      "sentence_verbatim": 0.0515,
+      "n_our_grams": 1348,
+      "n_our_sentences": 97
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\055-2-gestao-de-produtos-gestao-de-lancamentos.mdx",
+    "code": "050",
+    "objective": "055.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1131,
+      "n_our_sentences": 79
+    },
+    "pt": {
+      "ngram_overlap": 0.1972,
+      "sentence_verbatim": 0.0759,
+      "n_our_grams": 1131,
+      "n_our_sentences": 79
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\055-3-gestao-da-comunidade.mdx",
+    "code": "050",
+    "objective": "055.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1375,
+      "n_our_sentences": 107
+    },
+    "pt": {
+      "ngram_overlap": 0.1993,
+      "sentence_verbatim": 0.0748,
+      "n_our_grams": 1375,
+      "n_our_sentences": 107
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\056-1-ferramentas-de-desenvolvimento.mdx",
+    "code": "050",
+    "objective": "056.1",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1428,
+      "n_our_sentences": 95
+    },
+    "pt": {
+      "ngram_overlap": 0.2829,
+      "sentence_verbatim": 0.0947,
+      "n_our_grams": 1428,
+      "n_our_sentences": 95
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\056-2-gestao-do-codigo-fonte.mdx",
+    "code": "050",
+    "objective": "056.2",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1253,
+      "n_our_sentences": 83
+    },
+    "pt": {
+      "ngram_overlap": 0.2706,
+      "sentence_verbatim": 0.0602,
+      "n_our_grams": 1253,
+      "n_our_sentences": 83
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\056-3-ferramentas-de-comunicacao-e-colaboracao.mdx",
+    "code": "050",
+    "objective": "056.3",
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1141,
+      "n_our_sentences": 91
+    },
+    "pt": {
+      "ngram_overlap": 0.2892,
+      "sentence_verbatim": 0.1099,
+      "n_our_grams": 1141,
+      "n_our_sentences": 91
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\050\\visao-geral.mdx",
+    "code": "050",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 374,
+      "n_our_sentences": 18
+    },
+    "pt": {
+      "ngram_overlap": 0.1497,
+      "sentence_verbatim": 0.3889,
+      "n_our_grams": 374,
+      "n_our_sentences": 18
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\101-1-determinar-e-definir-configuracoes-de-hardware.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0013,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 785,
+      "n_our_sentences": 50
+    },
+    "pt": {
+      "ngram_overlap": 0.4306,
+      "sentence_verbatim": 0.22,
+      "n_our_grams": 785,
+      "n_our_sentences": 50
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\101-2-inicializacao-do-sistema.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0086,
+      "sentence_verbatim": 0.0204,
+      "n_our_grams": 700,
+      "n_our_sentences": 49
+    },
+    "pt": {
+      "ngram_overlap": 0.3471,
+      "sentence_verbatim": 0.1837,
+      "n_our_grams": 700,
+      "n_our_sentences": 49
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\101-3-alterar-niveis-de-execucao-destinos-de-energia.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0023,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 854,
+      "n_our_sentences": 64
+    },
+    "pt": {
+      "ngram_overlap": 0.192,
+      "sentence_verbatim": 0.1094,
+      "n_our_grams": 854,
+      "n_our_sentences": 64
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\102-1-definir-o-esquema-de-particoes-do-disco.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0021,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 473,
+      "n_our_sentences": 30
+    },
+    "pt": {
+      "ngram_overlap": 0.1712,
+      "sentence_verbatim": 0.0667,
+      "n_our_grams": 473,
+      "n_our_sentences": 30
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\102-2-instalar-um-gerenciador-de-inicializacao.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0815,
+      "sentence_verbatim": 0.1228,
+      "n_our_grams": 1006,
+      "n_our_sentences": 57
+    },
+    "pt": {
+      "ngram_overlap": 0.331,
+      "sentence_verbatim": 0.3333,
+      "n_our_grams": 1006,
+      "n_our_sentences": 57
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\102-3-gerenciar-bibliotecas-compartilhadas.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.1753,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 907,
+      "n_our_sentences": 49
+    },
+    "pt": {
+      "ngram_overlap": 0.2701,
+      "sentence_verbatim": 0.102,
+      "n_our_grams": 907,
+      "n_our_sentences": 49
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\102-4-gerenciamento-de-pacotes-do-debian.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0247,
+      "sentence_verbatim": 0.0208,
+      "n_our_grams": 648,
+      "n_our_sentences": 48
+    },
+    "pt": {
+      "ngram_overlap": 0.3086,
+      "sentence_verbatim": 0.1042,
+      "n_our_grams": 648,
+      "n_our_sentences": 48
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\102-5-uso-e-gerenciamento-de-pacotes-com-rpm.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0306,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 589,
+      "n_our_sentences": 54
+    },
+    "pt": {
+      "ngram_overlap": 0.1273,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 589,
+      "n_our_sentences": 54
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\102-6-linux-virtualizado.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.1867,
+      "sentence_verbatim": 0.1613,
+      "n_our_grams": 1055,
+      "n_our_sentences": 62
+    },
+    "pt": {
+      "ngram_overlap": 0.254,
+      "sentence_verbatim": 0.1935,
+      "n_our_grams": 1055,
+      "n_our_sentences": 62
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\103-1-trabalho-na-linha-de-comando.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0372,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 860,
+      "n_our_sentences": 56
+    },
+    "pt": {
+      "ngram_overlap": 0.2895,
+      "sentence_verbatim": 0.1429,
+      "n_our_grams": 860,
+      "n_our_sentences": 56
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\103-2-processar-fluxos-de-texto-usando-filtros.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.1269,
+      "sentence_verbatim": 0.1471,
+      "n_our_grams": 599,
+      "n_our_sentences": 34
+    },
+    "pt": {
+      "ngram_overlap": 0.1352,
+      "sentence_verbatim": 0.1471,
+      "n_our_grams": 599,
+      "n_our_sentences": 34
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\103-3-gerenciamento-basico-de-arquivos.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 580,
+      "n_our_sentences": 32
+    },
+    "pt": {
+      "ngram_overlap": 0.0103,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 580,
+      "n_our_sentences": 32
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\103-4-usando-fluxos-pipes-e-redirecionamentos.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0076,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 526,
+      "n_our_sentences": 31
+    },
+    "pt": {
+      "ngram_overlap": 0.0076,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 526,
+      "n_our_sentences": 31
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\103-5-criar-monitorar-e-eliminar-processos.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 562,
+      "n_our_sentences": 15
+    },
+    "pt": {
+      "ngram_overlap": 0.0036,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 562,
+      "n_our_sentences": 15
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\103-6-modificar-prioridades-de-execucao.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 537,
+      "n_our_sentences": 24
+    },
+    "pt": {
+      "ngram_overlap": 0.0037,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 537,
+      "n_our_sentences": 24
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\103-7-pesquisar-usando-expressoes-regulares.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.015,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 466,
+      "n_our_sentences": 13
+    },
+    "pt": {
+      "ngram_overlap": 0.015,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 466,
+      "n_our_sentences": 13
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\103-8-edicao-basica-de-arquivos-com-o-vi.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 746,
+      "n_our_sentences": 21
+    },
+    "pt": {
+      "ngram_overlap": 0.0027,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 746,
+      "n_our_sentences": 21
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\104-1-criar-particoes-e-sistemas-de-arquivos.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0282,
+      "sentence_verbatim": 0.0441,
+      "n_our_grams": 1242,
+      "n_our_sentences": 68
+    },
+    "pt": {
+      "ngram_overlap": 0.4831,
+      "sentence_verbatim": 0.4706,
+      "n_our_grams": 1242,
+      "n_our_sentences": 68
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\104-2-manutencao-da-integridade-de-sistemas-de-arquivos.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0229,
+      "sentence_verbatim": 0.0227,
+      "n_our_grams": 830,
+      "n_our_sentences": 44
+    },
+    "pt": {
+      "ngram_overlap": 0.359,
+      "sentence_verbatim": 0.3409,
+      "n_our_grams": 830,
+      "n_our_sentences": 44
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\104-3-controle-da-montagem-e-desmontagem.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0664,
+      "sentence_verbatim": 0.0667,
+      "n_our_grams": 708,
+      "n_our_sentences": 45
+    },
+    "pt": {
+      "ngram_overlap": 0.3093,
+      "sentence_verbatim": 0.1556,
+      "n_our_grams": 708,
+      "n_our_sentences": 45
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\104-5-controlar-permissoes-e-propriedades-de-arquivos.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0931,
+      "sentence_verbatim": 0.0781,
+      "n_our_grams": 1299,
+      "n_our_sentences": 64
+    },
+    "pt": {
+      "ngram_overlap": 0.3518,
+      "sentence_verbatim": 0.3125,
+      "n_our_grams": 1299,
+      "n_our_sentences": 64
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\104-6-criar-e-alterar-links-simbolicos-e-hardlinks.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.1224,
+      "sentence_verbatim": 0.1167,
+      "n_our_grams": 899,
+      "n_our_sentences": 60
+    },
+    "pt": {
+      "ngram_overlap": 0.337,
+      "sentence_verbatim": 0.2167,
+      "n_our_grams": 899,
+      "n_our_sentences": 60
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\104-7-localizacao-de-arquivos-de-sistema.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0169,
+      "sentence_verbatim": 0.0208,
+      "n_our_grams": 888,
+      "n_our_sentences": 48
+    },
+    "pt": {
+      "ngram_overlap": 0.3086,
+      "sentence_verbatim": 0.1875,
+      "n_our_grams": 888,
+      "n_our_sentences": 48
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\101\\visao-geral.mdx",
+    "code": "101",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 464,
+      "n_our_sentences": 30
+    },
+    "pt": {
+      "ngram_overlap": 0.1466,
+      "sentence_verbatim": 0.3333,
+      "n_our_grams": 464,
+      "n_our_sentences": 30
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\105-1-personalizar-e-trabalhar-no-ambiente-shell.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0155,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 967,
+      "n_our_sentences": 55
+    },
+    "pt": {
+      "ngram_overlap": 0.1117,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 967,
+      "n_our_sentences": 55
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\105-2-editar-e-escrever-scripts-simples.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0767,
+      "sentence_verbatim": 0.087,
+      "n_our_grams": 613,
+      "n_our_sentences": 23
+    },
+    "pt": {
+      "ngram_overlap": 0.1093,
+      "sentence_verbatim": 0.087,
+      "n_our_grams": 613,
+      "n_our_sentences": 23
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\106-1-instalar-e-configurar-o-x11.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0269,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 520,
+      "n_our_sentences": 39
+    },
+    "pt": {
+      "ngram_overlap": 0.0692,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 520,
+      "n_our_sentences": 39
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\106-2-desktops-graficos.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 509,
+      "n_our_sentences": 40
+    },
+    "pt": {
+      "ngram_overlap": 0.0648,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 509,
+      "n_our_sentences": 40
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\106-3-acessibilidade.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 550,
+      "n_our_sentences": 45
+    },
+    "pt": {
+      "ngram_overlap": 0.1273,
+      "sentence_verbatim": 0.0222,
+      "n_our_grams": 550,
+      "n_our_sentences": 45
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\107-1-administrar-contas-de-utilizador-grupos-e-ficheiros-de-sistema.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0909,
+      "sentence_verbatim": 0.075,
+      "n_our_grams": 616,
+      "n_our_sentences": 40
+    },
+    "pt": {
+      "ngram_overlap": 0.1136,
+      "sentence_verbatim": 0.075,
+      "n_our_grams": 616,
+      "n_our_sentences": 40
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\107-2-automatizar-e-agendar-tarefas-administrativas.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.1241,
+      "sentence_verbatim": 0.0263,
+      "n_our_grams": 693,
+      "n_our_sentences": 38
+    },
+    "pt": {
+      "ngram_overlap": 0.1515,
+      "sentence_verbatim": 0.0263,
+      "n_our_grams": 693,
+      "n_our_sentences": 38
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\107-3-localizacao-e-internacionalizacao.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0593,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 506,
+      "n_our_sentences": 38
+    },
+    "pt": {
+      "ngram_overlap": 0.087,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 506,
+      "n_our_sentences": 38
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\108-1-manutencao-da-data-e-hora-do-sistema.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0591,
+      "sentence_verbatim": 0.0351,
+      "n_our_grams": 829,
+      "n_our_sentences": 57
+    },
+    "pt": {
+      "ngram_overlap": 0.1508,
+      "sentence_verbatim": 0.0351,
+      "n_our_grams": 829,
+      "n_our_sentences": 57
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\108-2-log-do-sistema.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0536,
+      "sentence_verbatim": 0.0189,
+      "n_our_grams": 915,
+      "n_our_sentences": 53
+    },
+    "pt": {
+      "ngram_overlap": 0.1388,
+      "sentence_verbatim": 0.0377,
+      "n_our_grams": 915,
+      "n_our_sentences": 53
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\108-3-fundamentos-de-mta-mail-transfer-agent.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0118,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 509,
+      "n_our_sentences": 39
+    },
+    "pt": {
+      "ngram_overlap": 0.0452,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 509,
+      "n_our_sentences": 39
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\108-4-configurar-impressoras-e-impressao.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0165,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 545,
+      "n_our_sentences": 39
+    },
+    "pt": {
+      "ngram_overlap": 0.0294,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 545,
+      "n_our_sentences": 39
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\109-1-fundamentos-de-protocolos-de-internet.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0819,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 733,
+      "n_our_sentences": 41
+    },
+    "pt": {
+      "ngram_overlap": 0.1473,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 733,
+      "n_our_sentences": 41
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\109-2-configuracao-persistente-de-rede.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0595,
+      "sentence_verbatim": 0.0294,
+      "n_our_grams": 504,
+      "n_our_sentences": 34
+    },
+    "pt": {
+      "ngram_overlap": 0.1071,
+      "sentence_verbatim": 0.0294,
+      "n_our_grams": 504,
+      "n_our_sentences": 34
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\109-3-solucoes-para-problemas-simples-de-rede.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.1375,
+      "sentence_verbatim": 0.0333,
+      "n_our_grams": 640,
+      "n_our_sentences": 30
+    },
+    "pt": {
+      "ngram_overlap": 0.1469,
+      "sentence_verbatim": 0.0333,
+      "n_our_grams": 640,
+      "n_our_sentences": 30
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\109-4-configurar-dns-cliente.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0792,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 606,
+      "n_our_sentences": 35
+    },
+    "pt": {
+      "ngram_overlap": 0.137,
+      "sentence_verbatim": 0.0286,
+      "n_our_grams": 606,
+      "n_our_sentences": 35
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\110-1-tarefas-administrativas-de-seguranca.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0569,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1055,
+      "n_our_sentences": 62
+    },
+    "pt": {
+      "ngram_overlap": 0.1052,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1055,
+      "n_our_sentences": 62
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\110-2-configurar-a-seguranca-do-host.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0161,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 623,
+      "n_our_sentences": 37
+    },
+    "pt": {
+      "ngram_overlap": 0.0674,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 623,
+      "n_our_sentences": 37
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\110-3-protecao-de-dados-com-criptografia.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0455,
+      "sentence_verbatim": 0.0169,
+      "n_our_grams": 901,
+      "n_our_sentences": 59
+    },
+    "pt": {
+      "ngram_overlap": 0.0966,
+      "sentence_verbatim": 0.0169,
+      "n_our_grams": 901,
+      "n_our_sentences": 59
+    }
+  },
+  {
+    "file": "frontend\\src\\content\\manuals\\102\\visao-geral.mdx",
+    "code": "102",
+    "objective": null,
+    "status": "ok",
+    "en": {
+      "ngram_overlap": 0.0,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 419,
+      "n_our_sentences": 21
+    },
+    "pt": {
+      "ngram_overlap": 0.1146,
+      "sentence_verbatim": 0.2857,
+      "n_our_grams": 419,
+      "n_our_sentences": 21
+    }
+  }
+]

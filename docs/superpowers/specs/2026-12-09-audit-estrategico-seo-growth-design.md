@@ -159,7 +159,7 @@
 ### P0 — risco existencial
 | Item | Impacte | Esforço | Dependências | Critério de conclusão |
 |---|---|---|---|---|
-| **D1. Declarar autoria + disclaimer (copy do site actualizada 2026-12-09); varrimento de similaridade one-off dos 114 tópicos vs LPI PT/EN; carta opcional à LPI** | Alto (segurança jurídica) | M | — | Copy sem alegações de proveniência + disclaimer visível (feito); script de similaridade executado com relatório guardado em `docs/`; sem correspondências verbatim relevantes |
+| **D1. Declarar autoria + disclaimer (copy do site actualizada 2026-12-09); varrimento de similaridade one-off dos 114 tópicos vs LPI PT/EN; carta opcional à LPI** | Alto (segurança jurídica) | M | — | **Executado 2026-12-09** (`scripts/similarity_scan.py` + `docs/similarity-scan-2026-12-09.{json,md}` + `docs/similarity-review-2026-12-09.md`): 146 ficheiros vs PDFs oficiais LPI (EN+PT); **86 originais (59%), 40 baixa sobreposição (27%), 20 em revisão manual (14%)** — concentrados no manual 101 (partições/sistemas de ficheiros/permisões) + ficheiros `visao-geral` + pontuais 020/030/050. Sobreposição EN = output de comandos (não protegido). **Acção recomendada: reescrever os 20 tópicos em expressão própria antes de escalar conteúdo/SEO.** |
 | **D2. Alinhar 010 ao Linux Essentials 2.0 (010-200)** | Alto (confiança/SEO) | L | D1 (licença permite reescrita?) | Mapa objetivo-a-objetivo 1.6→2.0 publicado; tópicos 011–015 reescritos ou marcados «v1.6 (legado)» com aviso; quizzes regenerados para 2.0 |
 | **D3. Colocar 050 Open Source Essentials + planeamento LPIC-2 (201/202 v4.5)** | Médio | M | D1 | Cobertura declarada no roadmap público + primeiro tópico 050 publicado |
 
