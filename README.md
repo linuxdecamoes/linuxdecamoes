@@ -5,7 +5,7 @@
 <h1 align="center">Linux de Camões</h1>
 
 <p align="center">
-  <em>Plataforma open-source de aprendizagem de Linux, baseada nos manuais oficiais de certificação LPI — em português europeu.</em>
+  <em>Plataforma open-source de aprendizagem de administração de sistemas Linux — conteúdo original em português europeu, alinhado com os objetivos públicos do Linux Essentials e do LPIC-1.</em>
 </p>
 
 <p align="center">
@@ -18,18 +18,21 @@
 
 ## Sobre o projeto
 
-O **Linux de Camões** é uma plataforma interativa e open-source para estudar administração de sistemas Linux com base nos manuais oficiais de certificação **LPI** (Linux Professional Institute).
+O **Linux de Camões** é uma plataforma interativa e open-source para estudar administração de sistemas Linux.
 
-O problema que resolve: quem estuda para a certificação LPI encontra dois obstáculos — falta de material de qualidade em português europeu, e ausência de ferramentas interativas que acompanhem o programa oficial.
+O problema que resolve: quem estuda para as certificações de Linux encontra dois obstáculos — falta de material de qualidade em português europeu, e ausência de ferramentas interativas que acompanhem os programas de certificação.
+
+O conteúdo da plataforma é **original**, escrito em português europeu e alinhado com os objetivos públicos dos exames Linux Essentials e LPIC-1 (Linux Professional Institute). O projeto não é afiliado nem endossado pelo LPI; as marcas dos exames são usadas em uso nominativo.
 
 A plataforma combina:
 
-- **119 tópicos LPI** em MDX premium, com callouts, blocos de terminal formatados e navegação por objetivos
+- **114 tópicos em 6 manuais** em MDX premium, com callouts, blocos de terminal formatados e navegação por objetivos
 - **Assistente conversacional com RAG** — faz perguntas sobre Linux e obtém respostas fundamentadas nos manuais, com citações
 - **Quizzes de repetição espaçada (SM-2)** gerados por IA, com revisão programada
+- **Terminal Lab** — sandbox Linux efémera por utilizador no browser, com assistente de tarefas verificáveis
 - **Dashboard de progresso** com métricas por manual, módulo e tópico
 
-> **Estado:** Alpha. Funcionalidades principais implementadas. Terminal interativo em desenvolvimento.
+> **Estado:** Alpha. Funcionalidades principais implementadas e verificadas; o Terminal Lab está funcional em ambiente local e aguarda deploy de produção.
 
 ## Stack tecnológica
 
@@ -38,15 +41,18 @@ A plataforma combina:
 | **Frontend** | Next.js 16.2.10 (App Router, Turbopack) · React 19 · Tailwind v4 · shadcn/ui (`@base-ui/react`) · Clerk (autenticação) · Inter + JetBrains Mono · lucide-react |
 | **Backend** | FastAPI (Python 3.12) · SQLAlchemy/SQLModel · Alembic |
 | **Base de Dados** | PostgreSQL 16 |
-| **RAG** | FAISS + `sentence-transformers` (`paraphrase-multilingual-MiniLM-L12-v2`) · Groq (`gpt-oss-20b`) |
+| **RAG** | FAISS + `sentence-transformers` (`paraphrase-multilingual-MiniLM-L12-v2`) · Groq (chat: `llama-3.1-8b-instant`; quizzes: `openai/gpt-oss-20b`) |
 | **Auth** | Clerk (JWT, proteção de rotas, tier grátis 10k MAU) |
 | **Conteúdo** | MDX + remark-gfm (tabelas GFM) + rehype-slug + gray-matter |
 | **Quizzes** | Algoritmo SM-2 (repetição espaçada), geração via LLM |
 
 ## Funcionalidades
 
-### 📘 Manuais LPI
-119 tópicos dos manuais 010 (Linux Essentials), 020 (Security), 030 (Web Development), 101 e 102 (LPIC-1). Navegação por objetivos de certificação, tabelas GFM interativas com copy-to-clipboard, callouts (Nota/Dica/Aviso/Perigo), TOC com scroll-spy e barra de progresso de leitura.
+### 📘 Manuais
+114 tópicos em 6 manuais: 010 (Linux Essentials), 020 (Security), 030 (Web Development), 050 (Open Source) e 101/102 (LPIC-1). Navegação por objetivos de certificação, tabelas GFM interativas com copy-to-clipboard, callouts (Nota/Dica/Aviso/Perigo), TOC com scroll-spy e barra de progresso de leitura.
+
+### 🖥️ Terminal Lab
+Sandbox Linux efémera por utilizador (contentor Docker com limites de recursos), terminal xterm.js no browser via WebSockets, e assistente de tarefas verificáveis: cada tarefa é validada por um comando de verificação executado na sandbox do próprio aluno, com progresso persistido.
 
 ### 🔍 Chat com RAG
 Assistente conversacional que responde com base nos 1831 chunks extraídos dos manuais LPI. Cada resposta inclui fontes com pontuação de relevância. Backend: FAISS + Groq.
@@ -55,7 +61,7 @@ Assistente conversacional que responde com base nos 1831 chunks extraídos dos m
 Geração automática de 5 questões por tópico via LLM. Algoritmo de repetição espaçada SM-2: respostas corretas aumentam o intervalo de revisão; erradas reduzem-no. Quizzes pendentes aparecem no dashboard.
 
 ### 📊 Dashboard de progresso
-Visão geral do progresso por manual e módulo. Sequência de dias consecutivos de estudo. Estatísticas de quizzes realizados e pendentes.
+Visão geral do progresso por manual e módulo. Sequência de estudo calculada a partir de dados reais (quizzes e tarefas de lab). Estatísticas de quizzes realizados e pendentes.
 
 ## Arquitetura
 
@@ -74,7 +80,7 @@ Visão geral do progresso por manual e módulo. Sequência de dias consecutivos 
                            │ REST              │ (build-time)
                    ┌───────▼──────┐   ┌───────▼──────────────┐
                    │  Backend     │   │  Vault → MDX pipeline │
-                   │  FastAPI     │   │  (119 tópicos LPI)   │
+                   │  FastAPI     │   │  (114 tópicos)       │
                    │  :8000       │   └──────────────────────┘
                    └───┬──────┬──┘
                        │      │
@@ -150,9 +156,9 @@ linuxdecamoes/
 │   ├── src/app/             # Rotas: /, /sobre, /manuals, /dashboard, /lab, /sign-in
 │   ├── src/components/      # Componentes UI (shadcn) + dashboard + manuais
 │   ├── src/lib/             # API client, manuais data, utilitários
-│   └── src/content/manuals/ # 119 tópicos LPI em MDX
+│   └── src/content/manuals/ # 114 tópicos em MDX
 ├── backend/                 # FastAPI
-│   ├── api/                 # Routers: users, manuals, quizzes, study, chat
+│   ├── api/                 # Routers: users, manuals, quizzes, study, chat, terminal, lab
 │   ├── models/              # SQLAlchemy models
 │   ├── rag/                 # RAG pipeline (FAISS + embeddings + Groq)
 │   └── db/                  # Configuração de base de dados
@@ -169,19 +175,34 @@ linuxdecamoes/
 | `GROQ_API_KEY` | Sim | Chave da API Groq para LLM | https://console.groq.com/keys |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Sim | Chave pública Clerk (frontend) | https://dashboard.clerk.com |
 | `CLERK_SECRET_KEY` | Sim | Chave secreta Clerk (backend/frontend) | https://dashboard.clerk.com |
+| `CLERK_JWKS_URL` | Para o Terminal Lab | URL JWKS do Clerk (validação de sessões na sandbox) | https://dashboard.clerk.com |
 | `DATABASE_URL` | Sim | URL de conexão PostgreSQL | Configuração local |
 
-## Estado do desenvolvimento
+## Estado do projeto (Alpha)
+
+O que **funciona hoje** (verificado localmente e em produção no site público):
+
+- Manuais (114 tópicos), pesquisa, chat RAG, quizzes SM-2 e dashboard de progresso
+- Autenticação Clerk e rotas protegidas
+- Terminal Lab com assistente de tarefas verificáveis — **verificado em ambiente local**;
+  o deploy de produção (imagem sandbox + JWKS na VPS) está pendente
+
+O que **falta** (backlog público em `readme/07-Roadmap.md`):
+
+- Deploy do Terminal Lab para produção e migração RAG para pgvector
+- Medição de tráfego (Search Console + analytics privativo)
+- Simulados públicos, cluster de páginas de comandos e hubs de certificação
 
 | Fase | Estado |
 |------|--------|
-| 0 — Contexto e planeamento | ✅ |
+| 0 — Contexto e planeamento (Vault) | ✅ |
 | 1 — Repositório e setup | ✅ |
-| 2 — Frontend base | ✅ |
-| 3 — Backend API | ✅ |
+| 2 — Frontend base (OKLCH, Bento, auth) | ✅ |
+| 3 — Backend API (FastAPI + PostgreSQL) | ✅ |
 | 4 — RAG (chat com manuais) | ✅ |
-| 5 — Quizzes SM-2 | 🟡 Parcial (62/92 tópicos com quizzes) |
-| 6 — Terminal interativo | 🔄 Em desenvolvimento |
+| 5 — Quizzes SM-2 (92/92 tópicos, 460 quizzes) | ✅ |
+| 6 — Terminal K8s | — fora de âmbito (substituído pela fase 7) |
+| 7 — Terminal Lab (sandbox + tarefas) | 🟡 Local verificado / deploy VPS pendente |
 
 ## Licença
 
