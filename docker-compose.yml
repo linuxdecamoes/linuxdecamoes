@@ -25,7 +25,17 @@ services:
       - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-kubeai}:${POSTGRES_PASSWORD:-kubeai}@db:5432/${POSTGRES_DB:-kubeai}
       - CLERK_SECRET_KEY=${CLERK_SECRET_KEY}
       - CLERK_PUBLISHABLE_KEY=${CLERK_PUBLISHABLE_KEY}
+      - CLERK_JWKS_URL=${CLERK_JWKS_URL}
       - GROQ_API_KEY=${GROQ_API_KEY}
+      # Terminal Lab (Fase 7) — sandbox Linux por utilizador
+      - TERMINAL_ENABLED=${TERMINAL_ENABLED:-true}
+      - SANDBOX_IMAGE=${SANDBOX_IMAGE:-linuxdecamoes/sandbox:latest}
+      - SANDBOX_IDLE_TTL_MINUTES=${SANDBOX_IDLE_TTL_MINUTES:-30}
+      - SANDBOX_MAX_SESSIONS=${SANDBOX_MAX_SESSIONS:-20}
+    volumes:
+      # Necessário para o backend criar e gestão de contentores sandbox (ver spec
+      # 2026-12-09-terminal-sandbox-linux §6 — risco aceite e documentado).
+      - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
       db:
         condition: service_healthy

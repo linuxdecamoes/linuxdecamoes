@@ -12,13 +12,17 @@ from api.manuals import router as manuals_router
 from api.quizzes import router as quizzes_router
 from api.study import router as study_router
 from api.chat import router as chat_router
+from api.terminal import router as terminal_router
+from sandbox.manager import sandbox_manager
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+    await sandbox_manager.start_reaper()
     yield
+    await sandbox_manager.stop_reaper()
     await engine.dispose()
 
 
@@ -45,6 +49,7 @@ app.include_router(manuals_router, prefix="/api")
 app.include_router(quizzes_router, prefix="/api")
 app.include_router(study_router, prefix="/api")
 app.include_router(chat_router, prefix="/api")
+app.include_router(terminal_router, prefix="/api")
 
 
 @app.get("/api/health")
