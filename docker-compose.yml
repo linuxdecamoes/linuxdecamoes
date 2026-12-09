@@ -49,6 +49,10 @@ services:
       - "127.0.0.1:3001:3000"
     environment:
       - API_INTERNAL_URL=http://backend:8000
+      # Base pública da API para o browser (rota /api/config). Vazio ⇒
+      # same-origin (produção via NGINX). Em dev local o env_file já traz
+      # NEXT_PUBLIC_API_URL, lido em runtime pela rota /api/config.
+      - API_BASE_URL=${API_BASE_URL:-}
     env_file:
       - ./frontend/.env.local
     depends_on:

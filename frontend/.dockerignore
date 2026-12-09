@@ -10,3 +10,9 @@ node_modules
 # Ficheiros do próprio Docker (não pertencem à imagem).
 Dockerfile
 .dockerignore
+
+# Envs locais: NUNCA entrar na imagem (secrets + inlining indevido no build).
+# As envs chegam em runtime via compose (env_file / environment).
+.env
+.env.*
+!.env.example

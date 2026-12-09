@@ -1,0 +1,14 @@
+# Envs locais: NUNCA entrar na imagem (secrets).
+# As envs chegam em runtime via compose (environment / env_file).
+.env
+.env.*
+!.env.example
+
+# Dependências e artefactos locais
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dados RAG grandes: obrigatórios no build? Sim (FAISS + chunks) — manter.
+# (backend/data/lpi.index e chunks.jsonl fazem parte da imagem de propósito.)
