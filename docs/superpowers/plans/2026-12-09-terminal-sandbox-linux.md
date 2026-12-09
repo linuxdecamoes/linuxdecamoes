@@ -70,6 +70,36 @@
   `cap_add NET_RAW` é a solução portável.
 - O JWKS da instância Clerk de dev pode ser derivado da publishable key
   (base64 do domínio) — útil para configurar `CLERK_JWKS_URL` localmente.
+- **Testar através do caminho real de entrega** (bundle compilado + CSP do
+  browser), não só a API diretamente — ver Incidente abaixo.
+
+## Incidente 2026-12-09 — spinner infinito no browser do utilizador
+
+O utilizador abriu `/lab` autenticado e o estado «A criar a tua sandbox
+Linux…» ficou infinito. O meu E2E tinha testado a API diretamente
+(`ws://localhost:8000`), não o caminho real (bundle + CSP). Três causas
+raiz acumuladas:
+
+1. **CSP a bloquear WebSocket:** `connect-src` do `next.config.ts` não
+   incluía nenhuma origem `ws:`/`wss:` — `'self'` não cobre WebSocket. O
+   browser bloqueava a ligação do xterm.js. → corrigido com as origens ws
+   (dev + produção) em `connect-src`.
+2. **Config de runtime inexistente + secrets no build:** o bundle é
+   construído sem as envs (o `env_file` do compose só vale em runtime) e,
+   pior, `.dockerignore` não excluíam `.env*` — o `.env.local` entrava no
+   contexto de build (secrets em camadas da imagem + inlining indevido).
+   → nova rota `/api/config` (leitura em runtime) + `.dockerignore`
+   `.env*` no frontend e no backend.
+3. **Cadeia `??` com string vazia:** `API_BASE_URL=""` (não-nullish)
+   vencía o fallback. → `||` em vez de `??`.
+
+**Rede de segurança adicionada:** timeout de handshake WS (8s) e de
+`getToken()` (5s) — o estado «a criar» nunca fica infinito; o utilizador
+recebe um erro acionável com botão de reconexão.
+
+**Verificação pós-fix (contentor real):** `/api/config` →
+`{"apiBaseUrl":"http://localhost:8000"}`; CSP servida inclui
+`ws://localhost:8000`; lint 0 erros; build OK.
 
 ## Ordem de execução
 T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8 (commits por task).
