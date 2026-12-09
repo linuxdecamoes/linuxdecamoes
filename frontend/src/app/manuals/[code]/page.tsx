@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   return {
     title: manual.title,
-    description: `${manual.description} — ${manual.topics.length} tópicos alinhados ao exame ${manual.code} (${levelLabel}).`,
+    description: `${manual.description} Estuda os ${manual.topics.length} tópicos alinhados ao exame ${manual.code} (${levelLabel}).`,
     keywords: [
       "manuais LPI", manual.title, `LPI ${manual.code}`, levelLabel,
       "certificação Linux", "tópicos Linux", "estudo Linux", "PT-PT",
@@ -34,7 +34,7 @@ export async function generateMetadata({
     alternates: { canonical: `/manuals/${code}` },
     openGraph: {
       title: `${manual.title} — Manuais Linux`,
-      description: `${manual.description} — ${manual.topics.length} tópicos do manual oficial ${manual.code} da certificação ${levelLabel}.`,
+      description: `${manual.description} Estuda os ${manual.topics.length} tópicos do manual oficial ${manual.code} da certificação ${levelLabel}.`,
       type: "website",
       locale: "pt_PT",
       images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: manual.title }],

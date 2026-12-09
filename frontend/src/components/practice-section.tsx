@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Terminal, Timer } from "lucide-react"
 
 export function PracticeSection() {
@@ -27,19 +28,22 @@ export function PracticeSection() {
             </p>
           </div>
 
-          <div className="border border-dashed border-border bg-secondary p-6">
+          <div className="border border-border bg-card p-6">
             <div className="mb-3 flex items-center gap-2">
-              <Terminal aria-hidden="true" className="h-5 w-5 text-muted-foreground" />
-              <h3 className="font-semibold text-foreground">Labs Kubernetes</h3>
+              <Terminal aria-hidden="true" className="h-5 w-5 text-primary" />
+              <h3 className="font-semibold text-foreground">Sandbox Linux</h3>
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Pratica comandos reais num ambiente isolado — sem medo de quebrar
-              nada. Ideal para quem quer ganhar confiança antes de tocar num
-              servidor de produção.
+              Pratica comandos reais num contentor Linux isolado — sem medo de
+              quebrar nada. Ideal para quem quer ganhar confiança antes de tocar
+              num servidor de produção.
             </p>
-            <span className="mt-3 inline-block border border-border px-2.5 py-0.5 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-              Em breve
-            </span>
+            <Link
+              href="/lab"
+              className="mt-3 inline-block border border-border px-2.5 py-0.5 font-mono text-xs uppercase tracking-wider text-primary transition-colors hover:bg-secondary"
+            >
+              Abrir o lab →
+            </Link>
           </div>
         </div>
       </div>

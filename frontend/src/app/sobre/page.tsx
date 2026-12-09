@@ -17,7 +17,7 @@ import { GithubIcon } from "@/components/icons"
 export const metadata: Metadata = {
   title: "Sobre",
   description:
-    "Conhece o projeto Linux de Camões: plataforma open-source de aprendizagem de Linux em português europeu, com conteúdo original alinhado aos objetivos públicos do Linux Essentials e LPIC-1. Open source, MIT License.",
+    "Projeto open-source de aprendizagem de Linux em português europeu: conteúdo original alinhado aos objetivos públicos do Linux Essentials e LPIC-1. MIT License.",
   keywords: [
     "Linux de Camões", "sobre", "projeto open-source", "aprendizagem Linux",
     "LPI", "certificação", "MIT License", "PT-PT",
@@ -85,8 +85,8 @@ const stackData = [
   { category: "IA / ML", tech: "Groq API + OpenAI GPT-OSS 20B", active: true, description: "Inferência cloud para RAG" },
   { category: "IA / ML", tech: "Algoritmo SM-2", active: true, description: "Repetição espaçada nos quizzes" },
   { category: "DevOps", tech: "Docker + Docker Compose", active: true, description: "Containerização e orquestração local" },
-  { category: "DevOps", tech: "Kubernetes (K8s)", active: false, description: "Pods efémeros para sandboxes por utilizador" },
-  { category: "DevOps", tech: "xterm.js + WebSockets", active: false, description: "Terminal Linux real no browser" },
+  { category: "DevOps", tech: "Docker Engine API", active: true, description: "Contentores Linux efémeros por utilizador (sandbox do /lab)" },
+  { category: "DevOps", tech: "xterm.js + WebSockets", active: true, description: "Terminal Linux real no browser" },
   { category: "DevOps", tech: "Redis", active: false, description: "Cache de sessões e dados em tempo real" },
 ]
 

@@ -34,7 +34,7 @@ const footerSections = [
     title: "Recursos",
     links: [
       { href: "/manuals", label: "Manuais Linux" },
-      { href: "/lab", label: "Sandbox Kubernetes" },
+      { href: "/lab", label: "Sandbox Linux" },
       { href: "/dashboard/chat", label: "Motor RAG" },
     ],
   },

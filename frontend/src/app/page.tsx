@@ -9,9 +9,10 @@ import { CommunitySection } from "@/components/community-section"
 import { getManuals } from "@/lib/api"
 
 export const metadata: Metadata = {
-  title: "Aprende Linux, ao teu ritmo, em português",
+  // absolute: a rota raiz não herda o template do layout (comportamento Next 16)
+  title: { absolute: "Linux de Camões — Aprende Linux em português" },
   description:
-    "A plataforma de aprendizagem de Linux em português europeu: conteúdo original, quizzes SM-2, IA com fontes e laboratório no browser. Prepara-te para os exames Linux Essentials e LPIC-1.",
+    "Plataforma open-source de aprendizagem de Linux em português europeu: conteúdo original, quizzes SM-2, IA com fontes e laboratório no browser — do zero à certificação.",
   openGraph: {
     title: "Linux de Camões — Aprende Linux em português",
     description:

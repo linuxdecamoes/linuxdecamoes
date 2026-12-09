@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 import Link from "next/link"
 import {
   BookOpen,
@@ -97,7 +98,7 @@ export default function ManualsPage() {
     {
       icon: Terminal,
       title: "4. Pratica no Lab",
-      description: "Terminal real em pods Kubernetes para aplicar o que aprendeste. (em breve)",
+      description: "Terminal Linux real no browser para aplicar o que aprendeste.",
     },
   ]
 
@@ -159,7 +160,15 @@ export default function ManualsPage() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl flex-1 px-4 py-16">
-        <ManualsExplorer manuals={manuals} />
+        <Suspense
+          fallback={
+            <div className="flex min-h-[400px] items-center justify-center text-sm text-muted-foreground">
+              A carregar manuais…
+            </div>
+          }
+        >
+          <ManualsExplorer manuals={manuals} />
+        </Suspense>
       </section>
 
       <section className="border-t border-border bg-card/40">

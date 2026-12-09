@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
+import { useSearchParams } from "next/navigation"
 import { Search, X } from "lucide-react"
 import type { Manual, ManualLevel } from "@/lib/manuals"
 import { ManualCard } from "./manual-card"
@@ -18,7 +19,9 @@ const FILTERS: { value: LevelFilter; label: string }[] = [
 ]
 
 export function ManualsExplorer({ manuals }: ManualsExplorerProps) {
-  const [query, setQuery] = useState("")
+  const searchParams = useSearchParams()
+  // Pré-preenche a pesquisa a partir de /manuals?q=... (SearchAction do schema WebSite)
+  const [query, setQuery] = useState(() => searchParams.get("q") ?? "")
   const [level, setLevel] = useState<LevelFilter>("todos")
 
   const filtered = useMemo(() => {
