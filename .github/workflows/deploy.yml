@@ -92,6 +92,13 @@ jobs:
             if command -v nginx >/dev/null 2>&1; then
               echo "  --- nginx -T (localizacoes/proxy) ---"
               nginx -T 2>/dev/null | grep -n "configuration file\|server_name\|location\|proxy_pass\|listen" | head -n 60
+              echo "  --- ficheiros de config (sites-enabled + conf.d) ---"
+              ls -la /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null
+              for f in /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*; do
+                [ -f "$f" ] || continue
+                echo "== $f"
+                cat "$f"
+              done
             fi
 
             echo "▶ NGINX: diagnostico do location /api/..."
