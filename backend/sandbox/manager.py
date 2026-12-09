@@ -237,6 +237,36 @@ class SandboxManager:
         """Redimensiona o tty do exec (frame de controlo `resize` do cliente)."""
         self.client.api.exec_resize(exec_id, height=rows, width=cols)
 
+    # ── comando one-shot (verificação de tarefas do lab) ──────────────
+
+    def run_command(self, session: SandboxSession, cmd: list[str]) -> tuple[int, str, str]:
+        """Corre um comando não interativo na sandbox da sessão.
+
+        Devolve `(exit_code, stdout, stderr)`. Usado pelo assistente de
+        tarefas (D13) para validar o estado real do sistema do aluno.
+        """
+        container = self._get_container(session.container_name)
+        if container is None or container.status != "running":
+            raise SandboxError("A sandbox já não está ativa. Reconecta, por favor.")
+        execution = self.client.api.exec_create(
+            container.id,
+            cmd=cmd,
+            stdin=False,
+            tty=False,
+            stdout=True,
+            stderr=True,
+            user=SANDBOX_USER,
+            workdir=f"/home/{SANDBOX_USER}",
+        )
+        stdout, stderr = self.client.api.exec_start(execution["Id"], demux=True)
+        inspect = self.client.api.exec_inspect(execution["Id"])
+        exit_code = int(inspect.get("ExitCode") or 0)
+        return (
+            exit_code,
+            (stdout or b"").decode("utf-8", errors="replace"),
+            (stderr or b"").decode("utf-8", errors="replace"),
+        )
+
     @staticmethod
     def close_socket(sock) -> None:
         try:

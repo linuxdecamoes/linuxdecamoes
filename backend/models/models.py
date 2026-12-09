@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import String, Text, Integer, Float, Boolean, DateTime, ForeignKey
+from sqlalchemy import String, Text, Integer, Float, Boolean, DateTime, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
 
@@ -17,6 +17,7 @@ class User(Base):
 
     progress: Mapped[list["UserProgress"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     quiz_results: Mapped[list["QuizResult"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    lab_tasks: Mapped[list["LabTaskProgress"]] = relationship(back_populates="user", cascade="all, delete-orphan")
 
 
 class Manual(Base):
@@ -59,6 +60,22 @@ class UserProgress(Base):
 
     user: Mapped["User"] = relationship(back_populates="progress")
     topic: Mapped["Topic"] = relationship(back_populates="user_progress")
+
+
+class LabTaskProgress(Base):
+    """Progresso do utilizador nas tarefas verificáveis do Terminal Lab (D13)."""
+
+    __tablename__ = "lab_task_progress"
+    __table_args__ = (UniqueConstraint("user_id", "task_key", name="uq_lab_task_user_task"),)
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id: Mapped[str] = mapped_column(String(64), ForeignKey("users.id"), index=True)
+    task_key: Mapped[str] = mapped_column(String(64), index=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    completed_at: Mapped[datetime] = mapped_column(DateTime, nullable=True)
+    last_checked_at: Mapped[datetime] = mapped_column(DateTime, nullable=True)
+
+    user: Mapped["User"] = relationship(back_populates="lab_tasks")
 
 
 class Quiz(Base):

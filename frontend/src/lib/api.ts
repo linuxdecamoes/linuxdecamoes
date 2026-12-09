@@ -66,6 +66,55 @@ export async function createUser(data: {
   });
 }
 
+/* ── Lab: assistente de tarefas (D13) ───────────────── */
+
+export type LabTask = {
+  id: string;
+  title: string;
+  prompt: string;
+  hint: string;
+  completed: boolean;
+  attempts: number;
+};
+
+export type LabObjective = {
+  key: string;
+  title: string;
+  description: string;
+  topic: { code: string; slug: string; title: string };
+  tasks: LabTask[];
+};
+
+export type LabTasksResponse = {
+  objectives: LabObjective[];
+  summary: { completed: number; total: number };
+};
+
+export type LabCheckResult = {
+  task_id: string;
+  passed: boolean;
+  exit_code: number;
+  output_tail: string;
+  summary: { completed: number; total: number };
+};
+
+/** Catálogo + progresso (server-side; JWT Clerk do utilizador autenticado). */
+export async function getLabTasks(jwt: string): Promise<LabTasksResponse> {
+  return apiFetch<LabTasksResponse>("/api/lab/tasks", {
+    headers: { Authorization: `Bearer ${jwt}` },
+    cache: "no-store",
+  });
+}
+
+/** Valida uma tarefa na sandbox do utilizador (server-side também). */
+export async function checkLabTask(jwt: string, taskId: string): Promise<LabCheckResult> {
+  return apiFetch<LabCheckResult>(`/api/lab/tasks/${taskId}/check`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${jwt}` },
+    cache: "no-store",
+  });
+}
+
 /* ── Quizzes ───────────────────────────────────────── */
 
 export type Quiz = {

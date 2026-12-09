@@ -3,18 +3,36 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { BookOpen, Terminal } from "lucide-react";
 import { TerminalSession } from "@/components/lab/terminal-session";
+import { LabTasks } from "@/components/lab/lab-tasks";
+import { getLabTasks, type LabTasksResponse } from "@/lib/api";
 import { manuals } from "@/lib/manuals";
 
 /**
  * /lab — Terminal Lab (Fase 7): sandbox Linux efémera por utilizador.
  * O terminal em si é um Client Component (TerminalSession) que liga via
  * WebSocket ao backend; a página é um Server Component com gating Clerk.
+ * O catálogo de tarefas do assistente (D13) é buscado server-side com o
+ * JWT Clerk e passado ao painel por props (sem flash de carregamento).
  */
 export default async function LabPage() {
-  const { userId } = await auth();
+  const { userId, getToken } = await auth();
 
   if (!userId) {
     redirect("/sign-in");
+  }
+
+  let initial: LabTasksResponse | null = null;
+  let initialError: string | null = null;
+  try {
+    const token = await getToken();
+    if (token) {
+      initial = await getLabTasks(token);
+    } else {
+      initialError = "Sessão expirada. Recarrega a página.";
+    }
+  } catch (err) {
+    initialError =
+      err instanceof Error ? err.message : "Erro ao carregar as tarefas do laboratório.";
   }
 
   return (
@@ -55,9 +73,14 @@ export default async function LabPage() {
         </div>
       </aside>
 
-      {/* Área principal — terminal sandbox */}
-      <main className="min-w-0 flex-1">
-        <TerminalSession />
+      {/* Área principal — assistente de tarefas + terminal sandbox */}
+      <main className="flex min-w-0 flex-1 flex-col lg:flex-row">
+        <div className="h-[45vh] shrink-0 border-b border-border lg:h-auto lg:w-96 lg:border-b-0 lg:border-r">
+          <LabTasks initial={initial} initialError={initialError} />
+        </div>
+        <div className="min-h-0 min-w-0 flex-1">
+          <TerminalSession />
+        </div>
       </main>
     </div>
   );

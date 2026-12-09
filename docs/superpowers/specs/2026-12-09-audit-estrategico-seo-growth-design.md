@@ -97,7 +97,7 @@
 | 15 | simulado lpic-1 | transacional | linuxbasecamp/pt, udemy | `/quizzes` (app) + hub público | Médio — lab/quizzes como isco |
 | 16 | exercícios linux com respostas | informacional | scribd, youtube | `/exercicios` (hub novo) | Médio — SERP fraca |
 | 17 | laboratório linux online | transacional | killercoda, linuxbasecamp simulator, play-with-docker | `/lab` (público demo?) | Médio — diferencial nosso (sandbox real) |
-| 18 | prática comandos linux online | transacional |同上 | `/lab` | Médio |
+| 18 | prática comandos linux online | transacional | ver linhas 17–18 | `/lab` | Médio |
 | 19 | administração de sistemas linux | informacional | cursos PT-BR, red hat docs | `/guias/administracao` | Médio |
 | 20 | sysadmin linux o que faz | informacional | youtube, reddit | `/guias/sysadmin` | Baixo-médio |
 | 21 | permissões linux chmod | informacional | wiki, youtube, blogs | `/comandos/permissoes` | Médio — SERP fraca PT |
@@ -179,7 +179,7 @@
 | **D10. Cluster `/comandos/*` (20–30 páginas originais MIT)** | Alto (SEO) | L | D1 limpa | 20 páginas publicadas, cada uma com exemplo **executado no lab** e screenshot/output real; SERP tracking mensal |
 | **D11. Hubs `/certificacao/*` PT-PT (Essentials 2.0 + LPIC-1)** | Alto | M | D2 | 2 hubs + FAQ genuína com FAQPage schema; links de todos os tópicos para o hub |
 | **D12. Autoria E-E-A-T:** página de autores com bio + LinkedIn/GitHub, «revisto em {data}» por tópico, fontes citadas | Médio-alto | M | — | 100% dos tópicos com data de revisão e autor visível |
-| **D13. Assistente de tarefas no lab** (pedido do utilizador): motor que atribui comandos por objetivo LPI, executa na sandbox, valida saída e dá feedback; streaks | Alto (retenção/diferenciação) | L | Fase 7 | MVP: 3 objectivos com 5 tarefas validadas automaticamente; taxa de conclusão medida; partilha de resultado (OG image) |
+| **D13. Assistente de tarefas no lab** (pedido do utilizador): motor que atribui comandos por objetivo LPI, executa na sandbox, valida saída e dá feedback; streaks | Alto (retenção/diferenciação) | L | Fase 7 | MVP: 3 objectivos com 5 tarefas validadas automaticamente; taxa de conclusão medida; partilha de resultado (OG image) | **MVP executado 2026-12-09:** catálogo estático de 3 objectivos × 5 tarefas (`backend/lab/tasks.py`, enunciado + dica + verify bash por tarefa); validação corre o verify NA sandbox do aluno via `SandboxManager.run_command` (exec one-shot + ExitCode); progresso persistido em `lab_task_progress` (progresso sobrevive a sessões); API `GET /api/lab/tasks` + `POST /api/lab/tasks/{id}/check` com JWT Clerk (fail-closed); painel `lab-tasks.tsx` em `/lab` (fetch server-side + verificação interativa). Semântica dos 15 verifies validada em contentor real (smoke: falham limpo antes, passam no momento certo); E2E browser verificado (f1 falha → resolve → passa → 1/15 persistido; layout desktop+mobile OK). **Pendentes do backlog:** streaks, OG image de partilha, taxa de conclusão medida (requer D4). |
 | **D14. Simulados públicos free (10 questões) como isco de registo** | Médio | M | — | Página pública /simulado com registo opcional; conversão medida |
 | **D15. OG images por tópico + Card validators verdes** | Médio | S | — | Rich Results/OG test verde em amostra de 10 tópicos |
 

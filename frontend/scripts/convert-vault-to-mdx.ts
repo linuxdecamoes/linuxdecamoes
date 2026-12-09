@@ -234,7 +234,7 @@ function convertVaultFile(
     usedComponents.add("SolutionBlock")
   }
 
-  // Limpar frontmatter e headings冗antes
+  // Limpar frontmatter e headings redundantes
   let body = content
   // Remover frontmatter
   body = body.replace(/^---[\s\S]*?---\n*/m, "")

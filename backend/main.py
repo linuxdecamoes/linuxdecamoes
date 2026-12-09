@@ -13,6 +13,7 @@ from api.quizzes import router as quizzes_router
 from api.study import router as study_router
 from api.chat import router as chat_router
 from api.terminal import router as terminal_router
+from api.lab import router as lab_router
 from sandbox.manager import sandbox_manager
 
 
@@ -50,6 +51,7 @@ app.include_router(quizzes_router, prefix="/api")
 app.include_router(study_router, prefix="/api")
 app.include_router(chat_router, prefix="/api")
 app.include_router(terminal_router, prefix="/api")
+app.include_router(lab_router, prefix="/api")
 
 
 @app.get("/api/health")
