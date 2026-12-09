@@ -19,7 +19,7 @@ import {
 
 ### O que é o Express.js
 
-O Express é um framework popular que roda em Node.js para escrever servidores HTTP que lidam com solicitações de clientes de aplicativos web. Oferece suporte a diversas maneiras de ler parâmetros enviados por HTTP.
+O Express é um framework popular para Node.js que permite escrever servidores HTTP capazes de responder a pedidos de clientes de aplicações web. Dá suporte a várias formas de ler parâmetros enviados por HTTP.
 
 ### Script inicial do servidor
 
@@ -48,7 +48,7 @@ app.listen(port, host, () => {
 | `app` | Instância do Express que executa a aplicação |
 | `host` | Nome do servidor (localhost por omissão) |
 | `port` | Porta de comunicação (obrigatória) |
-| `app.get()` | Responde a solicitações HTTP GET |
+| `app.get()` | Responde a pedidos HTTP GET |
 | `app.listen()` | Ativa o servidor com host e porta |
 
 **Iniciar o servidor:**
@@ -65,7 +65,7 @@ $ curl http://myserver:8080 -v
 
 ### Rotas
 
-Uma rota especifica um método HTTP e define um caminho (URI). Componentes de uma rota:
+Uma rota especifica um método HTTP e define um caminho (URI). Estes são os seus componentes:
 
 | Componente | Exemplo |
 |---|---|
@@ -150,7 +150,7 @@ app.use(cookieParser())
 
 | Método | Função |
 |---|---|
-| `req.cookies.known` | Lê um cookie da solicitação |
+| `req.cookies.known` | Lê um cookie do pedido |
 | `res.cookie('known', '1')` | Cria/envia um cookie ao cliente |
 
 ```javascript
@@ -205,7 +205,7 @@ res.json(user_entries)
 
 - JSON: formato de texto simples com chaves e valores
 - Útil para comunicação entre programas
-- Rejeitar solicitações sem `application/json` no cabeçalho `accept`
+- Rejeitar pedidos sem `application/json` no cabeçalho `accept`
 
 ### Modelos EJS (Embedded JavaScript)
 
@@ -265,7 +265,7 @@ app.set('views', './templates')
 |---|---|
 | Rotas GET | `app.get(path, handler)` |
 | Rotas POST | `app.post(path, handler)` |
-| Corpo da solicitação POST | `req.body` (requer `express.urlencoded`) |
+| Corpo do pedido POST | `req.body` (requer `express.urlencoded`) |
 | Query string | `req.query` |
 | Parâmetros de rota | `req.params` |
 | Arquivos estáticos | `app.use(express.static('public'))` |
@@ -278,7 +278,7 @@ app.set('views', './templates')
 
 ### Exercício Guiado 1 — Ler campo de query string
 
-**Enunciado:** Como o conteúdo do campo `comment`, enviado dentro de uma string de consulta do método HTTP GET, pode ser lido em uma função de manipulação?
+**Enunciado:** De que forma se lê, numa função de manipulação, o conteúdo do campo `comment` enviado numa query string de um pedido HTTP GET?
 
 **Solução passo a passo:**
 
@@ -288,7 +288,7 @@ app.set('views', './templates')
 
 ### Exercício Guiado 2 — Rota para user-agent
 
-**Enunciado:** Escreva uma rota que use o método HTTP GET e o caminho `/agent` para enviar de volta ao cliente o conteúdo do cabeçalho user-agent.
+**Enunciado:** Escreve uma rota com o método HTTP GET e o caminho `/agent` que devolva ao cliente o conteúdo do cabeçalho user-agent.
 
 **Solução passo a passo:**
 
@@ -304,7 +304,7 @@ app.get('/agent', (req, res) => {
 
 ### Exercício Guiado 3 — Parâmetro de rota
 
-**Enunciado:** O Express.js tem um recurso chamado parâmetros de rota, onde um caminho como `/user/:name` pode ser usado para receber o parâmetro `name` enviado pelo cliente. Como o parâmetro `name` pode ser acessado de dentro da função de manipulação da rota?
+**Enunciado:** O Express.js tem os parâmetros de rota: um caminho como `/user/:name` serve para receber o parâmetro `name` enviado pelo cliente. Como se acede ao parâmetro `name` lá dentro da função de manipulação da rota?
 
 **Solução passo a passo:**
 
@@ -312,7 +312,7 @@ app.get('/agent', (req, res) => {
 
 ### Exercício Guiado 4 — Rota para formulário HTML
 
-**Enunciado:** Se o nome de host de um servidor é `myserver`, qual rota do Express receberia o envio do formulário `<form action="/contact/feedback" method="post">`?
+**Enunciado:** Sendo o host de um servidor `myserver`, que rota do Express recebe o envio do formulário `<form action="/contact/feedback" method="post">`?
 
 **Solução passo a passo:**
 
@@ -328,7 +328,7 @@ app.post('/contact/feedback', (req, res) => {
 
 ### Exercício Guiado 5 — Modelo EJS condicional
 
-**Enunciado:** Use tags de modelo EJS para escrever uma tag HTML `<h2></h2>` com o conteúdo da variável JavaScript `h2`. Essa tag deve ser renderizada somente se a variável `h2` não estiver vazia.
+**Enunciado:** Com tags de modelo EJS, escreve uma tag HTML `<h2></h2>` com o conteúdo da variável JavaScript `h2`. A tag só deve ser renderizada se `h2` não estiver vazia.
 
 **Solução passo a passo:**
 
@@ -344,40 +344,40 @@ app.post('/contact/feedback', (req, res) => {
 
 ## 🔬 Exercícios Exploratórios (prática no terminal)
 
-1. **Enunciado:** Durante o desenvolvimento do servidor, o programador não consegue ler a propriedade `req.body`, mesmo depois de verificar se o cliente está a enviar o conteúdo corretamente através do método HTTP POST. Qual é a causa provável desse problema?
+1. **Enunciado:** No decurso do desenvolvimento, o programador não consegue ler a propriedade `req.body`, mesmo depois de confirmar que o cliente envia bem o conteúdo por HTTP POST. Qual é a causa provável?
 
    
 
 <SolutionBlock>
-O programador não incluiu o módulo `express.urlencoded`. É necessário adicionar antes das definições de rota:
+Faltou incluir o módulo `express.urlencoded`. É preciso adicioná-lo antes das definições de rota:
 
    ```javascript
    app.use(express.urlencoded({ extended: true }))
    ```
 
-   Explicação: Sem este middleware, o Express não consegue extrair e parsear o corpo das solicitações POST no formato `application/x-www-form-urlencoded`.
+   Explicação: Sem este middleware, o Express não consegue extrair nem processar o corpo dos pedidos POST no formato `application/x-www-form-urlencoded`.
 </SolutionBlock>
 
 
 
-2. **Enunciado:** O que acontece quando o servidor tem uma rota definida para o caminho `/user/:name` e o cliente faz uma solicitação para `/user/`?
+2. **Enunciado:** O que acontece se o servidor tiver uma rota definida para `/user/:name` e o cliente pedir `/user/`?
 
    
 
 <SolutionBlock>
-O servidor emite uma resposta **404 Not Found**, porque a rota requer que o parâmetro `:name` seja fornecido pelo cliente.
+O servidor emite **404 Not Found**, pois a rota exige o parâmetro `:name` do cliente.
 
    ```bash
    $ curl http://myserver:8080/user/
    # Resposta: 404 Not Found
    ```
 
-   Explicação: O parâmetro de rota `:name` é obrigatório; sem ele, a rota não corresponde.
+   Explicação: O parâmetro de rota `:name` é obrigatório — sem ele, a rota não faz match.
 </SolutionBlock>
 
 
 
-3. **Enunciado:** Por padrão, os ficheiros de modelo do Express ficam no diretório `views`. Como essa configuração pode ser modificada para que os ficheiros de modelo sejam armazenados em `templates`?
+3. **Enunciado:** Por omissão, os ficheiros de modelo do Express vivem no diretório `views`. Como se muda essa configuração para os modelos ficarem em `templates`?
 
    
 
@@ -386,17 +386,17 @@ O servidor emite uma resposta **404 Not Found**, porque a rota requer que o par�
    app.set('views', './templates')
    ```
 
-   Explicação: A configuração `views` do Express define o diretório onde os modelos EJS são procurados.
+   Explicação: A opção `views` do Express define o diretório onde o Express procura os modelos EJS.
 </SolutionBlock>
 
 
 
-4. **Enunciado:** Suponha que um cliente recebe uma resposta em HTML sem título (`<title></title>`). Depois de verificar o modelo EJS, o desenvolvedor encontra a tag `<title><% title %></title>` na seção head do ficheiro. Qual é a causa provável do problema?
+4. **Enunciado:** Um cliente recebe uma resposta HTML sem título (`<title></title>`). Ao verificar o modelo EJS, o programador encontra a tag `<title><% title %></title>` na secção head do ficheiro. Qual é a causa provável?
 
    
 
 <SolutionBlock>
-A tag correta deve ser `<%= title %>` e não `<% title %>`. A tag `<% %>` é para controlo de fluxo e não insere conteúdo. A tag `<%= %>` é que insere o conteúdo escapado da variável.
+A tag certa é `<%= title %>` e não `<% title %>`. `<% %>` serve para controlo de fluxo e não insere conteúdo; quem insere o conteúdo escapado da variável é `<%= %>`.
 
    ```html
    <!-- Correto -->
@@ -406,12 +406,12 @@ A tag correta deve ser `<%= title %>` e não `<% title %>`. A tag `<% %>` é par
    <title><% title %></title>
    ```
 
-   Explicação: `<% %>` apenas executa JavaScript sem produzir saída HTML; `<%= %>` renderiza o valor da variável no HTML.
+   Explicação: `<% %>` executa JavaScript sem gerar saída HTML; `<%= %>` é que renderiza o valor da variável no HTML.
 </SolutionBlock>
 
 
 
-5. **Enunciado:** Como o `express.static` deve ser configurado para que os clientes possam solicitar ficheiros no diretório `assets`?
+5. **Enunciado:** Como se configura o `express.static` para os clientes poderem pedir ficheiros do diretório `assets`?
 
    
 
@@ -420,5 +420,5 @@ A tag correta deve ser `<%= title %>` e não `<% title %>`. A tag `<% %>` é par
    app.use(express.static('assets'))
    ```
 
-   Explicação: Basta adicionar a chamada `app.use(express.static('assets'))` no script do servidor. Os clientes poderão solicitar ficheiros desse diretório diretamente pelo nome.
+   Explicação: Basta juntar a chamada `app.use(express.static('assets'))` ao script do servidor; os clientes passam a poder pedir ficheiros desse diretório diretamente pelo nome.
 </SolutionBlock>

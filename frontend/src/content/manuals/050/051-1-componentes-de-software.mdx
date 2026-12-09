@@ -31,7 +31,7 @@ Software é a parte não-física, não-material, de qualquer tipo de computador.
 
 ### Linguagens de programação
 
-Linguagens artificiais altamente estruturadas que dizem a um computador o que ele deve fazer. Existem cerca de 400 linguagens reconhecidas.
+Linguagens artificiais altamente estruturadas que dizem a um computador o que deve fazer. Existem cerca de 400 linguagens reconhecidas.
 
 | Tipo | Descrição | Exemplos |
 |---|---|---|
@@ -45,7 +45,7 @@ Linguagens artificiais altamente estruturadas que dizem a um computador o que el
 | Característica | Descrição |
 |---|---|
 | Concorrência | Tratamento de diversas tarefas simultaneamente (processos, tarefas, threads) |
-| Gestão de memória | Alocação e liberação de memória num programa (manual ou automática) |
+| Gestão de memória | Alocação e libertação de memória num programa (manual ou automática) |
 | Memória partilhada | Mecanismo que permite vários processos ler e manipular a mesma região de memória |
 | Passagem de mensagens | Comunicação entre processos via sockets, pipes ou filas de mensagens |
 | Coleta de lixo | Técnica de gestão automático de memória (garbage collection) |
@@ -58,9 +58,9 @@ Linguagens artificiais altamente estruturadas que dizem a um computador o que el
 | Elemento | Descrição |
 |---|---|
 | Procedimentos e funções | Blocos de código reutilizáveis chamados várias vezes |
-| Variáveis | Contêineres na memória que armazenam dados |
+| Variáveis | Contentores na memória que armazenam dados |
 | Operadores | Palavras-chave ou símbolos que atribuem valores e realizam operações |
-| Estrutura de controle | Declarações condicionais, loops e exceções que alteram o fluxo de execução |
+| Estrutura de controlo | Declarações condicionais, loops e exceções que alteram o fluxo de execução |
 
 ### Bibliotecas e vinculação
 
@@ -96,7 +96,7 @@ Linguagens artificiais altamente estruturadas que dizem a um computador o que el
 
 | Aspeto | Compilador | Interpretador |
 |---|---|---|
-| Funcão | Traduz todo o código-fonte para código de máquina ou bytecode antes de executar | Lê e executa cada linha de código imediatamente |
+| Função | Traduz todo o código-fonte para código de máquina ou bytecode antes de executar | Lê e executa cada linha de código imediatamente |
 | Velocidade de execução | Mais rápida | Mais lenta |
 | Flexibilidade | Requer recompilação após alterações | Modificações imediatas sem recompilação |
 | Uso típico | Aplicações de desempenho (C, C++) | Scripts, prototipagem rápida (Python, Ruby) |
@@ -115,25 +115,25 @@ Linguagens artificiais altamente estruturadas que dizem a um computador o que el
 
 **Enunciado:** Qual a finalidade das funções?
 
-**Solução:** As funções encapsulam certas atividades comuns, como a saída de uma string. Ao criar uma função, podemos permitir que aquele programa e outros programas executem a função de maneira conveniente e repetida, sem que precisem escrever o próprio código para ela. As funções são blocos de código reutilizáveis que podem ser chamados várias vezes, promovendo a reutilização e a manutenção do código.
+**Solução:** As funções encapsulam tarefas comuns — por exemplo, devolver uma string. Criar uma função permite que esse programa (e outros) a executem de forma cómoda e repetida, sem que seja preciso escrever o código mais do que uma vez. São blocos de código reutilizáveis, chamáveis várias vezes, o que favorece a reutilização e a manutenção.
 
 ### Exercício Guiado 2 — Vantagem do bytecode sobre código de máquina
 
 **Enunciado:** Qual a vantagem do bytecode sobre um ficheiro de código de máquina?
 
-**Solução:** O ficheiro bytecode pode ser executado em vários computadores diferentes, nos quais uma máquina virtual transforma o código em código de máquina. Assim, por exemplo, o JavaScript é executado em muitos navegadores e em muitos tipos de computadores. O bytecode torna os programas independentes da plataforma, podendo ser executados em qualquer sistema com uma máquina virtual compatível.
+**Solução:** Um ficheiro bytecode corre em computadores muito diferentes: em cada um, uma máquina virtual traduz o código para código de máquina. É o que acontece com o JavaScript, executado em navegadores e hardware diversos. O bytecode torna os programas independentes da plataforma — basta uma máquina virtual compatível em qualquer sistema.
 
 ### Exercício Guiado 3 — Vantagem do código de máquina sobre bytecode
 
 **Enunciado:** Qual a vantagem de um ficheiro de código de máquina sobre o bytecode?
 
-**Solução:** O código de máquina é executado o mais rápido possível. O bytecode é executado mais lentamente porque a máquina virtual deve transformá-lo em código de máquina enquanto executa o bytecode. Para aplicações onde o desempenho é crítico, o código de máquina direto é preferível.
+**Solução:** O código de máquina executa à velocidade máxima. O bytecode é mais lento porque a máquina virtual tem de o traduzir para código de máquina durante a execução. Quando o desempenho é crítico, o código de máquina direto é preferível.
 
 ### Exercício Guiado 4 — Função de um compilador
 
 **Enunciado:** Qual a função de um compilador no processo de execução de software?
 
-**Solução:** O compilador é responsável por traduzir o código-fonte escrito numa linguagem de programação de alto nível em código de máquina ou num formato intermediário chamado bytecode. Dentre as linguagens compiladas que produzem código de máquina diretamente estão o C e o C++. Já o Java e o C# produzem bytecode. A escolha entre código de máquina e bytecode depende dos requisitos do projeto, como desempenho, agnosticismo de plataforma e facilidade de desenvolvimento.
+**Solução:** O compilador traduz o código-fonte escrito numa linguagem de alto nível para código de máquina ou para um formato intermediário designado bytecode. O C e o C++ produzem código de máquina diretamente; o Java e o C# produzem bytecode. A escolha depende dos requisitos do projeto: desempenho, independência de plataforma e facilidade de desenvolvimento.
 
 ## Exercícios Exploratórios
 
@@ -144,49 +144,49 @@ Linguagens artificiais altamente estruturadas que dizem a um computador o que el
 
 
 <SolutionBlock>
-Quando um programa é dividido em processos, eles precisam se comunicar entre si. Se trabalharem com muitos dados em comum, os processos poderão gastar muita sobrecarga na troca de dados e na proteção contra alterações múltiplas e simultâneas (condições de corrida). Os processos também incorrem em sobrecarga quando são iniciados e finalizados. Quanto mais processos houver, mais complexos se tornam o programa e suas interações, tornando os erros mais difíceis de encontrar. O paradigma funcional tende a facilitar a divisão dos programas em muitos processos, devido à imutabilidade — dados imutáveis não sofrem com condições de corrida.
+Dividir um programa em processos obriga-os a comunicar entre si. Quando partilham muitos dados, há sobrecarga extra na troca de dados e na proteção contra alterações simultâneas (condições de corrida). Cada processo também tem o seu custo de arranque e de termo. Mais processos significam programa e interações mais complexos — e erros mais difíceis de isolar. O paradigma funcional facilita esta divisão graças à imutabilidade: dados imutáveis não sofrem condições de corrida.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 2 — Critérios para escolher um pacote de código aberto
 
-**Enunciado:** Você encontrou vários pacotes de código aberto, oferecidos em diferentes versões, que fornecem os recursos necessários para o seu programa. Quais são os critérios para escolher um pacote?
+**Enunciado:** Apareceram vários pacotes de código aberto, em versões diferentes, que cobrem os recursos de que o programa precisa. Que critérios usar para escolher um?
 
 
 
 <SolutionBlock>
-- Verifique relatórios de bugs e avisos de segurança dos pacotes, pois alguns apresentam muitos bugs e até são inseguros. Às vezes, a versão mais recente não é a melhor, porque uma falha de segurança pode ter sido introduzida nela.
-- Visite o fórum em que os desenvolvedores conversam sobre o pacote para ver se ele é mantido ativamente. O seu programa provavelmente será usado por bastante tempo e, por isso, o pacote também precisa estar disponível e se manter robusto ao longo do tempo.
-- Experimente diferentes pacotes para verificar o desempenho, bem como a correção.
-- A maioria dos pacotes depende de funções encontradas em outros pacotes (dependências), de modo que uma fraqueza numa das dependências pode afetar o seu programa.
+- Consulta os relatórios de bugs e os avisos de segurança: alguns pacotes têm muitos bugs ou até são inseguros. A versão mais recente nem sempre é a melhor — pode ter introduzido uma falha de segurança.
+- Passa pelo fórum dos programadores do pacote para ver se ele é ativamente mantido: o programa tende a ser usado durante anos, pelo que o pacote tem de se manter disponível e robusto ao longo do tempo.
+- Experimenta pacotes diferentes para aferir desempenho e exatidão.
+- A maioria dos pacotes depende de funções de outros pacotes (dependências); uma fraqueza numa delas pode contagiar o programa.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 3 — Outros paradigmas de programação além de POO e procedural
 
-**Enunciado:** Além dos paradigmas de POO e de desenvolvimento procedural, que outras abordagens de desenvolvimento de software existem? Dê exemplos das linguagens de programação que melhor suportam cada abordagem.
+**Enunciado:** Para além dos paradigmas de POO e procedural, que outras abordagens de desenvolvimento de software existem? Dá exemplos de linguagens que suportem bem cada uma.
 
 
 
 <SolutionBlock>
-- **Programação funcional:** Enfatiza o uso de funções e conceitos matemáticos (lambdas, closures), tratando funções como cidadãs de primeira classe e enfatizando a imutabilidade. Linguagens: Erlang, Haskell, Lisp e Scheme.
-- **Linguagens imperativas:** Concentram-se nas instruções necessárias para controlar o fluxo das transições do programa de e para diferentes estados.
-- **Linguagens declarativas:** Descrevem quais ações tomar e a lógica por trás das instruções, sem especificar a ordem de execução. Podem ser reordenadas e otimizadas por compiladores.
-- **Programação natural:** Utiliza a linguagem natural para descrever o comportamento desejado do programa, tornando a programação acessível a pessoas sem educação formal em ciência da computação. Linguagens: Scratch e Alice.
+- **Programação funcional:** aposta em funções e conceitos matemáticos (lambdas, closures), tratando funções como cidadãs de primeira classe e valorizando a imutabilidade. Linguagens: Erlang, Haskell, Lisp e Scheme.
+- **Linguagens imperativas:** centram-se nas instruções que controlam o fluxo do programa entre diferentes estados.
+- **Linguagens declarativas:** descrevem que ações tomar e a lógica das instruções, sem impor a ordem de execução — os compiladores podem reordená-las e otimizá-las.
+- **Programação natural:** usa a linguagem natural para descrever o comportamento pretendido do programa, abrindo a programação a pessoas sem formação formal em ciência da computação. Linguagens: Scratch e Alice.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 4 — Vinculação estática vs. dinâmica
 
-**Enunciado:** Explique as diferenças entre vinculação estática e vinculação dinâmica, indicando as vantagens e desvantagens de cada uma.
+**Enunciado:** Explica as diferenças entre vinculação estática e dinâmica, com as vantagens e desvantagens de cada uma.
 
 
 
 <SolutionBlock>
-**Vinculação estática:** O código da biblioteca necessária é incluído diretamente no ficheiro executável do aplicativo final. O executável é maior mas não depende da presença das bibliotecas no sistema em tempo de execução. Pode causar duplicação de código se múltiplos programas usam a mesma biblioteca.
+**Vinculação estática:** o código da biblioteca é incluído diretamente no executável final. O ficheiro fica maior, mas deixa de depender da presença das bibliotecas no sistema em tempo de execução. Pode duplicar código quando vários programas usam a mesma biblioteca.
 
-**Vinculação dinâmica:** Uma biblioteca instalada no sistema é partilhada por todas as aplicações que a utilizam. Atualmente é a abordagem mais usada, caracterizada por ficheiros executáveis menores e menos uso de memória em tempo de execução. No entanto, depende da presença correta das bibliotecas no sistema, podendo causar problemas de compatibilidade entre versões.
+**Vinculação dinâmica:** uma biblioteca instalada no sistema é partilhada por todas as aplicações que a utilizam. É a abordagem mais usada hoje: executáveis menores e menos memória em tempo de execução. Em contrapartida, depende da presença correta das bibliotecas, podendo dar origem a problemas de compatibilidade entre versões.
 </SolutionBlock>

@@ -7,7 +7,7 @@ import {
   title="104.3 Controle da montagem e desmontagem"
   code="101"
   topicNumber="T20"
-  objective="Montar e desmontar sistemas de arquivos manualmente e automaticamente"
+  objective="Montar e desmontar sistemas de ficheiros manualmente e automaticamente"
   weight={2}
   pages="LPIC-1 (101) - Version 5.0"
   accent="terracotta"
@@ -21,9 +21,9 @@ import {
 
 | Comando | Função |
 |---|---|
-| `mount` | Montar sistema de arquivos |
-| `umount` | Desmontar sistema de arquivos |
-| `lsof` | Listar processos com arquivos abertos |
+| `mount` | Montar sistema de ficheiros |
+| `umount` | Desmontar sistema de ficheiros |
+| `lsof` | Listar processos com ficheiros abertos |
 | `lsblk` | Listar informações de blocos |
 | `blkid` | Identificar dispositivos de bloco |
 
@@ -35,7 +35,7 @@ mount -t TYPE DEVICE MOUNTPOINT
 
 | Campo | Descrição |
 |---|---|
-| `TYPE` | Tipo de sistema de arquivos (ext4, btrfs, exfat, etc.) |
+| `TYPE` | Tipo de sistema de ficheiros (ext4, btrfs, exfat, etc.) |
 | `DEVICE` | Nome da partição (ex: /dev/sdb1) |
 | `MOUNTPOINT` | Onde o FS será montado (deve existir) |
 
@@ -65,7 +65,7 @@ mount -t TYPE DEVICE MOUNTPOINT
 | `defaults` | rw, suid, dev, exec, auto, nouser, async |
 | `dev` / `nodev` | Interpretar ou não dispositivos no FS |
 | `exec` / `noexec` | Permitir ou negar execução de binários |
-| `user` / `nouser` | Permitir ou não que usuário comum monte |
+| `user` / `nouser` | Permitir ou não que utilizador comum monte |
 | `group` | Usuário do mesmo grupo do dispositivo pode montar |
 | `owner` | Proprietário do dispositivo pode montar |
 | `suid` / `nosuid` | Permitir ou não bits SETUID/SETGID |
@@ -83,14 +83,14 @@ FILESYSTEM  MOUNTPOINT  TYPE  OPTIONS  DUMP  PASS
 |---|---|
 | `FILESYSTEM` | Dispositivo, UUID ou rótulo |
 | `MOUNTPOINT` | Local de montagem |
-| `TYPE` | Tipo de sistema de arquivos |
+| `TYPE` | Tipo de sistema de ficheiros |
 | `OPTIONS` | Opções de montagem |
 | `DUMP` | 0 (normalmente ignorado) |
 | `PASS` | Ordem de verificação na inicialização (0 = não verificar) |
 
 ### UUIDs e Rótulos
 
-> Para criar partições e sistemas de arquivos com UUIDs, ver T18 — Criar partições e sistemas de arquivos.
+> Para criar partições e sistemas de ficheiros com UUIDs, ver T18 — Criar partições e sistemas de ficheiros.
 
 | Comando | Função |
 |---|---|
@@ -114,7 +114,7 @@ Options=defaults
 WantedBy=multi-user.target
 ```
 
-> O nome do arquivo deve ser idêntico ao ponto de montagem (ex: `mnt-external.mount`).
+> O nome do ficheiro deve ser idêntico ao ponto de montagem (ex: `mnt-external.mount`).
 
 | Comando | Função |
 |---|---|
@@ -140,7 +140,7 @@ WantedBy=multi-user.target
 
 | Diretório | Uso |
 |---|---|
-| `/media` | Padrão para mídias removíveis pelo usuário |
+| `/media` | Padrão para suportes removíveis pelo utilizador |
 | `/mnt` | Montagens temporárias (recomendado para montagem manual) |
 
 ### Formato da Saída do mount
@@ -153,24 +153,24 @@ SOURCE on TARGET type TYPE OPTIONS
 
 ### Exercício Exploratório 1 — nouser impede montagem
 
-**Enunciado:** Considere a entrada a seguir em /etc/fstab: `/dev/sdc1 /backup ext4 noatime,nouser,async`. Seria possível um usuário montar esse sistema de arquivos com o comando `mount /backup`? Por quê?
+**Enunciado:** Dada a entrada seguinte em /etc/fstab: `/dev/sdc1 /backup ext4 noatime,nouser,async`. Será que um utilizador consegue montar este sistema de ficheiros com `mount /backup`? Porquê?
 
 
 
 <SolutionBlock>
-Não, o parâmetro `nouser` impede que usuários comuns montem este sistema de arquivos.
+Não — o parâmetro `nouser` barra a montagem deste sistema de ficheiros por utilizadores comuns.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 2 — Forçar desmontagem de FS remoto
 
-**Enunciado:** Considere um sistema de arquivos remoto montado em /mnt/server que se tornou inacessível devido à perda de conectividade de rede. Como poderíamos forçar a desmontagem, ou montá-lo como somente leitura se isso não for possível?
+**Enunciado:** Um sistema de ficheiros remoto, montado em /mnt/server, tornou-se inacessível por se ter perdido a ligação de rede. Como forçar a desmontagem — ou, se não for possível, montá-lo como somente leitura?
 
 
 
 <SolutionBlock>
-Passe os parâmetros -f e -r para unmount:
+Passa os parâmetros -f e -r ao umount:
 ```bash
 umount -f -r /mnt/server
 # ou
@@ -182,12 +182,12 @@ umount -fr /mnt/server
 
 ### Exercício Exploratório 3 — Entrada fstab para btrfs
 
-**Enunciado:** Escreva uma entrada de /etc/fstab para montar um volume btrfs com o rótulo Backup em /mnt/backup, com opções padrão e sem permitir a execução de binários por ele.
+**Enunciado:** Escreve uma entrada de /etc/fstab para montar em /mnt/backup um volume btrfs com o rótulo Backup, com opções por omissão e sem permitir a execução de binários a partir dele.
 
 
 
 <SolutionBlock>
-A linha seria:
+A linha fica:
 ```
 LABEL=Backup /mnt/backup btrfs defaults,noexec
 ```
@@ -197,7 +197,7 @@ LABEL=Backup /mnt/backup btrfs defaults,noexec
 
 ### Exercício Exploratório 4 — Equivalente fstab para unidade systemd
 
-**Enunciado:** Considere a seguinte unidade de montagem do systemd. Qual seria uma entrada equivalente em /etc/fstab?
+**Enunciado:** Dada a seguinte unidade de montagem do systemd, que entrada equivalente se escreve em /etc/fstab?
 
 ```ini
 [Unit]
@@ -214,7 +214,7 @@ WantedBy=multi-user.target
 
 
 <SolutionBlock>
-A entrada seria:
+A entrada fica:
 ```
 UUID=56C11DCC5D2E1334 /mnt/external ntfs defaults 0 2
 ```
@@ -222,12 +222,12 @@ UUID=56C11DCC5D2E1334 /mnt/external ntfs defaults 0 2
 
 
 
-### Exercício Exploratório 5 — Nome do arquivo da unidade systemd
+### Exercício Exploratório 5 — Nome do ficheiro da unidade systemd
 
-**Enunciado:** Qual deve ser o nome de arquivo da unidade acima, para que ela possa ser usada pelo systemd? Onde ela deve ser posta?
+**Enunciado:** Que nome deve ter o ficheiro da unidade acima para o systemd a poder usar? Onde deve ficar?
 
 
 
 <SolutionBlock>
-O nome de arquivo deve ser idêntico ao do ponto de montagem, no caso `mnt-external.mount`, posto em `/etc/systemd/system`.
+O nome do ficheiro deve coincidir com o do ponto de montagem — neste caso `mnt-external.mount` — e ficar em `/etc/systemd/system`.
 </SolutionBlock>

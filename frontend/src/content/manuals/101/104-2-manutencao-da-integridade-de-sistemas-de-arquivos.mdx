@@ -4,10 +4,10 @@ import {
 } from "@/components/mdx"
 
 <TopicHero
-  title="104.2 Manutenção da integridade de sistemas de arquivos"
+  title="104.2 Manutenção da integridade de sistemas de ficheiros"
   code="101"
   topicNumber="T19"
-  objective="Verificar a integridade dos sistemas de arquivos e corrigir erros"
+  objective="Verificar a integridade dos sistemas de ficheiros e corrigir erros"
   weight={1}
   pages="LPIC-1 (101) - Version 5.0"
   accent="terracotta"
@@ -21,9 +21,9 @@ import {
 
 | Comando | Função |
 |---|---|
-| `du` | Uso de disco por arquivo/diretório |
-| `df` | Uso de disco por sistema de arquivos |
-| `fsck` | Verificação de erros do sistema de arquivos |
+| `du` | Uso de disco por ficheiro/diretório |
+| `df` | Uso de disco por sistema de ficheiros |
+| `fsck` | Verificação de erros do sistema de ficheiros |
 | `e2fsck` | Verificação específica para ext2/3/4 |
 | `tune2fs` | Modificar parâmetros ext2/3/4 |
 | `xfs_repair` | Verificação/reparo de XFS |
@@ -35,11 +35,11 @@ import {
 | Parâmetro | Função |
 |---|---|
 | `-h` | Saída legível por humanos |
-| `-a` | Contagem individual para todos os arquivos |
+| `-a` | Contagem individual para todos os ficheiros |
 | `-S` | Separa espaço do diretório atual dos subdiretórios |
 | `-c` | Total geral no final |
 | `-d N` | Limitar profundidade a N níveis |
-| `--exclude="PATTERN"` | Excluir tipos de arquivo |
+| `--exclude="PATTERN"` | Excluir tipos de ficheiro |
 
 ### Parâmetros do df
 
@@ -47,9 +47,9 @@ import {
 |---|---|
 | `-h` | Saída legível por humanos |
 | `-i` | Mostrar inodes ao invés de blocos |
-| `-T` | Mostrar tipo de sistema de arquivos |
-| `-t TYPE` | Filtrar por tipo de sistema de arquivos |
-| `-x TYPE` | Excluir tipo de sistema de arquivos |
+| `-T` | Mostrar tipo de sistema de ficheiros |
+| `-t TYPE` | Filtrar por tipo de sistema de ficheiros |
+| `-x TYPE` | Excluir tipo de sistema de ficheiros |
 | `--output=campos` | Personalizar saída |
 
 ### Campos de saída do df
@@ -57,7 +57,7 @@ import {
 | Campo | Descrição |
 |---|---|
 | `source` | Dispositivo |
-| `fstype` | Tipo de sistema de arquivos |
+| `fstype` | Tipo de sistema de ficheiros |
 | `size` | Tamanho total |
 | `used` | Espaço usado |
 | `avail` | Espaço disponível |
@@ -136,17 +136,17 @@ import {
 
 ### Exercício Exploratório 1 — Contagem de montagens
 
-**Enunciado:** Considere um sistema de arquivos ext4 em /dev/sda1 com os parâmetros a seguir, obtidos com tune2fs:
+**Enunciado:** Considere um sistema de ficheiros ext4 em /dev/sda1 com os parâmetros a seguir, obtidos com tune2fs:
 ```
 Mount count:              8
 Maximum mount count:      -1
 ```
-O que acontecerá na próxima inicialização se o comando `tune2fs -c 9 /dev/sda1` for emitido?
+O que acontece no boot seguinte se correr `tune2fs -c 9 /dev/sda1`?
 
 
 
 <SolutionBlock>
-O comando define a contagem de montagem máxima do sistema de arquivos para 9. Como a contagem atual de montagem é 8, a próxima inicialização do sistema causará uma verificação do sistema de arquivos.
+O tune2fs passa a exigir verificação a cada 9 montações; como já há 8 registadas, o próximo arranque dispara o fsck.
 </SolutionBlock>
 
 
@@ -159,19 +159,19 @@ O comando define a contagem de montagem máxima do sistema de arquivos para 9. C
 224K    ./somedir
 232K    .
 ```
-Quanto espaço está ocupado apenas pelos arquivos no diretório atual? Como poderíamos reescrever o comando para mostrar essas informações com mais clareza?
+Quanto espaço pertence só aos ficheiros do diretório atual? E como reescrever o comando para que isso fique mais legível?
 
 
 
 <SolutionBlock>
-Do total de 232 K usados, 224 K são ocupados pelo diretório somedir e seus subdiretórios. Assim, se excluirmos esses, restam 8K sendo ocupados pelos arquivos no diretório atual. Essa informação pode ser exibida mais claramente com o parâmetro -S, que separa os diretórios na contagem.
+Dos 232 K totais, 224 K são de somedir e das suas subpastas; sobram 8 K para os ficheiros do próprio diretório. O parâmetro -S isola essa contagem, separando o espaço do diretório atual do dos subdiretórios.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 3 — Conversão ext2 com journal externo
 
-**Enunciado:** O que aconteceria ao sistema de arquivos ext2 /dev/sdb1 se o comando abaixo fosse emitido?
+**Enunciado:** O que acontece ao sistema de ficheiros ext2 /dev/sdb1 com o comando abaixo?
 ```bash
 tune2fs -j /dev/sdb1 -J device=/dev/sdc1 -i 30d
 ```
@@ -179,19 +179,19 @@ tune2fs -j /dev/sdb1 -J device=/dev/sdc1 -i 30d
 
 
 <SolutionBlock>
-Um diário seria adicionado a /dev/sdb1, convertendo-o em ext3. O diário será armazenado no dispositivo /dev/sdc1 e o sistema de arquivos será verificado a cada 30 dias.
+O -j cria um journal em /dev/sdb1 e converte-o em ext3; o -J device= envia esse journal para /dev/sdc1; o -i 30d agenda uma verificação a cada 30 dias.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 4 — XFS com log externo
 
-**Enunciado:** Como podemos verificar se há erros em um sistema de arquivos XFS em /dev/sda1 que tem uma seção de log em /dev/sdc1, mas sem fazer nenhum reparo?
+**Enunciado:** Como inspecionar erros num sistema de ficheiros XFS em /dev/sda1 cujo journal vive em /dev/sdc1, sem aplicar qualquer reparação?
 
 
 
 <SolutionBlock>
-Use xfs_repair, seguido por -l /dev/sdc1 para indicar o dispositivo que contém a seção de log e -n para evitar que sejam feitas alterações:
+Corra xfs_repair com -l /dev/sdc1 (journal externo) e -n (apenas inspeção):
 ```bash
 xfs_repair -l /dev/sdc1 -n
 ```
@@ -206,5 +206,5 @@ xfs_repair -l /dev/sdc1 -n
 
 
 <SolutionBlock>
-O parâmetro -T inclui o tipo de cada sistema de arquivos na saída de df. -t é um filtro e mostra apenas sistemas de arquivos do tipo solicitado na saída, excluindo todos os outros.
+O -T acrescenta a coluna do tipo de sistema de ficheiros à saída do df; o -t filtra a lista, mostrando apenas o tipo pedido e omitindo os restantes.
 </SolutionBlock>

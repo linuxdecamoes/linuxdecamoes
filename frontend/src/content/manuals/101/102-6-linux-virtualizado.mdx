@@ -54,8 +54,8 @@ import {
 
 | Formato | Descrição | Desempenho |
 |---------|-----------|------------|
-| **COW (qcow2)** | Copy-on-write; tamanho aumenta conforme dados são gravados; sparse images | Menor (sobrecarga de monitoramento) |
-| **RAW** | Espaço pré-alocado; arquivo = tamanho total desde o início | Maior |
+| **COW (qcow2)** | Copy-on-write; tamanho aumenta conforme dados são gravados; sparse images | Menor (sobrecarga de monitorização) |
+| **RAW** | Espaço pré-alocado; ficheiro = tamanho total desde o início | Maior |
 
 **Local padrão (KVM/libvirt):** `/var/lib/libvirt/images/`
 
@@ -83,7 +83,7 @@ sudo dbus-uuidgen --ensure=/etc/machine-id
 |----------|-----------|
 | **Instâncias de computação** | Tempo de CPU cobrado; número de VMs provisionadas |
 | **Armazenamento em bloco** | Níveis variados; acesso rápido = mais caro; dados repouso = barato |
-| **Rede** | Sub-redes, rotas, firewalls, DNS, VPN (conexão híbrida) |
+| **Rede** | Sub-redes, rotas, firewalls, DNS, VPN (ligação híbrida) |
 
 ### Acesso Seguro (SSH)
 
@@ -101,10 +101,10 @@ ssh-copy-id -i <public_key> user@cloud_server
 ### cloud-init
 
 - Ferramenta neutra (independente de fornecedor) para pré-configurar VMs
-- Arquivos de configuração em YAML (cloud-config)
-- Configura: rede, pacotes, chave SSH, contas de usuário, localidade
+- Ficheiros de configuração em YAML (cloud-config)
+- Configura: rede, pacotes, chave SSH, contas de utilizador, localidade
 
-**Exemplo de arquivo cloud-config:**
+**Exemplo de ficheiro cloud-config:**
 ```yaml
 #cloud-config
 timezone: Africa/Dar_es_Salaam
@@ -117,11 +117,11 @@ packages:
 
 - **Importante:** Sem espaço entre `#` e `cloud-config` na primeira linha
 
-### Contêineres vs Máquinas Virtuais
+### Contentores vs Máquinas Virtuais
 
-| Característica | Máquina Virtual | Contêiner |
+| Característica | Máquina Virtual | Contentor |
 |----------------|-----------------|-----------|
-| Emulação | Computador inteiro | Apenas software necessário para o aplicativo |
+| Emulação | Computador inteiro | Apenas software necessário para o aplicação |
 | Sobrecarga | Alta | Baixa |
 | Migração | Pode precisar desligar | Aplicativo permanece em execução |
 | Isolamento | Completo (hardware emulado) | Usa cgroups do kernel Linux |
@@ -129,7 +129,7 @@ packages:
 
 ### Exemplo de Configuração XML (KVM/libvirt)
 
-**Arquivo:** `/etc/libvirt/qemu/NOMEVM.xml`
+**Ficheiro:** `/etc/libvirt/qemu/NOMEVM.xml`
 
 **Campos principais:**
 - `<memory>` — RAM atribuída
@@ -156,16 +156,16 @@ packages:
 ## Exercícios Exploratórios
 
 ### Exercício Exploratório 1 — Verificar extensões de CPU
-**Enunciado:** Execute o seguinte comando para ver se seu sistema já tem extensões de CPU habilitadas para rodar uma máquina virtual:
+**Enunciado:** Corre o comando seguinte e vê se o sistema já tem extensões de CPU ativadas para executar uma máquina virtual:
 ```bash
 grep --color -E "vmx|svm" /proc/cpuinfo
 ```
-Dependendo da saída, `vmx` pode estar realçado (Intel VT-x) ou `svm` (AMD SVM).
+Consoante a saída, `vmx` pode aparecer realçado (Intel VT-x) ou `svm` (AMD SVM).
 
 
 
 <SolutionBlock>
-Os resultados variam dependendo da sua CPU. Eis um exemplo de saída de um computador com uma CPU Intel com extensões de virtualização habilitadas no firmware UEFI:
+Os resultados dependem da CPU. Exemplo de saída num computador com CPU Intel que tem as extensões de virtualização ativadas no firmware UEFI:
 ```bash
 $ grep --color -E "vmx|svm" /proc/cpuinfo
 flags       : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36
@@ -183,7 +183,7 @@ pln pts hwp hwp_notify hwp_act_window hwp_epp md_clear flush_l1d
 
 
 ### Exercício Exploratório 2 — Instalar e configurar KVM
-**Enunciado:** Se o seu processador suporta virtualizações, procure a documentação da sua distribuição para executar um hipervisor KVM.
+**Enunciado:** Se o processador suportar virtualização, consulta a documentação da tua distribuição para instalar um hipervisor KVM.
 
 
 
@@ -198,13 +198,13 @@ pln pts hwp hwp_notify hwp_act_window hwp_epp md_clear flush_l1d
 sudo apt install virt-manager
 ```
 
-**Criar VM:** Baixe uma ISO de distribuição Linux e crie uma nova VM usando `virt-manager` ou `virt-install` pela linha de comando.
+**Criar VM:** Descarrega uma ISO de distribuição Linux e cria uma VM nova com `virt-manager` ou `virt-install`, pela linha de comandos.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 3 — Listar máquinas virtuais KVM
-**Enunciado:** Se tiver KVM/libvirt instalado, use os comandos da linha de comando para listar as máquinas virtuais disponíveis e mostrar o seu estado.
+**Enunciado:** Tendo KVM/libvirt instalado, usa os comandos da linha de comandos para listar as máquinas virtuais disponíveis e mostrar o estado de cada uma.
 
 
 
@@ -223,13 +223,13 @@ sudo virsh dominfo <nome-da-vm>
 sudo virsh net-list --all
 ```
 
-O comando `virsh` é a ferramenta de linha de comando para gerenciar VMs no libvirt/KVM.
+O `virsh` é a ferramenta de linha de comandos para gerir VMs no libvirt/KVM.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 4 — Verificar e gerar D-Bus Machine ID
-**Enunciado:** Verifique se o seu sistema tem um D-Bus Machine ID configurado e, se não tiver, gere um novo. Em seguida, verifique o resultado.
+**Enunciado:** Confirma se o sistema tem um D-Bus Machine ID configurado e, sem ter, gera um novo. Depois, confirma o resultado.
 
 
 
@@ -252,5 +252,5 @@ sudo dbus-uuidgen --ensure=/etc/machine-id
 cat /etc/machine-id
 ```
 
-Cada VM/clonada deve ter um D-Bus Machine ID único para evitar conflitos de identificação.
+Cada VM ou clone tem de ter um D-Bus Machine ID próprio, para não haver conflitos de identificação.
 </SolutionBlock>

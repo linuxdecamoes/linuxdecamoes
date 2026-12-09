@@ -4,10 +4,10 @@ import {
 } from "@/components/mdx"
 
 <TopicHero
-  title="104.5 Controlar permissões e propriedades de arquivos"
+  title="104.5 Controlar permissões e propriedades de ficheiros"
   code="101"
   topicNumber="T21"
-  objective="Controlar permissões de acesso, propriedades e bits especiais de arquivos e diretórios"
+  objective="Controlar permissões de acesso, propriedades e bits especiais de ficheiros e diretórios"
   weight={3}
   pages="LPIC-1 (101) - Version 5.0"
   accent="terracotta"
@@ -21,7 +21,7 @@ import {
 
 | Comando | Função |
 |---|---|
-| `ls` | Listar arquivos e informações |
+| `ls` | Listar ficheiros e informações |
 | `chmod` | Alterar permissões |
 | `chown` | Alterar proprietário e/ou grupo |
 | `chgrp` | Alterar grupo proprietário |
@@ -32,7 +32,7 @@ import {
 | Parâmetro | Função |
 |---|---|
 | `-l` | Lista formato longo (com permissões) |
-| `-a` | Mostrar arquivos ocultos (começam com .) |
+| `-a` | Mostrar ficheiros ocultos (começam com .) |
 | `-d` | Informações do diretório, não seu conteúdo |
 | `-i` | Mostrar número inode |
 
@@ -47,7 +47,7 @@ drwxrwxr-x 2 carol carol 4096 Dec 10 15:57 Another_Directory
 ││   ││   └─ Permissões outros (o)
 ││   │└─ Permissões grupo (g)
 ││   └─ Permissões proprietário (u)
-│└─ Tipo de arquivo
+│└─ Tipo de ficheiro
 ```
 
 ### Tipos de Arquivo
@@ -74,23 +74,23 @@ drwxrwxr-x 2 carol carol 4096 Dec 10 15:57 Another_Directory
 
 | Permissão | Significado | Valor Octal |
 |---|---|---|
-| `r` | Ler conteúdo (nomes de arquivos) | 4 |
-| `w` | Criar/excluir arquivos (precisa de x) | 2 |
+| `r` | Ler conteúdo (nomes de ficheiros) | 4 |
+| `w` | Criar/excluir ficheiros (precisa de x) | 2 |
 | `x` | Entrar no diretório | 1 |
 
 ### Ordem de Verificação
 
-1. Verificar se o usuário é o **proprietário** → aplica permissões de proprietário
-2. Verificar se o usuário pertence ao **grupo** → aplica permissões de grupo
+1. Verificar se o utilizador é o **proprietário** → aplica permissões de proprietário
+2. Verificar se o utilizador pertence ao **grupo** → aplica permissões de grupo
 3. Caso contrário → aplica permissões de **outros**
 
-> Se o usuário for proprietário, apenas as permissões do proprietário são efetivas.
+> Se o utilizador for proprietário, apenas as permissões do proprietário são efetivas.
 
 ### chmod — Modo Simbólico
 
 | Componente | Valores |
 |---|---|
-| Quem | `u` (usuário), `g` (grupo), `o` (outros), `a` (todos) |
+| Quem | `u` (utilizador), `g` (grupo), `o` (outros), `a` (todos) |
 | Ação | `+` (adicionar), `-` (remover), `=` (definir) |
 | Permissão | `r` (leitura), `w` (escrita), `x` (execução) |
 
@@ -132,20 +132,20 @@ chmod 0644 file.txt   # rw-r--r--
 
 ```bash
 chown USERNAME:GROUPNAME FILENAME
-chown carol:students text.txt    # Alterar usuário e grupo
-chown carol: text.txt            # Alterar apenas usuário
+chown carol:students text.txt    # Alterar utilizador e grupo
+chown carol: text.txt            # Alterar apenas utilizador
 chown :students text.txt         # Alterar apenas grupo
 chgrp students text.txt          # Alternativa para alterar grupo
 ```
 
-> A menos que seja root, não é possível mudar a propriedade para outro usuário/grupo ao qual não se pertence.
+> A menos que seja root, não é possível mudar a propriedade para outro utilizador/grupo ao qual não se pertence.
 
 ### Consultar Grupos
 
 | Comando | Função |
 |---|---|
 | `getent group` | Listar todos os grupos |
-| `groups USERNAME` | Grupos de um usuário |
+| `groups USERNAME` | Grupos de um utilizador |
 | `groupmems -g GRUPO -l` | Membros de um grupo (requer root) |
 
 ### umask
@@ -171,9 +171,9 @@ umask u=rwx,g=rwx,o=  # Alterar para sessão atual
 
 | Permissão | Octal | Simbólico | Efeito |
 |---|---|---|---|
-| Sticky bit | 1 | `t` em outros | Impede exclusão de arquivos de outros usuários (diretório) |
+| Sticky bit | 1 | `t` em outros | Impede exclusão de ficheiros de outros utilizadores (diretório) |
 | Set GID (SGID) | 2 | `s` em grupo | Arquivos herdam grupo do diretório pai; processo roda com privilégios do grupo |
-| Set UID (SUID) | 4 | `s` em usuário | Processo roda com privilégios do proprietário |
+| Set UID (SUID) | 4 | `s` em utilizador | Processo roda com privilégios do proprietário |
 
 ### Exemplos de Permissões Especiais
 
@@ -196,23 +196,23 @@ chmod 6755 test.sh             # SUID + SGID (modo octal)
 
 ### Exercício Guiado 4 — Interpretar permissões SUID
 
-**Enunciado:** Vamos supor que um arquivo chamado test.sh seja um script do shell com as seguintes permissões e propriedade: `-rwxr-sr-x 1 carol root 33 Dec 11 10:36 test.sh`. Quais são as permissões do proprietário do arquivo? Usando a notação octal, qual seria a sintaxe do chmod para "desfazer" a permissão especial concedida a este arquivo?
+**Enunciado:** Suponha que `test.sh` seja um script de shell com estas permissões e propriedade: `-rwxr-sr-x 1 carol root 33 Dec 11 10:36 test.sh`. Que permissões tem o proprietário do ficheiro? Em notação octal, que sintaxe de chmod «desfaz» a permissão especial atribuída a este ficheiro?
 
-**Solução:** As permissões do proprietário (2º ao 4º caracteres na saída de ls -l) são rwx, por isso a resposta é: "ler, escrever e executar o arquivo". Podemos "desfazer" as permissões especiais passando um 4º dígito, 0, para o chmod. As permissões atuais são 755, de modo que o comando seria `chmod 0755`.
+**Solução:** As permissões do proprietário — os três caracteres a seguir ao tipo de ficheiro na saída do ls -l — são rwx: o ficheiro pode ser lido, escrito e executado. Para «desfazer» as permissões especiais, o chmod recebe um 4.º dígito igual a zero; como as permissões atuais são 755, o comando fica `chmod 0755`.
 
-### Exercício Guiado 5 — Tipo de arquivo e permissões
+### Exercício Guiado 5 — Tipo de ficheiro e permissões
 
-**Enunciado:** Considere este arquivo:
+**Enunciado:** Considere este ficheiro:
 ```
 brw-rw---- 1 root disk 8, 17 Dec 21 18:51 /dev/sdb1
 ```
-Que tipo de arquivo é sdb1? E quem pode escrever nele?
+De que tipo é o sdb1 e quem lhe pode escrever?
 
-**Solução:** O primeiro caractere da saída de ls -l mostra o tipo de arquivo. `b` é um dispositivo de bloco, normalmente um disco conectado à máquina. O proprietário (root) e todos os usuários do grupo disk podem escrever nele.
+**Solução:** O primeiro caractere da saída do ls -l indica o tipo de ficheiro: `b` corresponde a um dispositivo de bloco — em geral, um disco ligado à máquina. Em /dev/sdb1 só o proprietário (root) e os membros do grupo disk têm permissão de escrita.
 
 ### Exercício Guiado 6 — Notação numérica de 4 dígitos
 
-**Enunciado:** Considere os 4 arquivos a seguir e escreva as permissões em notação numérica de 4 dígitos:
+**Enunciado:** Observa os 4 ficheiros abaixo e escreve as permissões em notação numérica de 4 dígitos:
 ```
 drwxr-xr-t 2 carol carol 4,0K Dec 20 18:46 Another_Directory
 ----r--r-- 1 carol carol    0 Dec 11 10:55 foo.bar
@@ -221,10 +221,10 @@ drwxr-sr-x 2 carol users  4,0K Jan 18 17:26 Sample_Directory
 ```
 
 **Solução:**
-- **Another_Directory:** `1755` — 1 para o sticky bit, 755 para as permissões regulares
-- **foo.bar:** `0044` — Nenhuma permissão especial, sem permissões para o usuário, somente leitura para grupo e outros
-- **HugeFile.zip:** `0664` — Nenhuma permissão especial, 6 (rw-) para o usuário e grupo, 4 (r--) para os outros
-- **Sample_Directory:** `2755` — 2 para o bit SGID, 7 (rwx) para o usuário, 5 (r-x) para o grupo e outros
+- **Another_Directory:** `1755` — o dígito 1 corresponde ao sticky bit; 755 são as permissões regulares
+- **foo.bar:** `0044` — sem permissões especiais, sem direitos para o utilizador e apenas leitura para grupo e outros
+- **HugeFile.zip:** `0664` — sem permissões especiais; 6 (rw-) para o utilizador e o grupo; 4 (r--) para os outros
+- **Sample_Directory:** `2755` — o 2 corresponde ao bit SGID; 7 (rwx) ao utilizador; 5 (r-x) ao grupo e aos outros
 
 ---
 
@@ -232,49 +232,49 @@ drwxr-sr-x 2 carol users  4,0K Jan 18 17:26 Sample_Directory
 
 ### Exercício Exploratório 1 — chmod interpreta "de trás pra frente"
 
-**Enunciado:** Crie um arquivo vazio com `touch emptyfile`. Agora "zere" as permissões com `chmod 000 emptyfile`. O que acontecerá se você usar `chmod 4 emptyfile`? E `chmod 44 emptyfile`? O que aprendemos sobre a maneira como chmod interpreta o valor numérico?
+**Enunciado:** Cria um ficheiro vazio com `touch emptyfile` e «zero» depois as permissões com `chmod 000 emptyfile`. Ocorre o que com `chmod 4 emptyfile`? E com `chmod 44 emptyfile`? Que conclusão tiras sobre a forma como o chmod lê o valor numérico?
 
 
 
 <SolutionBlock>
-Com `chmod 4 emptyfile`, as permissões de outros foram alteradas (-------r--). Com `chmod 44 emptyfile`, as permissões de grupo e outros foram afetadas (----r--r--). Concluímos que no modo octal o chmod lê o valor "de trás pra frente", do dígito menos significativo (outros) para o mais significativo (usuário). Um dígito modifica outros; dois modificam grupo e outros; três modificam usuário, grupo e outros; quatro modificam usuário, grupo, outros e as permissões especiais.
+O `chmod 4 emptyfile` mexe apenas nas permissões de outros (-------r--); já o `chmod 44 emptyfile` atinge também grupo e outros (----r--r--). Daí a regra do modo octal: o chmod lê o valor «de trás para a frente», do dígito menos significativo (outros) até ao mais significativo (utilizador). Um dígito altera só outros; dois, grupo e outros; três, utilizador, grupo e outros; quatro, tudo — utilizador, grupo, outros e permissões especiais.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 2 — Sticky bit em /tmp
 
-**Enunciado:** Considere as permissões do diretório temporário `/tmp`: `drwxrwxrwt`. Usuário, grupo e outros têm permissões totais. Mas um usuário regular pode excluir qualquer arquivo dentro deste diretório? Por quê?
+**Enunciado:** Observa as permissões do diretório temporário `/tmp`: `drwxrwxrwt`. Utilizador, grupo e outros têm direitos totais. Ainda assim, um utilizador comum consegue apagar qualquer ficheiro dentro deste diretório? Porquê?
 
 
 
 <SolutionBlock>
-/tmp é um diretório escrito por todos, mas o sticky bit foi definido (indicado pelo `t`). Graças a isso, um usuário pode excluir arquivos em /tmp, mas somente se tiver criado esses arquivos.
+/tmp aceita escrita de todos, mas o sticky bit está ativo — é o `t` no fim das permissões. Esse bit limita a eliminação: cada utilizador só pode remover de /tmp os ficheiros que ele próprio criou.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 3 — S maiúsculo
 
-**Enunciado:** Um arquivo chamado test.sh tem permissões `-rwsr-xr-x`. Execute:
+**Enunciado:** O ficheiro `test.sh` tem permissões `-rwsr-xr-x`. Corre:
 ```bash
 chmod u-x test.sh
 ls -l test.sh
 # -rwSr-xr-x
 ```
-O que fizemos? O que significa o S maiúsculo?
+O que aconteceu? O que indica o S maiúsculo?
 
 
 
 <SolutionBlock>
-Removemos as permissões de execução do usuário dono do arquivo. O `s` (ou `t`) toma o lugar do `x` na saída de ls -l. Um `S` maiúsculo indica que o usuário dono do arquivo não tem permissões de execução e que o bit SUID foi definido. O mesmo vale para SGID (grupo) e sticky bit (outros).
+Retirou-se o direito de execução ao dono do ficheiro; na saída do ls -l, o `s` (ou o `t`) ocupa o lugar onde estava o `x`. Um `S` maiúsculo quer dizer que o bit especial está definido mas que o dono não tem execução. A mesma leitura vale para o SGID (posição do grupo) e para o sticky bit (posição dos outros).
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 4 — Criar diretório com SGID e sticky bit
 
-**Enunciado:** Como criar um diretório chamado Box no qual todos os arquivos pertençam automaticamente ao grupo users e só possam ser removidos pelo usuário que os criou?
+**Enunciado:** De que forma se cria um diretório `Box` em que todos os ficheiros passem automaticamente a pertencer ao grupo `users` e só o utilizador que os criou os possa remover?
 
 
 
@@ -284,7 +284,7 @@ mkdir Box
 chown :users Box/
 chmod g+wxs Box/
 chmod o+t Box/
-# ou em um único comando:
+# ou num único comando:
 chmod g+wxs,o+t Box/
 ```
 As permissões resultantes: `drwxrwsr-t`

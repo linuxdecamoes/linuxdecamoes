@@ -887,15 +887,15 @@
     "objective": "024.1",
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0049,
+      "ngram_overlap": 0.0051,
       "sentence_verbatim": 0.0,
-      "n_our_grams": 1631,
+      "n_our_grams": 1579,
       "n_our_sentences": 102
     },
     "pt": {
-      "ngram_overlap": 0.4629,
-      "sentence_verbatim": 0.1863,
-      "n_our_grams": 1631,
+      "ngram_overlap": 0.1197,
+      "sentence_verbatim": 0.0196,
+      "n_our_grams": 1579,
       "n_our_sentences": 102
     }
   },
@@ -1077,24 +1077,6 @@
       "sentence_verbatim": 0.0377,
       "n_our_grams": 821,
       "n_our_sentences": 53
-    }
-  },
-  {
-    "file": "frontend\\src\\content\\manuals\\030\\032-2-a-semantica-do-html-e-a-hierarquia-de-documentos.mdx",
-    "code": "030",
-    "objective": "032.2",
-    "status": "ok",
-    "en": {
-      "ngram_overlap": 0.0022,
-      "sentence_verbatim": 0.0,
-      "n_our_grams": 891,
-      "n_our_sentences": 57
-    },
-    "pt": {
-      "ngram_overlap": 0.1145,
-      "sentence_verbatim": 0.1754,
-      "n_our_grams": 891,
-      "n_our_sentences": 57
     }
   },
   {
@@ -1301,16 +1283,16 @@
     "objective": "035.2",
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0856,
-      "sentence_verbatim": 0.0635,
-      "n_our_grams": 1378,
-      "n_our_sentences": 63
+      "ngram_overlap": 0.0887,
+      "sentence_verbatim": 0.0656,
+      "n_our_grams": 1331,
+      "n_our_sentences": 61
     },
     "pt": {
-      "ngram_overlap": 0.3019,
-      "sentence_verbatim": 0.1746,
-      "n_our_grams": 1378,
-      "n_our_sentences": 63
+      "ngram_overlap": 0.1458,
+      "sentence_verbatim": 0.082,
+      "n_our_grams": 1331,
+      "n_our_sentences": 61
     }
   },
   {
@@ -1357,14 +1339,14 @@
     "en": {
       "ngram_overlap": 0.0022,
       "sentence_verbatim": 0.0,
-      "n_our_grams": 891,
-      "n_our_sentences": 57
+      "n_our_grams": 892,
+      "n_our_sentences": 58
     },
     "pt": {
-      "ngram_overlap": 0.1145,
-      "sentence_verbatim": 0.1754,
-      "n_our_grams": 891,
-      "n_our_sentences": 57
+      "ngram_overlap": 0.0706,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 892,
+      "n_our_sentences": 58
     }
   },
   {
@@ -1501,14 +1483,14 @@
     "en": {
       "ngram_overlap": 0.0,
       "sentence_verbatim": 0.0,
-      "n_our_grams": 1470,
-      "n_our_sentences": 98
+      "n_our_grams": 1364,
+      "n_our_sentences": 96
     },
     "pt": {
-      "ngram_overlap": 0.3592,
-      "sentence_verbatim": 0.1633,
-      "n_our_grams": 1470,
-      "n_our_sentences": 98
+      "ngram_overlap": 0.0916,
+      "sentence_verbatim": 0.0208,
+      "n_our_grams": 1364,
+      "n_our_sentences": 96
     }
   },
   {
@@ -1519,14 +1501,14 @@
     "en": {
       "ngram_overlap": 0.0,
       "sentence_verbatim": 0.0,
-      "n_our_grams": 1330,
-      "n_our_sentences": 81
+      "n_our_grams": 1268,
+      "n_our_sentences": 75
     },
     "pt": {
-      "ngram_overlap": 0.4797,
-      "sentence_verbatim": 0.2099,
-      "n_our_grams": 1330,
-      "n_our_sentences": 81
+      "ngram_overlap": 0.1112,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 1268,
+      "n_our_sentences": 75
     }
   },
   {
@@ -1841,16 +1823,16 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0013,
+      "ngram_overlap": 0.0014,
       "sentence_verbatim": 0.0,
-      "n_our_grams": 785,
-      "n_our_sentences": 50
+      "n_our_grams": 723,
+      "n_our_sentences": 49
     },
     "pt": {
-      "ngram_overlap": 0.4306,
-      "sentence_verbatim": 0.22,
-      "n_our_grams": 785,
-      "n_our_sentences": 50
+      "ngram_overlap": 0.065,
+      "sentence_verbatim": 0.0,
+      "n_our_grams": 723,
+      "n_our_sentences": 49
     }
   },
   {
@@ -1859,15 +1841,15 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0086,
+      "ngram_overlap": 0.0087,
       "sentence_verbatim": 0.0204,
-      "n_our_grams": 700,
+      "n_our_grams": 687,
       "n_our_sentences": 49
     },
     "pt": {
-      "ngram_overlap": 0.3471,
-      "sentence_verbatim": 0.1837,
-      "n_our_grams": 700,
+      "ngram_overlap": 0.0597,
+      "sentence_verbatim": 0.0204,
+      "n_our_grams": 687,
       "n_our_sentences": 49
     }
   },
@@ -1913,16 +1895,16 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0815,
-      "sentence_verbatim": 0.1228,
-      "n_our_grams": 1006,
-      "n_our_sentences": 57
+      "ngram_overlap": 0.0821,
+      "sentence_verbatim": 0.1321,
+      "n_our_grams": 975,
+      "n_our_sentences": 53
     },
     "pt": {
-      "ngram_overlap": 0.331,
-      "sentence_verbatim": 0.3333,
-      "n_our_grams": 1006,
-      "n_our_sentences": 57
+      "ngram_overlap": 0.1538,
+      "sentence_verbatim": 0.1321,
+      "n_our_grams": 975,
+      "n_our_sentences": 53
     }
   },
   {
@@ -1985,16 +1967,16 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.1867,
-      "sentence_verbatim": 0.1613,
-      "n_our_grams": 1055,
-      "n_our_sentences": 62
+      "ngram_overlap": 0.1876,
+      "sentence_verbatim": 0.1639,
+      "n_our_grams": 1050,
+      "n_our_sentences": 61
     },
     "pt": {
-      "ngram_overlap": 0.254,
-      "sentence_verbatim": 0.1935,
-      "n_our_grams": 1055,
-      "n_our_sentences": 62
+      "ngram_overlap": 0.1981,
+      "sentence_verbatim": 0.1639,
+      "n_our_grams": 1050,
+      "n_our_sentences": 61
     }
   },
   {
@@ -2147,16 +2129,16 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0282,
-      "sentence_verbatim": 0.0441,
-      "n_our_grams": 1242,
-      "n_our_sentences": 68
+      "ngram_overlap": 0.0305,
+      "sentence_verbatim": 0.0484,
+      "n_our_grams": 1114,
+      "n_our_sentences": 62
     },
     "pt": {
-      "ngram_overlap": 0.4831,
-      "sentence_verbatim": 0.4706,
-      "n_our_grams": 1242,
-      "n_our_sentences": 68
+      "ngram_overlap": 0.0566,
+      "sentence_verbatim": 0.0484,
+      "n_our_grams": 1114,
+      "n_our_sentences": 62
     }
   },
   {
@@ -2165,16 +2147,16 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0229,
-      "sentence_verbatim": 0.0227,
-      "n_our_grams": 830,
-      "n_our_sentences": 44
+      "ngram_overlap": 0.0245,
+      "sentence_verbatim": 0.0217,
+      "n_our_grams": 777,
+      "n_our_sentences": 46
     },
     "pt": {
-      "ngram_overlap": 0.359,
-      "sentence_verbatim": 0.3409,
-      "n_our_grams": 830,
-      "n_our_sentences": 44
+      "ngram_overlap": 0.0695,
+      "sentence_verbatim": 0.0217,
+      "n_our_grams": 777,
+      "n_our_sentences": 46
     }
   },
   {
@@ -2183,16 +2165,16 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0664,
-      "sentence_verbatim": 0.0667,
-      "n_our_grams": 708,
-      "n_our_sentences": 45
+      "ngram_overlap": 0.067,
+      "sentence_verbatim": 0.0682,
+      "n_our_grams": 701,
+      "n_our_sentences": 44
     },
     "pt": {
-      "ngram_overlap": 0.3093,
-      "sentence_verbatim": 0.1556,
-      "n_our_grams": 708,
-      "n_our_sentences": 45
+      "ngram_overlap": 0.1127,
+      "sentence_verbatim": 0.0682,
+      "n_our_grams": 701,
+      "n_our_sentences": 44
     }
   },
   {
@@ -2201,16 +2183,16 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0931,
-      "sentence_verbatim": 0.0781,
-      "n_our_grams": 1299,
-      "n_our_sentences": 64
+      "ngram_overlap": 0.0924,
+      "sentence_verbatim": 0.0806,
+      "n_our_grams": 1310,
+      "n_our_sentences": 62
     },
     "pt": {
-      "ngram_overlap": 0.3518,
-      "sentence_verbatim": 0.3125,
-      "n_our_grams": 1299,
-      "n_our_sentences": 64
+      "ngram_overlap": 0.1153,
+      "sentence_verbatim": 0.0806,
+      "n_our_grams": 1310,
+      "n_our_sentences": 62
     }
   },
   {
@@ -2219,16 +2201,16 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.1224,
-      "sentence_verbatim": 0.1167,
-      "n_our_grams": 899,
-      "n_our_sentences": 60
+      "ngram_overlap": 0.1282,
+      "sentence_verbatim": 0.1296,
+      "n_our_grams": 858,
+      "n_our_sentences": 54
     },
     "pt": {
-      "ngram_overlap": 0.337,
-      "sentence_verbatim": 0.2167,
-      "n_our_grams": 899,
-      "n_our_sentences": 60
+      "ngram_overlap": 0.1713,
+      "sentence_verbatim": 0.1296,
+      "n_our_grams": 858,
+      "n_our_sentences": 54
     }
   },
   {
@@ -2237,16 +2219,16 @@
     "objective": null,
     "status": "ok",
     "en": {
-      "ngram_overlap": 0.0169,
-      "sentence_verbatim": 0.0208,
-      "n_our_grams": 888,
-      "n_our_sentences": 48
+      "ngram_overlap": 0.0175,
+      "sentence_verbatim": 0.0192,
+      "n_our_grams": 855,
+      "n_our_sentences": 52
     },
     "pt": {
-      "ngram_overlap": 0.3086,
-      "sentence_verbatim": 0.1875,
-      "n_our_grams": 888,
-      "n_our_sentences": 48
+      "ngram_overlap": 0.069,
+      "sentence_verbatim": 0.0385,
+      "n_our_grams": 855,
+      "n_our_sentences": 52
     }
   },
   {

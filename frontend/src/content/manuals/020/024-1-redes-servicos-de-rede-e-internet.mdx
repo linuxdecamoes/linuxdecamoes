@@ -17,7 +17,7 @@ import {
 
 ## Resumo Conciso
 
-### Tipos de Mídia de Rede
+### Tipos de Meio de Rede
 
 | Tipo | Meio de Transmissão | Velocidade | Custo | Distância |
 |------|-------------------|------------|-------|-----------|
@@ -61,7 +61,7 @@ import {
 | Protocolo | Camada | Função | Fiável? |
 |-----------|--------|--------|---------|
 | **TCP** | Transporte | Entrega fiável, ordenada e verificada | Sim (handshake 3 vias: SYN → SYN-ACK → ACK) |
-| **UDP** | Transporte | Entrega rápida sem garantias | Não (sem conexão) |
+| **UDP** | Transporte | Entrega rápida sem garantias | Não (sem ligação) |
 | **ICMP** | Rede | Diagnóstico e relatório de erros (ping) | N/A |
 | **DHCP** | Aplicação | Atribuição automática de endereços IP | N/A |
 
@@ -71,7 +71,7 @@ import {
 |-------|------------|----------|
 | 0–1023 | Portas bem conhecidas | HTTP (80), HTTPS (443), DNS (53) |
 | 1024–49151 | Portas registradas | — |
-| 49152–65535 | Portas dinâmicas/privadas | Conexões temporárias |
+| 49152–65535 | Portas dinâmicas/privadas | Ligações temporárias |
 
 ### DNS
 
@@ -85,56 +85,56 @@ import {
 |--------|----------------------|---------|
 | **IaaS** | Total (SO, apps, dados) | AWS EC2, Azure VMs |
 | **PaaS** | Camada de aplicação | Google App Engine, Heroku |
-| **SaaS** | Apenas uso do aplicativo | Gmail, Slack, Salesforce |
+| **SaaS** | Apenas uso do aplicação | Gmail, Slack, Salesforce |
 
 ## Exercícios Guiados
 
 ### Exercício Guiado 1: Diferenças entre Redes Com Fio e Sem Fio
 
-**Enunciado:** Descreva as diferenças entre redes com fio e sem fio. Forneça exemplos de cada uma e explique como elas funcionam.
+**Enunciado:** Descreve as diferenças entre redes com fios e sem fios. Dá exemplos de cada uma e explica como funcionam.
 
-**Solução:** As redes com fio dependem de cabos físicos, como Ethernet ou fibra óptica, para transmitir dados entre dispositivos. Os cabos Ethernet são comuns em configurações domésticas e de escritório para conexões estáveis em distâncias mais curtas, enquanto a fibra óptica usa luz para transmitir dados em velocidades muito mais altas em distâncias maiores, frequentemente entre cidades ou para grandes organizações. As redes sem fio, como o Wi-Fi, usam ondas de rádio para enviar dados, permitindo que dispositivos como telefones ou laptops se conectem sem a necessidade de cabos. O Wi-Fi opera em diferentes bandas de frequência, com 2,4 GHz oferecendo um alcance maior, mas velocidades mais lentas, e 5 GHz fornecendo velocidades mais rápidas, mas em uma distância menor.
+**Solução:** As redes com fios apoiam-se em cabos físicos — Ethernet ou fibra óptica — para levar dados entre dispositivos. Os cabos Ethernet dominam as instalações domésticas e de escritório, onde dão ligações estáveis em distâncias curtas; a fibra óptica, em vez disso, transmite dados por luz e atinge velocidades muito superiores ao longo de distâncias grandes — tipicamente entre cidades ou para grandes organizações. As redes sem fios, como o Wi-Fi, enviam dados por ondas de rádio, permitindo que telemóveis ou portáteis se liguem sem cabos. O Wi-Fi actua em bandas diferentes: os 2,4 GHz abrangem mais alcance mas com velocidades menores; os 5 GHz dão velocidades mais altas, mas num raio mais curto.
 
 ### Exercício Guiado 2: Endereço MAC e Comunicação em Rede Local
 
-**Enunciado:** O que é um endereço MAC e como ele ajuda os dispositivos a se comunicarem em uma rede local? Forneça um exemplo de como um endereço MAC pode parecer e explique sua estrutura.
+**Enunciado:** O que é um endereço MAC e de que forma ajuda os dispositivos a comunicar-se numa rede local? Dá um exemplo de como um endereço MAC se apresenta e explica a sua estrutura.
 
-**Solução:** Um endereço MAC é um identificador de hardware exclusivo atribuído à placa de rede de cada dispositivo, permitindo que os dispositivos se comuniquem dentro da mesma rede. Ele garante que os dados sejam enviados para o dispositivo correto na rede. O endereço consiste em seis pares de caracteres hexadecimais, sendo os três primeiros que identificam o fabricante do dispositivo e os três últimos específicos para o dispositivo individual. Um exemplo de um endereço MAC é `00:1A:2B:3C:4D:5E`, onde `00:1A:2B` identifica o fabricante e `3C:4D:5E` é único para o dispositivo no catálogo desse fabricante.
+**Solução:** Um endereço MAC é o identificador de hardware exclusivo atribuído à placa de rede de cada dispositivo — é ele que garante que os dados chegam ao equipamento certo dentro da mesma rede. A estrutura são seis pares de caracteres hexadecimais: os três primeiros identificam o fabricante e os três últimos são próprios de cada dispositivo. Exemplo: em `00:1A:2B:3C:4D:5E`, o `00:1A:2B` aponta para o fabricante e o `3C:4D:5E` é único para aquele dispositivo no catálogo desse fabricante.
 
 ### Exercício Guiado 3: IPv4 vs. IPv6
 
-**Enunciado:** Explique as diferenças entre endereços IPv4 e IPv6. Por que o IPv6 foi desenvolvido e o que ele melhora em relação ao IPv4?
+**Enunciado:** Explica as diferenças entre endereços IPv4 e IPv6. Porque é que o IPv6 foi desenvolvido e o que melhora face ao IPv4?
 
-**Solução:** Os endereços IPv4 consistem em quatro números separados por pontos, como `192.168.1.1`, e fornecem um número limitado de endereços exclusivos (~4,3 mil milhões), o que se tornou insuficiente à medida que mais dispositivos se conectam à internet. O IPv6 foi criado para resolver essa escassez, usando um formato muito mais longo com mais combinações possíveis, como `2001:0db8:85a3:0000:0000:8a2e:0370:7334`. O IPv6 oferece um suprimento quase ilimitado de endereços (~3,4×10³⁸) e melhora a eficiência de roteamento e segurança, incluindo recursos como criptografia embutida (IPsec) e autenticação aprimorada.
+**Solução:** O IPv4 usa quatro números separados por pontos, como `192.168.1.1`, e oferece um espaço limitado de endereços exclusivos (~4,3 mil milhões) — espaço que ficou curto à medida que mais dispositivos se ligaram à internet. O IPv6 nasceu precisamente para resolver essa escassez: o formato é muito mais longo e admite muito mais combinações, como `2001:0db8:85a3:0000:0000:8a2e:0370:7334`. O resultado é um suprimento praticamente inesgotável (~3,4×10³⁸), além de melhorias no roteamento e na segurança, com recursos como criptografia integrada (IPsec) e autenticação reforçada.
 
 ### Exercício Guiado 4: DNS — Resolução de Nomes
 
-**Enunciado:** Como o Sistema de Nomes de Domínio (DNS) converte um nome de domínio como `www.example.com` em um endereço IP? Quais são os papéis do DNS direto e do DNS reverso e como eles diferem?
+**Enunciado:** Como é que o Sistema de Nomes de Domínio (DNS) converte um nome como `www.example.com` num endereço IP? Que papel têm o DNS direto e o DNS reverso e em que diferem?
 
-**Solução:** O DNS traduz nomes de domínio legíveis por humanos, como `www.example.com`, em endereços IP, como `192.0.2.1`, permitindo que os dispositivos se comuniquem pela internet. Em uma busca DNS direta (forward lookup), o nome de domínio é convertido no seu endereço IP correspondente, permitindo que o dispositivo localize o servidor web correto. Em contraste, a busca DNS reversa (reverse lookup) pega um endereço IP e resolve-o para o seu nome de domínio associado, frequentemente usado para verificar a identidade de um host, como em sistemas de email ou diagnósticos de rede. Ambos os processos são essenciais para garantir uma comunicação fluente e a segurança na internet.
+**Solução:** O DNS traduz nomes de domínio legíveis por humanos, como `www.example.com`, em endereços IP como `192.0.2.1`, permitindo que os dispositivos conversem pela internet. Na pesquisa direta (forward lookup), o nome de domínio é convertido no endereço IP correspondente e o dispositivo encontra o servidor web certo. Na pesquisa reversa (reverse lookup), acontece o inverso: parte-se de um endereço IP e resolve-se para o nome de domínio associado — útil para verificar a identidade de um host, como em sistemas de email ou em diagnósticos de rede. Os dois mecanismos são essenciais para uma comunicação fluente e segura na internet.
 
 ### Exercício Guiado 5: Modelos de Computação em Nuvem (IaaS, PaaS, SaaS)
 
-**Enunciado:** Quais são as diferenças entre Infraestrutura como Serviço (IaaS), Plataforma como Serviço (PaaS) e Software como Serviço (SaaS)? Forneça um exemplo de cada e explique o nível de controlo que o utilizador tem em cada modelo.
+**Enunciado:** Quais são as diferenças entre Infraestrutura como Serviço (IaaS), Plataforma como Serviço (PaaS) e Software como Serviço (SaaS)? Dá um exemplo de cada e indica o nível de controlo do utilizador em cada modelo.
 
 **Solução:**
 
 | Modelo | Descrição | Controlo do Utilizador | Exemplo |
 |--------|-----------|----------------------|---------|
-| **IaaS** | Fornece recursos virtualizados (servidores, armazenamento, rede) | Total — o utilizador gere SO, apps e dados | AWS EC2 |
-| **PaaS** | Fornece plataforma para desenvolvimento e implementação de apps | Limitado à camada de aplicação | Google App Engine |
-| **SaaS** | Software totalmente gerenciado acedido via navegador | Apenas uso — sem controlo de infraestrutura | Gmail |
+| **IaaS** | Recursos virtualizados fornecidos (servidores, armazenamento, rede) | Total — o utilizador gere o SO, as apps e os dados | AWS EC2 |
+| **PaaS** | Plataforma para desenvolver e implementar apps | Limitado à camada de aplicação | Google App Engine |
+| **SaaS** | Software totalmente gerido, acedido pelo navegador | Apenas uso — sem controlo da infraestrutura | Gmail |
 
 ## Exercícios Exploratórios
 
 ### Exercício Exploratório 1: Spoofing de Endereço MAC
 
-**Enunciado:** Pesquise como o spoofing de endereço MAC é usado em ataques de rede. Quais são os potenciais riscos de segurança associados ao spoofing de MAC e quais técnicas podem ser usadas para prevenir tais ataques?
+**Enunciado:** Pesquisa como é que o spoofing de endereço MAC é usado em ataques de rede. Que riscos de segurança associa e que técnicas permitem prevenir esse tipo de ataque?
 
 
 
 <SolutionBlock>
-O spoofing de endereço MAC ocorre quando um dispositivo é deliberadamente configurado para imitar o endereço MAC de outro dispositivo. Os invasores usam essa técnica para contornar filtros de rede, obter acesso não autorizado ou disfarçar sua identidade numa rede. Por exemplo, em redes Wi-Fi públicas, um invasor pode falsificar o endereço MAC de um dispositivo autorizado para obter acesso a áreas restritas.
+O spoofing de MAC acontece quando um dispositivo é configurado de propósito para imitar o endereço MAC de outro. Os atacantes recorrem a essa técnica para contornar filtros de rede, conseguir acesso não autorizado ou encobrir a sua identidade — em redes Wi-Fi públicas, por exemplo, falsificando o MAC de um dispositivo autorizado para entrar em zonas restritas.
 
 **Riscos de segurança:**
 - Acesso não autorizado a dados sensíveis
@@ -152,12 +152,12 @@ O spoofing de endereço MAC ocorre quando um dispositivo é deliberadamente conf
 
 ### Exercício Exploratório 2: Adoção Global de IPv6
 
-**Enunciado:** Pesquise o estado atual da adoção do IPv6 ao redor do mundo. Quais desafios as organizações enfrentaram na transição do IPv4 para o IPv6, e quais são os principais benefícios de usar o IPv6 em relação ao IPv4?
+**Enunciado:** Pesquisa o estado atual da adoção do IPv6 no mundo. Que desafios as organizações encontraram na transição do IPv4 para o IPv6 e quais os principais benefícios do IPv6 face ao IPv4?
 
 
 
 <SolutionBlock>
-Globalmente, a adoção do IPv6 tem sido gradual, com algumas regiões e indústrias avançando mais rapidamente do que outras.
+A adoção do IPv6 tem progredido de forma gradual a nível global, com regiões e sectores a avançarem a ritmos diferentes.
 
 **Principais desafios na transição:**
 - Custo e complexidade da migração da infraestrutura existente
@@ -175,14 +175,14 @@ Globalmente, a adoção do IPv6 tem sido gradual, com algumas regiões e indúst
 
 ### Exercício Exploratório 3: Riscos de Segurança DNS
 
-**Enunciado:** Pesquise e explique alguns dos riscos de segurança mais comuns associados ao DNS, como falsificação de DNS ou envenenamento de cache. Como esses ataques funcionam e quais medidas podem ser tomadas para se proteger contra eles?
+**Enunciado:** Pesquisa e explica alguns dos riscos de segurança mais comuns do DNS, como a falsificação de DNS ou o envenenamento de cache. Como funcionam esses ataques e que medidas permitem proteger-se?
 
 
 
 <SolutionBlock>
-**DNS Spoofing (Falsificação de DNS):** O invasor forja respostas do DNS para fazer o dispositivo da vítima acreditar que está se conectando a um domínio legítimo, enquanto na verdade está sendo redirecionado para um servidor prejudicial.
+**DNS Spoofing (falsificação de DNS):** O invasor forja respostas DNS e faz crer no dispositivo da vítima que está ligada a um domínio legítimo, quando na verdade é redirecionada para um servidor malicioso.
 
-**Cache Poisoning (Envenenamento de cache):** O invasor corrompe o cache DNS num servidor, fazendo com que ele armazene e retorne endereços IP incorretos para nomes de domínio.
+**Cache Poisoning (envenenamento de cache):** O invasor corrompe o cache DNS de um servidor, que passa a guardar e a devolver endereços IP errados para determinados nomes de domínio.
 
 **Medidas de proteção:**
 - **DNSSEC** (Extensões de Segurança do DNS) — verifica a autenticidade das respostas do DNS
@@ -195,7 +195,7 @@ Globalmente, a adoção do IPv6 tem sido gradual, com algumas regiões e indúst
 
 ### Exercício Exploratório 4: Comparação de Provedores de Nuvem
 
-**Enunciado:** Compare três principais provedores de serviços em nuvem — Amazon Web Services (AWS), Microsoft Azure e Google Cloud — em termos de suas ofertas para IaaS, PaaS e SaaS. Quais são as principais diferenças em seus modelos de precificação, serviços e públicos-alvo?
+**Enunciado:** Compara os três principais provedores de nuvem — Amazon Web Services (AWS), Microsoft Azure e Google Cloud — quanto às ofertas de IaaS, PaaS e SaaS. Quais são as principais diferenças nos modelos de preços, nos serviços e nos públicos-alvo?
 
 
 

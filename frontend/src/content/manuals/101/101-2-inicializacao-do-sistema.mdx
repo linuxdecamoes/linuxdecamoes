@@ -7,7 +7,7 @@ import {
   title="101.2 Inicialização do sistema"
   code="101"
   topicNumber="T02"
-  objective="Descrever a seqüência de inicialização do sistema Linux"
+  objective="Descrever a sequência de inicialização do sistema Linux"
   weight={3}
   pages="LPIC-1 (101) - Version 5.0"
   accent="terracotta"
@@ -28,8 +28,8 @@ import {
 
 1. **POST** (power-on self-test)
 2. UEFI ativa componentes básicos
-3. Firmware lê **NVRAM** → executa aplicativo EFI predefinido na **ESP** (EFI System Partition)
-4. Aplicativo EFI (geralmente bootloader) carrega o kernel
+3. Firmware lê **NVRAM** → executa a aplicação EFI predefinida na **ESP** (EFI System Partition)
+4. Aplicação EFI (geralmente o bootloader) carrega o kernel
 
 ### BIOS vs UEFI — Diferenças-chave
 
@@ -44,7 +44,7 @@ import {
 
 | Parâmetro | Função |
 |---|---|
-| `acpi=off` | Desabilita suporte a ACPI |
+| `acpi=off` | Desativa o suporte a ACPI |
 | `init=/bin/bash` | Define iniciador alternativo (shell Bash) |
 | `systemd.unit=<target>` | Define destino do systemd (ex: `graphical.target`) |
 | `1` ou `S` | Ativa nível de execução 1 (single user) |
@@ -56,19 +56,19 @@ import {
 | `ro` | Montagem inicial somente leitura |
 | `rw` | Montagem inicial leitura/escrita |
 
-### Arquivos importantes
+### Ficheiros importantes
 
 | Caminho | Função |
 |---|---|
 | `/etc/default/grub` | Configuração do GRUB (linha `GRUB_CMDLINE_LINUX`) |
-| `/boot/grub/grub.cfg` | Arquivo de configuração gerado do GRUB |
+| `/boot/grub/grub.cfg` | Ficheiro de configuração gerado do GRUB |
 | `/proc/cmdline` | Parâmetros do kernel usados na inicialização atual |
-| `/etc/fstab` | Sistemas de arquivos configurados para montagem — ver T20 |
-| `/var/log/` | Arquivos de log do sistema |
+| `/etc/fstab` | Sistemas de ficheiros configurados para montagem — ver T20 |
+| `/var/log/` | Ficheiros de log do sistema |
 
 ### initramfs
 
-- Arquivo contendo um **sistema de arquivos raiz temporário** usado durante a inicialização
+- Ficheiro contendo um **sistema de ficheiros raiz temporário** usado durante a inicialização
 - Fornece módulos necessários para o kernel acessar o FS raiz "de verdade"
 - Removido da RAM após o init ser carregado
 
@@ -77,7 +77,7 @@ import {
 | Implementação | Características |
 |---|---|
 | **SysVinit** (SysV) | Níveis de execução 0-6, scripts em `/etc/init.d/`, PID 1 |
-| **systemd** | Gerenciador moderno, unidades (units), sockets, D-Bus, cgroups, compatibilidade com SysV |
+| **systemd** | Gestor moderno, unidades (units), sockets, D-Bus, cgroups, compatibilidade com SysV |
 | **Upstart** | Foco em inicialização paralela, usado pelo Ubuntu (descontinuado em 2015) |
 
 ### Comandos de inspeção da inicialização
@@ -96,36 +96,36 @@ import {
 
 ### Exercício Exploratório 1 — MBR sobrescrito por novo SO
 
-**Enunciado:** O carregador de inicialização apresenta uma lista de sistemas operacionais a escolher quando houver mais de um sistema operacional instalado na máquina. No entanto, um sistema operacional recém-instalado pode sobrescrever o MBR do disco rígido, apagando o primeiro estágio do gerenciador de inicialização e tornando o outro sistema operacional inacessível. Por que isso não aconteceria em uma máquina equipada com um firmware UEFI?
+**Enunciado:** Quando há mais do que um sistema operacional instalado, o carregador de arranque apresenta uma lista para escolher. Um sistema recém-instalado pode, porém, sobrescrever o MBR do disco e apagar o primeiro estágio do gestor de arranque, deixando o outro sistema inacessível. Porque é que isso não aconteceria numa máquina com firmware UEFI?
 
 
 
 <SolutionBlock>
-As máquinas UEFI não usam o MBR do disco rígido para armazenar o primeiro estágio do gerenciador de inicialização.
+Nas máquinas UEFI o primeiro estágio do gestor de arranque não vive no MBR do disco rígido.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 2 — Kernel sem initramfs
 
-**Enunciado:** Qual é uma consequência comum de se instalar um kernel personalizado sem fornecer uma imagem initramfs apropriada?
+**Enunciado:** Que consequência é comum ao instalar um kernel personalizado sem fornecer uma imagem initramfs adequada?
 
 
 
 <SolutionBlock>
-O sistema de arquivos raiz pode ficar inacessível se seu tipo tiver sido compilado como um módulo externo do kernel.
+O sistema de ficheiros raiz pode ficar inacessível se o seu tipo tiver sido compilado como módulo externo do kernel.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 3 — Paginação do dmesg
 
-**Enunciado:** O log de inicialização tem centenas de linhas, portanto a saída do comando `dmesg` é frequentemente canalizada para um comando de paginação — como o comando `less` — para facilitar a leitura. Qual opção do `dmesg` faz automaticamente a paginação da saída, eliminando a necessidade de usar explicitamente um comando de paginação?
+**Enunciado:** O log de inicialização tem centenas de linhas, pelo que a saída do `dmesg` é frequentemente canalizada para um paginador — como o `less` — a fim de facilitar a leitura. Que opção do `dmesg` pagina a saída automaticamente, sem necessidade de recorrer explicitamente a um paginador?
 
 
 
 <SolutionBlock>
-Os comandos `dmesg -H` ou `dmesg --human` habilitam a paginação por padrão.
+As opções `dmesg -H` ou `dmesg --human` ativam a paginação por omissão.
 
 ```bash
 dmesg -H
@@ -138,12 +138,12 @@ dmesg --human
 
 ### Exercício Exploratório 4 — Inspecionar logs de disco removido
 
-**Enunciado:** Um disco rígido contendo todo o sistema de arquivos de uma máquina offline foi removido e conectado a uma máquina operacional como drive secundário. Supondo que seu ponto de montagem seja `/mnt/hd`, como o `journalctl` seria usado para inspecionar o conteúdo dos arquivos de diário localizados em `/mnt/hd/var/log/journal/`?
+**Enunciado:** Um disco rígido com todo o sistema de ficheiros de uma máquina offline foi removido e ligado a uma máquina operacional como unidade secundária. Sendo o ponto de montagem `/mnt/hd`, como se usa o `journalctl` para inspeccionar o conteúdo dos ficheiros de diário em `/mnt/hd/var/log/journal/`?
 
 
 
 <SolutionBlock>
-Com os comandos `journalctl -D /mnt/hd/var/log/journal` ou `journalctl --directory=/mnt/hd/var/log/journal`
+Com `journalctl -D /mnt/hd/var/log/journal` ou, de forma equivalente, `journalctl --directory=/mnt/hd/var/log/journal`:
 
 ```bash
 journalctl -D /mnt/hd/var/log/journal

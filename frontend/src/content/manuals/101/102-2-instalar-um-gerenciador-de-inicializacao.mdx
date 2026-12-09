@@ -4,10 +4,10 @@ import {
 } from "@/components/mdx"
 
 <TopicHero
-  title="Instalar um gerenciador de inicialização"
+  title="Instalar um gestor de inicialização"
   code="101"
   topicNumber="T05"
-  objective="Instalar um gerenciador de inicialização"
+  objective="Instalar um gestor de inicialização"
   weight={2}
   pages="LPIC-1 (101) - Version 5.0"
   accent="terracotta"
@@ -22,7 +22,7 @@ import {
 | Característica | GRUB Legacy | GRUB 2 |
 |----------------|-------------|--------|
 | Última versão | 0.97 (2005) | Em desenvolvimento ativo |
-| Arquivo de configuração | `/boot/grub/menu.lst` | `/boot/grub/grub.cfg` |
+| Ficheiro de configuração | `/boot/grub/menu.lst` | `/boot/grub/grub.cfg` |
 | Edição de configuração | Manual no `menu.lst` | Editar `/etc/default/grub` + executar `update-grub` |
 | Numeração de discos | hd0, hd1... | hd0, hd1... (igual) |
 | Numeração de partições | A partir de **zero** | A partir de **um** |
@@ -30,7 +30,7 @@ import {
 | Suporte a UUIDs | Limitado | Universal |
 | Inicialização de ISOs LiveCD | Não | Sim |
 
-### Onde Fica o Gerenciador de Inicialização
+### Onde Fica o Gestor de Inicialização
 
 - **MBR (Master Boot Record):** Primeiro setor de 512 bytes do disco. Contém tabela de partições + código bootstrap.
 - **Espaço entre MBR e 1ª partição:** ~32 KB para carregador secundário.
@@ -40,21 +40,21 @@ import {
 
 > Para criar a partição /boot, ver T04 — Definir o esquema de partições do disco.
 
-| Arquivo | Descrição |
+| Ficheiro | Descrição |
 |---------|-----------|
 | `config-VERSION` | Parâmetros de configuração do kernel (gerado automaticamente) |
 | `System.map-VERSION` | Tabela de símbolos → posição na memória (útil para kernel panic) |
 | `vmlinux-VERSION` / `vmlinuz-VERSION` | Kernel do Linux (vmlinuz = compactado) |
-| `initrd.img-VERSION` | Disco RAM inicial com sistema de arquivos raiz mínimo |
-| `/boot/grub/grub.cfg` | Arquivo de configuração do GRUB 2 |
-| `/boot/grub/menu.lst` | Arquivo de configuração do GRUB Legacy |
+| `initrd.img-VERSION` | Disco RAM inicial com sistema de ficheiros raiz mínimo |
+| `/boot/grub/grub.cfg` | Ficheiro de configuração do GRUB 2 |
+| `/boot/grub/menu.lst` | Ficheiro de configuração do GRUB Legacy |
 | `/boot/grub/i386-pc/` | Módulos do GRUB |
-| `/boot/grub/locale/` | Arquivos de tradução |
+| `/boot/grub/locale/` | Ficheiros de tradução |
 | `/boot/grub/fonts/` | Fontes do GRUB |
 
 ### GRUB 2 — Configuração
 
-**Arquivo principal:** `/etc/default/grub`
+**Ficheiro principal:** `/etc/default/grub`
 
 | Variável | Função |
 |----------|--------|
@@ -203,47 +203,47 @@ boot
 ## Exercícios Exploratórios
 
 ### Exercício Exploratório 1 — Erro de partição no GRUB Legacy
-**Enunciado:** Imagine um usuário configurando o GRUB Legacy para inicializar a partir da segunda partição do primeiro disco. Ele escreve a seguinte entrada de menu personalizada:
+**Enunciado:** Um utilizador configura o GRUB Legacy para arrancar a partir da segunda partição do primeiro disco e escreve esta entrada de menu personalizada:
 ```
 title My Linux Distro
 root (hd0,2)
 kernel /vmlinuz root=/dev/hda1
 initrd /initrd.img
 ```
-No entanto, o sistema não inicializa. O que está errado?
+Ainda assim, o sistema não arranca. Qual é o lapso?
 
 
 
 <SolutionBlock>
-A partição de inicialização está incorreta. Lembre-se de que, ao contrário do GRUB 2, o GRUB Legacy conta as partições a partir de zero. Portanto, o comando correto para a segunda partição do primeiro disco seria `root (hd0,1)`.
+A partição de arranque está errada: ao contrário do GRUB 2, o GRUB Legacy conta as partições a começar do zero. Para a segunda partição do primeiro disco, o comando certo é `root (hd0,1)`.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 2 — Descobrir partição de inicialização
-**Enunciado:** Imagine que você tenha um disco identificado como `/dev/sda` com diversas partições. Que comando pode ser usado para descobrir qual a partição de inicialização em um sistema?
+**Enunciado:** Tens um disco identificado como `/dev/sda` com várias partições. Que comando permite descobrir qual é a partição de arranque?
 
 
 
 <SolutionBlock>
-Use `fdisk -l /dev/sda`. A partição de inicialização estará marcada na lista com um asterisco (`*`).
+Corre `fdisk -l /dev/sda`: a partição de arranque aparece assinalada com um asterisco (`*`) na lista.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 3 — UUID de uma partição
-**Enunciado:** Qual o comando para descobrir o UUID de uma partição?
+**Enunciado:** Que comando descobre o UUID de uma partição?
 
 
 
 <SolutionBlock>
-Use `ls -la /dev/disk/by-uuid/` e procure pelo UUID que aponta para a partição.
+Usa `ls -la /dev/disk/by-uuid/` e identifica o UUID que aponta para a partição.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 4 — Entrada GRUB 2 com UUID
-**Enunciado:** Considere a seguinte entrada para o GRUB 2:
+**Enunciado:** Dada a seguinte entrada do GRUB 2:
 ```
 menuentry "Default OS" {
     set root=(hd0,1)
@@ -251,12 +251,12 @@ menuentry "Default OS" {
     initrd /initrd.img
 }
 ```
-Altere-a para que o sistema inicialize a partir de um disco com o UUID `5dda0af3-c995-481a-a6f3-46dcd3b6998d`
+Reescreve-a para o sistema arrancar de um disco com o UUID `5dda0af3-c995-481a-a6f3-46dcd3b6998d`
 
 
 
 <SolutionBlock>
-Será preciso alterar a declaração `set root`. Em vez de especificar um disco e uma partição, diga ao GRUB para buscar pela partição com o UUID desejado:
+É preciso trocar a declaração `set root`: em vez de nomear disco e partição, manda o GRUB procurar pela partição do UUID pedido:
 ```
 menuentry "Default OS" {
     search --set=root --fs-uuid 5dda0af3-c995-481a-a6f3-46dcd3b6998d
@@ -269,18 +269,18 @@ menuentry "Default OS" {
 
 
 ### Exercício Exploratório 5 — Timeout do GRUB 2
-**Enunciado:** Como configurar o GRUB 2 para aguardar 10 segundos antes de inicializar a entrada de menu padrão?
+**Enunciado:** Como fazer o GRUB 2 esperar 10 segundos antes de arrancar a entrada de menu padrão?
 
 
 
 <SolutionBlock>
-Adicionando o parâmetro `GRUB_TIMEOUT=10` a `/etc/default/grub`.
+Acrescentando `GRUB_TIMEOUT=10` a `/etc/default/grub`.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 6 — Instalar GRUB Legacy no segundo disco
-**Enunciado:** Em um shell do GRUB Legacy, quais são os comandos para instalar o GRUB na primeira partição do segundo disco?
+**Enunciado:** Num shell do GRUB Legacy, que comandos instalam o GRUB na primeira partição do segundo disco?
 
 
 

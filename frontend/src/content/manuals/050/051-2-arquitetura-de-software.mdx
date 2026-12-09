@@ -21,8 +21,8 @@ import {
 
 | Conceito | Descrição |
 |---|---|
-| Servidor | Computador especialmente projetado para funcionar 24/7, atendendo a solicitações de clientes |
-| Cliente (aplicativo) | Software que interage com o servidor remoto (ex.: navegador web) |
+| Servidor | Computador especialmente projetado para funcionar 24/7, atendendo a pedidos de clientes |
+| Cliente (aplicação) | Software que interage com o servidor remoto (ex.: navegador web) |
 | Comunicação cliente-servidor | Um servidor pode estabelecer múltiplos contatos com muitos clientes simultaneamente |
 
 ### Thin Client vs. Fat Client
@@ -31,26 +31,26 @@ import {
 |---|---|---|
 | Processamento | Depende do servidor para computar e retornar informações | Armazena e processa a maioria das tarefas localmente |
 | Recursos locais | Baixa exigência de recursos | Maior exigência de GPU, RAM, CPU e espaço em disco |
-| Conexão de rede | Depende fortemente de conexão estável | Menos vulnerável a instabilidade de rede |
+| Conexão de rede | Depende fortemente de ligação estável | Menos vulnerável a instabilidade de rede |
 | Atualizações | Mais fáceis de realizar | Mais difíceis de realizar |
 | Custos | Mais baixos | Mais elevados |
-| Exemplo | Navegador web (banco) | Aplicativo de jogos para desktop |
+| Exemplo | Navegador web (banco) | Aplicação de jogos para desktop |
 
-### Aplicativos Web
+### Aplicações Web
 
 | Conceito | Descrição |
 |---|---|
-| Aplicativo web | Software executado em servidor que processa interações do utilizador, acessado via rede |
-| SPA (Single Page Application) | Aplicativo de página única — toda troca de dados ocorre sem redirecionamento |
-| MPA (Multi Page Application) | Aplicativo de páginas múltiplas — cada ação pode redirecionar para outra página |
+| Aplicação web | Software executado em servidor que processa interações do utilizador, acessado via rede |
+| SPA (Single Page Application) | Aplicação de página única — toda a troca de dados ocorre sem redirecionamento |
+| MPA (Multi Page Application) | Aplicação de páginas múltiplas — cada ação pode redirecionar para outra página |
 | Frontend | Camada de visualização com a qual o utilizador interage no navegador |
-| Backend | Lógica de negócios, handlers de comunicação, processamento e armazenamento de dados |
+| Backend | Lógica do negócio, handlers de comunicação, processamento e armazenamento de dados |
 
 **Exemplos:**
 - SPA: Google Mail (Gmail) — atualiza partes específicas da tela sem redirecionar
 - MPA: Amazon.com — cada item localizado numa página web distinta
 
-### API (Interface de Programação de Aplicativos)
+### API (Interface de Programação de Aplicações)
 
 | Conceito | Descrição |
 |---|---|
@@ -64,20 +64,20 @@ import {
 |---|---|
 | Separação cliente-servidor | O cliente conhece apenas o URI do recurso; permite flexibilidade na alteração do backend |
 | Comunicações sem estado (statelessness) | Cada pedido é independente dos anteriores; o cliente deve enviar autenticação a cada pedido |
-| Arquitetura em camadas | O aplicativo é composto por múltiplas camadas, cada uma com sua própria lógica |
+| Arquitetura em camadas | A aplicação é composta por várias camadas, cada uma com a sua lógica |
 
 ### Arquiteturas Monolíticas vs. Microsserviços
 
 | Característica | Arquitetura Monolítica | Arquitetura de Microsserviços |
 |---|---|---|
-| Estrutura | Todos os serviços e recursos num único sistema | Vários serviços interdependentes, cada um com seu próprio base de dados e base de código |
-| Base de código | Centralizada num enorme bloco | Descentralizada em vários aplicativos menores |
-| Manutenção | Mais sobrecarga conforme o aplicativo cresce | Mais flexível, cada serviço gerenciado por uma equipa |
+| Estrutura | Todos os serviços e recursos num único sistema | Vários serviços interdependentes, cada um com a sua própria base de dados e base de código |
+| Base de código | Centralizada num enorme bloco | Descentralizada em várias aplicações menores |
+| Manutenção | Mais sobrecarga à medida que a aplicação cresce | Mais flexível, cada serviço gerido por uma equipa |
 | Colisões de código | Prováveis quando várias equipas trabalham na mesma base | Mínimas, equipas trabalham em domínios diferentes |
-| Banco de dados | Fonte de dados centralizada, evita duplicação | Múltiplas instâncias, possível duplicação |
+| Base de dados | Fonte de dados centralizada, evita duplicação | Múltiplas instâncias, possível duplicação |
 | Consumo de recursos | Menor (um servidor maior) | Maior (diversos servidores descentralizados) |
-| Resiliência | Ponto de falha único | Qualquer ponto de falha pode impactar todo o aplicativo |
-| Exemplo | Aplicativo bancário com toda a lógica num só sistema | Aplicativo bancário com microsserviços dedicados a pagamentos, empréstimos, etc. |
+| Resiliência | Ponto de falha único | Qualquer ponto de falha pode afetar toda a aplicação |
+| Exemplo | Aplicação bancária com toda a lógica num só sistema | Aplicação bancária com microsserviços dedicados a pagamentos, empréstimos, etc. |
 
 ## Exercícios Guiados
 
@@ -85,73 +85,73 @@ import {
 
 **Enunciado:** Quais as principais diferenças entre um fat client e um thin client?
 
-**Solução:** Um fat client não requer uma conexão constante com um servidor remoto que retorna informações críticas ao cliente em execução. O thin client depende bastante das informações processadas por uma fonte externa. Outra diferença é que um fat client é responsável pela maior parte do processamento de dados, exigindo, portanto, mais recursos computacionais do que seu equivalente thin.
+**Solução:** Um fat client não exige ligação permanente a um servidor remoto que lhe devolva informação crítica; o thin client, pelo contrário, depende bastante da informação processada por uma fonte externa. Outra diferença: o fat client assume a maior parte do processamento de dados e exige, por isso, mais recursos computacionais do que o seu equivalente thin.
 
-### Exercício Guiado 2 — Todo site é um aplicativo web?
+### Exercício Guiado 2 — Todo site é uma aplicação web?
 
-**Enunciado:** É correto presumir que todo site é um aplicativo web?
+**Enunciado:** É correto pressupor que todos os sites são aplicações web?
 
-**Solução:** Não. Existem sites que não são aplicações de software. Um aplicativo web interage com o utilizador, que pode inserir dados e utilizar funcionalidades web em tempo real. Sites simples, como anúncios de eventos sociais que funcionam como um banner, não são aplicações web. Esses sites não-interativos são mais fáceis de manuter e exigem poucos recursos de computação para hospedar e exibir as páginas web. Um aplicativo web requer muito mais recursos computacionais, servidores mais robustos e funcionalidades que atendam aos utilizadores, como acesso restrito e armazenamento permanente de dados.
+**Solução:** Não. Há sites que não são aplicações de software. Uma aplicação web interage com o utilizador, que pode inserir dados e usar funcionalidades em tempo real. Sites simples — como um banner de anúncio de eventos sociais — não são aplicações web: sendo não-interativos, são mais fáceis de manter e exigem poucos recursos para alojar e apresentar as páginas. Uma aplicação web exige muitos mais recursos computacionais, servidores mais robustos e funcionalidades ao serviço dos utilizadores, como acesso restrito e armazenamento permanente de dados.
 
 ### Exercício Guiado 3 — O que é o modelo REST?
 
 **Enunciado:** O que é o modelo REST?
 
-**Solução:** O modelo REST é um modelo de arquitetura de software que fornece aos aplicações um guia de desenvolvimento para melhor usabilidade, clareza e facilidade de manutenção. Um dos princípios delineados no conjunto de diretrizes REST é a arquitetura em camadas, usada principalmente para coesão e para diminuir a dependência dos diversos componentes internos das APIs. As APIs que seguem os princípios REST são chamadas RESTful e, na web moderna, o design REST é seguido por muitos aplicações web.
+**Solução:** O REST é um modelo de arquitetura de software que fornece às aplicações um guia de desenvolvimento orientado à usabilidade, à clareza e à facilidade de manutenção. Um dos princípios desse conjunto de diretrizes é a arquitetura em camadas, usada sobretudo para dar coesão e reduzir a dependência entre os componentes internos das APIs. As APIs que seguem os princípios REST designam-se RESTful e, na web moderna, muita aplicação web adota o desenho REST.
 
 ### Exercício Guiado 4 — Modelo preferido para aplicações web grandes
 
-**Enunciado:** Qual o modelo preferido para desenvolver aplicativos web grandes e modernos com múltiplas equipes de desenvolvimento? Por quê?
+**Enunciado:** Que modelo é preferível para desenvolver aplicações web grandes e modernas com várias equipas de desenvolvimento? Porquê?
 
-**Solução:** O modelo de software de microsserviços fornece uma estrutura flexível na qual as equipas colaboram num mesmo aplicativo, facilitando a simultaneidade quando duas ou mais equipas mantêm um aplicativo web grande. Como a estrutura é descentralizada, cada equipa pode atualizar um domínio de negócios específico sem precisar atualizar os outros componentes.
+**Solução:** A arquitetura de microsserviços dá uma estrutura flexível em que as equipas colaboram na mesma aplicação, facilitando o trabalho simultâneo quando duas ou mais equipas mantêm uma aplicação web grande. Como a estrutura é descentralizada, cada equipa pode atualizar o seu domínio de negócio específico sem ter de mexer nos restantes componentes.
 
 ## Exercícios Exploratórios
 
 ### Exercício Exploratório 1 — O Perseverance Rover como fat client
 
-**Enunciado:** Em 2021, o Perseverance Rover da NASA pousou em Marte, tendo como um dos seus objetivos determinar se alguma vez existiu vida nesse planeta. Embora o Rover possa ser controlado à distância aqui na Terra, ele também pode controlar a si mesmo na maioria das situações. Por que é uma boa ideia projetar um veículo espacial como esse como um fat client?
+**Enunciado:** Em 2021, o Perseverance Rover da NASA pousou em Marte com um dos objetivos determinar se algures existiu vida naquele planeta. O Rover pode ser controlado à distância, desde a Terra, mas também é capaz de se controlar a si próprio na maioria das situações. Porque é boa ideia conceber um veículo espacial deste género como fat client?
 
 
 
 <SolutionBlock>
-O tempo que um sinal de comunicação leva para ser enviado da Terra e recebido em Marte pode variar dependendo das posições desses planetas, chegando a levar até vinte minutos. Assim, o comando e controle à distância de um rover em movimento torna-se impossível, especialmente levando em consideração situações inesperadas. Idealmente, o rover deveria comandar a si mesmo na maioria das situações. Isso é conseguido por meio de treinamento de inteligência artificial (aprendizado de máquina), para que o rover se torne mais independente de comandos manuais. Para depender menos de sinais distantes, o rover foi projetado para ter recursos próprios. A maior parte dos processos computacionais roda localmente, o que corresponde à definição de um fat client.
+O tempo que um sinal demora a ir da Terra até Marte varia consoante as posições dos dois planetas, podendo chegar a vinte minutos. Assim, o comando e controlo à distância de um rover em movimento torna-se inviável — sobretudo em situações inesperadas. O ideal é o rover comandar a si próprio na maioria das situações, o que se consegue com treino de inteligência artificial (aprendizagem automática), tornando-o menos dependente de comandos manuais. Para depender menos de sinais distantes, o rover foi concebido com recursos próprios: a maior parte do processamento corre localmente — a definição de um fat client.
 </SolutionBlock>
 
 
 
-### Exercício Exploratório 2 — Carro autônomo: fat ou thin client?
+### Exercício Exploratório 2 — Carro autónomo: fat ou thin client?
 
-**Enunciado:** Imagine um carro autônomo moderno, que se conecta a um servidor externo para trocar dados. Ele deve ser um fat client ou um thin client?
+**Enunciado:** Imagina um carro autónomo moderno, que se liga a um servidor externo para trocar dados. Deve ser fat client ou thin client?
 
 
 
 <SolutionBlock>
-Um veículo autônomo poderia delegar o processamento pesado de dados a um servidor externo e confiável, mas ele estaria suscetível a períodos offline em momentos nos quais o processamento de dados críticos seria necessário. Portanto, é imperativo que o veículo autônomo processe a maioria das tarefas — e isso exige que ele seja um fat client com redundância múltipla.
+Um veículo autónomo podia delegar o processamento pesado num servidor externo de confiança, mas ficaria vulnerável a períodos offline precisamente quando fosse preciso processar dados críticos. Logo, é imperativo que o veículo processe a maioria das tarefas por si próprio — o que exige um fat client com redundância múltipla.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 3 — Protocolo de comunicação entre aplicações web
 
-**Enunciado:** Qual é o protocolo mais comumente usado para troca de dados entre aplicações web? Explique por que é tão amplamente utilizado.
+**Enunciado:** Qual é o protocolo mais usado na troca de dados entre aplicações web? Explica porquê de ser tão difundido.
 
 
 
 <SolutionBlock>
-HTTP é o protocolo mais utilizado para troca de dados e comandos entre servidores e clientes. O HTTP foi projetado para aplicações cliente-servidor, em que os recursos são solicitados de um servidor e retornados ao cliente pela rede usando uma estrutura predefinida. É amplamente utilizado porque é robusto, simples e encontra-se omnipresente no ambiente da World Wide Web. Além disso, é o protocolo quase universalmente usado no modelo REST devido à sua fiabilidade e compatibilidade.
+O HTTP é o protocolo mais usado na troca de dados e comandos entre servidores e clientes. Foi desenhado para arquiteturas cliente-servidor: os recursos são pedidos a um servidor e devolvidos ao cliente pela rede segundo uma estrutura predefinida. A sua difusão deve-se à robustez, à simplicidade e ao facto de ser onipresente na World Wide Web; é ainda o protocolo quase universal no modelo REST, pela fiabilidade e compatibilidade.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 4 — Desvantagens dos MPA vs. SPA
 
-**Enunciado:** Cite duas desvantagens dos aplicativos de múltiplas páginas (MPA) em comparação aos aplicativos de página única (SPA).
+**Enunciado:** Cita duas desvantagens das aplicações de múltiplas páginas (MPA) face às aplicações de página única (SPA).
 
 
 
 <SolutionBlock>
-1. **Desempenho:** Um aplicativo de múltiplas páginas recarrega todos os elementos da página web quando o utilizador dispara algumas ações, em vez de atualizar somente os elementos alterados. O desempenho sofre com esse design.
-2. **Interatividade:** Uma desvantagem de um MPA é uma interatividade mais desajeitada, na qual cada carregamento de página cria uma camada extra de dificuldade para o utilizador. Em contrapartida, o efeito visual seria contínuo numa SPA.
+1. **Desempenho:** uma aplicação de múltiplas páginas recarrega todos os elementos da página sempre que o utilizador aciona certas ações, em vez de atualizar apenas o que mudou — o desempenho sofre com esse desenho.
+2. **Interatividade:** a interatividade é mais desajeitada: cada carregamento de página acrescenta uma camada extra de dificuldade para o utilizador. Numa SPA, o efeito visual seria contínuo.
 
-Uma vantagem do MPA sobre o SPA é que a análise de dados (web analytics) é muito mais fácil de coletar e medir.
+Em contrapartida, o MPA tem uma vantagem sobre o SPA: a análise de dados (web analytics) é muito mais fácil de recolher e medir.
 </SolutionBlock>

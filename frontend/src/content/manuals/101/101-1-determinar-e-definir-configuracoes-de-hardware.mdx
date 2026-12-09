@@ -37,8 +37,8 @@ import {
 
 | Comando | Função | Opções importantes |
 |---|---|---|
-| `lspci` | Lista dispositivos conectados ao barramento PCI | `-s <endereço>` (dispositivo específico), `-v` (detalhes), `-k` (módulos) |
-| `lsusb` | Lista dispositivos USB conectados | `-v` (detalhes), `-d <ID>` (dispositivo específico), `-t` (árvore hierárquica), `-s <Bus>:<Dev>` |
+| `lspci` | Lista dispositivos ligados ao barramento PCI | `-s <endereço>` (dispositivo específico), `-v` (detalhes), `-k` (módulos) |
+| `lsusb` | Lista dispositivos USB ligados | `-v` (detalhes), `-d <ID>` (dispositivo específico), `-t` (árvore hierárquica), `-s <Bus>:<Dev>` |
 | `lsmod` | Lista módulos do kernel carregados | — |
 | `modprobe` | Carrega/descarrega módulos do kernel | `-r` (descarregar módulo e dependências) |
 | `modinfo` | Exibe informações sobre um módulo | `-p` (parâmetros disponíveis) |
@@ -47,10 +47,10 @@ import {
 
 - Componentes de software que controlam dispositivos de hardware (drivers)
 - Podem fazer parte do kernel oficial ou ser adicionados separadamente
-- Pacote **kmod**: conjunto de ferramentas para gerenciar módulos (inserir, remover, listar, verificar propriedades, resolver dependências e aliases)
+- Pacote **kmod**: conjunto de ferramentas para gerir módulos (inserir, remover, listar, verificar propriedades, resolver dependências e aliases)
 - Saída do `lsmod`: Module (nome), Size (RAM em bytes), Used by (módulos dependentes)
 
-### Arquivos de configuração de módulos
+### Ficheiros de configuração de módulos
 
 | Caminho | Função |
 |---|---|
@@ -58,16 +58,16 @@ import {
 | `/etc/modprobe.d/<module_name>.conf` | Configuração específica por módulo (recomendado) |
 | `/etc/modprobe.d/blacklist.conf` | Lista de módulos a impedir carregamento automático |
 
-### Pseudosistemas de arquivos
+### Pseudosistemas de ficheiros
 
-| Arquivo/Diretório | Função |
+| Ficheiro/Diretório | Função |
 |---|---|
 | `/proc/cpuinfo` | Informações detalhadas sobre a(s) CPU(s) |
 | `/proc/interrupts` | Lista de números de interrupções por dispositivo por CPU |
 | `/proc/ioports` | Regiões de portas de E/S registradas e em uso |
 | `/proc/dma` | Canais de DMA registrados em uso |
 | `/sys` | Informações do dispositivo e dados do kernel relacionados ao hardware |
-| `/dev` | Arquivos associados a dispositivos do sistema |
+| `/dev` | Ficheiros associados a dispositivos do sistema |
 
 ### Dispositivos de armazenamento
 
@@ -85,42 +85,42 @@ import {
 - **Coldplug**: detecção de dispositivos já presentes durante a inicialização
 - **udev**: subsistema responsável por criar dispositivos em `/dev` dinamicamente
 - Regras de udev: `/etc/udev/rules.d/`
-- Udev utiliza o **SysFS** (pseudosistema de arquivos montado em `/sys`)
+- Udev utiliza o **SysFS** (pseudosistema de ficheiros montado em `/sys`)
 
 ## Exercícios Exploratórios
 
 ### Exercício Exploratório 1 — Servidores legados sem teclado
 
-**Enunciado:** É comum encontrar máquinas legadas em ambientes de produção, por exemplo quando certos equipamentos usam uma conexão desatualizada para se comunicar com o computador controlador, sendo assim necessário estar particularmente atento a algumas peculiaridades dessas máquinas mais antigas. Certos servidores x86 com firmware BIOS mais antigo, por exemplo, não inicializam se um teclado não for detectado. Como esse problema específico pode ser evitado?
+**Enunciado:** Em produção é comum deparar com máquinas legadas — por exemplo, quando certos equipamentos se comunicam com o computador controlador por uma ligação desatualizada — e essas máquinas exigem atenção a peculiaridades próprias. Alguns servidores x86 com firmware BIOS antigo, por exemplo, recusam arrancar se não detetarem um teclado. Como se evita esse problema?
 
 
 
 <SolutionBlock>
-O utilitário de configuração da BIOS tem uma opção para desativar o bloqueio do computador quando um teclado não é encontrado.
+O utilitário de configuração da BIOS inclui uma opção que desliga o bloqueio do computador quando nenhum teclado é detetado.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 2 — Ausência do lspci em ARM
 
-**Enunciado:** Os sistemas operacionais criados em torno do kernel do Linux também estão disponíveis para uma ampla variedade de arquiteturas de computadores além do x86, como os computadores de placa única baseados na arquitetura ARM. Um usuário atento notará a ausência do comando `lspci` nessas máquinas, como o Raspberry Pi. Que diferença em relação às máquinas x86 justifica essa ausência?
+**Enunciado:** Os sistemas operacionais à volta do kernel Linux correm também em arquiteturas variadas para além do x86, como as máquinas de placa única ARM. Nesse tipo de hardware — experimenta num Raspberry Pi — o comando `lspci` desaparece. Que diferença face às máquinas x86 justifica essa ausência?
 
 
 
 <SolutionBlock>
-Ao contrário da maioria das máquinas x86, um computador baseado em ARM, como o Raspberry Pi, não possui um barramento PCI; portanto, o comando `lspci` é inútil.
+Um computador ARM, como o Raspberry Pi, não traz barramento PCI — ao contrário da maioria das máquinas x86 —, pelo que o `lspci` não tem nada para inventariar.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 3 — Nome de disco USB em roteador
 
-**Enunciado:** Muitos roteadores de rede incluem uma porta USB que permite a conexão de um dispositivo externo, como um disco rígido USB. Sabendo que a maioria deles usa um sistema operacional baseado em Linux, qual seria o nome de um disco rígido USB externo no diretório `/dev/`, supondo-se que não haja nenhum outro dispositivo de bloco convencional no roteador?
+**Enunciado:** Bastantes routers de rede trazem uma porta USB para ligar periféricos externos, como um disco rígido USB. Como a maioria deles corre Linux, que nome assumiria esse disco dentro de `/dev/`, dado que o router não tem qualquer outro dispositivo de bloco convencional?
 
 
 
 <SolutionBlock>
-Os kernels do Linux modernos identificam os discos rígidos USB como dispositivos SATA, de modo que o arquivo correspondente será `/dev/sda`, já que não existe nenhum outro dispositivo de bloco convencional no sistema.
+Os kernels Linux modernos tratam os discos USB como dispositivos SATA; sem outro dispositivo de bloco convencional no sistema, o nó correspondente é `/dev/sda`.
 
 ```bash
 # Para verificar dispositivos de bloco disponíveis:
@@ -134,12 +134,12 @@ ls /dev/sd*
 
 ### Exercício Exploratório 4 — Verificar vulnerabilidade Meltdown
 
-**Enunciado:** Em 2018, a vulnerabilidade de hardware conhecida como Meltdown foi descoberta. Ela afeta quase todos os processadores de diferentes arquiteturas. As versões mais recentes do kernel Linux podem informar se o sistema atual está vulnerável. Como obter essas informações?
+**Enunciado:** A vulnerabilidade de hardware Meltdown, revelada em 2018, afeta processadores de arquiteturas muito diversas. Os kernels Linux recentes conseguem indicar se o sistema está vulnerável. Como se consulta essa informação?
 
 
 
 <SolutionBlock>
-O arquivo `/proc/cpuinfo` tem uma linha que mostra os bugs conhecidos para a CPU correspondente, como por exemplo `bugs: cpu_meltdown`.
+O ficheiro `/proc/cpuinfo` traz uma linha `bugs` com as falhas conhecidas da CPU — entre elas `cpu_meltdown`.
 
 ```bash
 # Para verificar vulnerabilidades da CPU:

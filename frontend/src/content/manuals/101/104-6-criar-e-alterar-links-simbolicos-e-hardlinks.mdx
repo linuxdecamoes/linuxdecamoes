@@ -7,7 +7,7 @@ import {
   title="104.6 Criar e alterar links simbólicos e hardlinks"
   code="101"
   topicNumber="T22"
-  objective="Criar e gerenciar hard links e links simbólicos (soft links)"
+  objective="Criar e gerir hard links e links simbólicos (soft links)"
   weight={1}
   pages="LPIC-1 (101) - Version 5.0"
   accent="terracotta"
@@ -22,9 +22,9 @@ import {
 | Característica | Link Físico (Hard Link) | Link Simbólico (Soft Link) |
 |---|---|---|
 | Comando | `ln TARGET LINK_NAME` | `ln -s TARGET LINK_NAME` |
-| Aponta para | Mesmo inode (dados no disco) | Caminho de outro arquivo |
+| Aponta para | Mesmo inode (dados no disco) | Caminho de outro ficheiro |
 | Mesma partição? | Sim (obrigatório) | Não (pode atravessar partições) |
-| Contagem de links | Aumenta a contagem do arquivo | Não aumenta |
+| Contagem de links | Aumenta a contagem do ficheiro | Não aumenta |
 | Efeito de excluir destino | Dados persistem (outro link existe) | Link "quebra" |
 | Identificação no ls | Mesmo inode, contagem > 1 | Primeiro caractere `l`, seta `->` |
 | Permissões no ls | Permissões reais | Sempre `rwxrwxrwx` (irrelevante) |
@@ -40,22 +40,22 @@ import {
 
 ### Inode
 
-Um inode é uma estrutura de dados que armazena os atributos de um objeto (arquivo ou diretório) em um sistema de arquivos: permissões, proprietário, blocos do disco com os dados. Vem de "index node".
+Um inode é uma estrutura de dados que armazena os atributos de um objeto (ficheiro ou diretório) em um sistema de ficheiros: permissões, proprietário, blocos do disco com os dados. Vem de "index node".
 
-### Gerenciando Links Físicos
+### Gestão de Links Físicos
 
 - Todos os nomes (links) são equivalentes e apontam para os mesmos dados
 - Alterar o conteúdo de um altera todos os outros
 - Excluir um nome não afeta os outros (enquanto houver pelo menos um)
-- Contagem de links: arquivo normal começa com 1; cada hard link incrementa
+- Contagem de links: ficheiro normal começa com 1; cada hard link incrementa
 - Diretórios começam com contagem 2
-- Só podem residir no mesmo sistema de arquivos
+- Só podem residir no mesmo sistema de ficheiros
 
-### Gerenciando Links Simbólicos
+### Gestão de Links Simbólicos
 
 - Apontam para caminhos (não inodes)
-- Podem apontar para arquivos e diretórios
-- Podem atravessar partições e sistemas de arquivos
+- Podem apontar para ficheiros e diretórios
+- Podem atravessar partições e sistemas de ficheiros
 - Podem ser removidos com `rm` e movidos com `mv`
 - Cuidado com caminhos relativos — podem "quebrar" se movidos
 
@@ -98,72 +98,72 @@ ln -s /home/carol/Documents/original.txt softlink
 
 ## Exercícios Exploratórios
 
-### Exercício Exploratório 1 — Hard link e soft link para o mesmo arquivo
+### Exercício Exploratório 1 — Hard link e soft link para o mesmo ficheiro
 
-**Enunciado:** Você cria um arquivo chamado recipes.txt, um hard link chamado receitas.txt e um soft link chamado rezepte.txt:
+**Enunciado:** Criam-se três nomes: o ficheiro recipes.txt, o hard link receitas.txt e o soft link rezepte.txt:
 ```bash
 touch recipes.txt
 ln recipes.txt receitas.txt
 ln -s recipes.txt rezepte.txt
 ```
-O que aconteceria com o link rezepte.txt se o nome receitas.txt fosse excluído? Por quê?
+O que sucede ao link rezepte.txt se o nome receitas.txt for apagado? Porquê?
 
 
 
 <SolutionBlock>
-O link simbólico rezepte.txt continuaria funcionando normalmente, porque ele aponta para recipes.txt, e não para receitas.txt. A exclusão de receitas.txt não afeta rezepte.txt, já que receitas.txt é apenas um hard link para o mesmo inode de recipes.txt. Enquanto recipes.txt existir (ou outro hard link para o mesmo inode), o soft link rezepte.txt continuará apontando para o destino correto.
+O soft link rezepte.txt continua a funcionar na perfeição: aponta para recipes.txt, não para receitas.txt. Apagar receitas.txt não o afeta, porque esse nome é apenas mais um hard link para o mesmo inode de recipes.txt. Enquanto existir recipes.txt (ou qualquer outro hard link para esse inode), rezepte.txt mantém o destino correto.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 2 — Hard link entre dispositivos
 
-**Enunciado:** Você tem um pendrive montado em /media/youruser/FlashA. Tenta criar um hard link:
+**Enunciado:** Um pendrive está montado em /media/youruser/FlashA. Tenta-se criar um hard link:
 ```bash
 ln /media/youruser/FlashA/esquema.pdf ~/schematics.pdf
 ```
-O que aconteceria? Por quê?
+O que se passa? Porquê?
 
 
 
 <SolutionBlock>
-O comando falharia. A mensagem de erro seria "Invalid cross-device link" (Link inválido entre dispositivos): os links físicos não podem apontar para um destino em uma partição ou dispositivo diferente. A única maneira é usar um link simbólico (`ln -s`).
+O comando falha com «Invalid cross-device link» (ligação inválida entre dispositivos): um hard link não pode cruzar para uma partição ou dispositivo diferente. A única saída é um link simbólico (`ln -s`).
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 3 — Interpretar contagem de links
 
-**Enunciado:** Considere a seguinte saída de `ls -lah`:
+**Enunciado:** Observa esta saída de `ls -lah`:
 ```
 -rw-rw-r-- 1 carol carol 2,8M jun 17 15:45 compressed.zip
 -rw-r--r-- 4 carol carol  77K jun 17 17:25 document.txt
 -rw-r--r-- 1 carol carol 216K jun 17 17:25 image.png
 -rw-r--r-- 4 carol carol  77K jun 17 17:25 text.txt
 ```
-Quantos links apontam para document.txt? Trata-se de links físicos ou simbólicos? Qual parâmetro passar para ls para ver o inode?
+Quantos links apontam para document.txt? Físicos ou simbólicos? Que opção do ls mostra o inode?
 
 
 
 <SolutionBlock>
-Todos os arquivos começam com 1 na contagem de links. Como a contagem de links de document.txt é 4, existem três links apontando para ele. São links físicos, já que links simbólicos não aumentam a contagem. O parâmetro é `-i`. O inode será mostrado na primeira coluna da saída.
+A contagem de links de qualquer ficheiro começa em 1; como document.txt marca 4, há três links adicionais para ele. Só podem ser físicos — os simbólicos não incrementam essa contagem. A opção é `-i`, e o inode aparece na primeira coluna da saída.
 </SolutionBlock>
 
 
 
 ### Exercício Exploratório 4 — Link simbólico relativo movido
 
-**Enunciado:** Você tem ~/Documents/clients.txt e ~/Documents/somedir/clients.txt. Cria um link em somedir:
+**Enunciado:** Dado ~/Documents/clients.txt e ~/Documents/somedir/clients.txt, cria-se um link dentro de somedir:
 ```bash
 cd somedir/
 ln -s clients.txt partners.txt
 ```
-Depois move o link para ~/Documents e lista seu conteúdo. O link ainda funciona? Qual arquivo terá seu conteúdo listado?
+Depois o link é movido para ~/Documents e o seu conteúdo é listado. Continua a funcionar? Que ficheiro é efetivamente listado?
 
 
 
 <SolutionBlock>
-O link funcionará e o arquivo listado será o que está em ~/Documents (contendo John, Michael, Bob). Lembre-se de que, como não especificamos o caminho completo para o alvo clients.txt ao criar o link, o destino será interpretado como relativo ao local do link. Quando movido de somedir para ~/Documents, coincidentemente existe um arquivo chamado clients.txt nesse diretório, então o link apontará para ele em vez do destino original.
+O link continua a funcionar e o ficheiro listado é o de ~/Documents (o que contém John, Michael, Bob). Como o alvo clients.txt foi criado sem caminho completo, o destino ficou relativo ao local do link; ao mover de somedir para ~/Documents, existe por coincidência um ficheiro clients.txt nesse diretório — e o link passa a apontar para esse, em vez do destino original.
 </SolutionBlock>
 
 
@@ -175,10 +175,10 @@ O link funcionará e o arquivo listado será o que está em ~/Documents (contend
 -rw-r--r-- 1 carol carol 19 Jun 24 11:12 clients.txt
 lrwxrwxrwx 1 carol carol 11 Jun 24 11:13 partners.txt -> clients.txt
 ```
-Quais são as permissões de acesso de partners.txt? Por quê?
+Que permissões de acesso tem partners.txt? Porquê?
 
 
 
 <SolutionBlock>
-As permissões de acesso de partners.txt são `rw-r--r--`, já que os links sempre herdam as mesmas permissões de acesso do alvo.
+partners.txt mostra `rw-r--r--`, porque o link exibe as permissões do alvo — não as suas próprias.
 </SolutionBlock>

@@ -4,10 +4,10 @@ import {
 } from "@/components/mdx"
 
 <TopicHero
-  title="104.7 Localização de arquivos de sistema"
+  title="104.7 Localização de ficheiros de sistema"
   code="101"
   topicNumber="T23"
-  objective="Usar comandos de busca para localizar arquivos no sistema de arquivos"
+  objective="Usar comandos de busca para localizar ficheiros no sistema de ficheiros"
   weight={2}
   pages="LPIC-1 (101) - Version 5.0"
   accent="terracotta"
@@ -21,8 +21,8 @@ import {
 
 | Comando | Função |
 |---|---|
-| `find` | Buscar arquivos por critérios variados |
-| `locate` | Buscar arquivos usando banco de dados |
+| `find` | Buscar ficheiros por critérios variados |
+| `locate` | Buscar ficheiros usando banco de dados |
 | `updatedb` | Atualizar banco de dados do locate |
 | `which` | Caminho completo de um executável |
 | `whereis` | Localização de binários, manual e código-fonte |
@@ -33,25 +33,25 @@ import {
 | Diretório | Função |
 |---|---|
 | `/` | Raiz da hierarquia |
-| `/bin` | Binários essenciais para todos os usuários |
-| `/boot` | Arquivos de inicialização (kernel, initrd) |
-| `/dev` | Arquivos de dispositivos (físicos e virtuais) |
-| `/etc` | Arquivos de configuração do hospedeiro |
-| `/home` | Diretórios iniciais dos usuários |
+| `/bin` | Binários essenciais para todos os utilizadores |
+| `/boot` | Ficheiros de inicialização (kernel, initrd) |
+| `/dev` | Ficheiros de dispositivos (físicos e virtuais) |
+| `/etc` | Ficheiros de configuração do hospedeiro |
+| `/home` | Diretórios iniciais dos utilizadores |
 | `/lib` | Bibliotecas compartilhadas para /bin e /sbin |
-| `/media` | Mídias removíveis montadas pelo usuário |
+| `/media` | Mídias removíveis montadas pelo utilizador |
 | `/mnt` | Pontos de montagem temporários |
 | `/opt` | Pacotes de software opcionais |
-| `/root` | Diretório inicial do superusuário |
+| `/root` | Diretório inicial do superutilizador |
 | `/run` | Dados variáveis de tempo de execução |
 | `/sbin` | Binários do sistema |
 | `/srv` | Dados de serviços (ex: /srv/www) |
-| `/tmp` | Arquivos temporários (limpo na inicialização) |
-| `/usr` | Dados de usuários de apenas leitura |
-| `/proc` | Sistema de arquivos virtual (processos) |
+| `/tmp` | Ficheiros temporários (limpo na inicialização) |
+| `/usr` | Dados de utilizadores de apenas leitura |
+| `/proc` | Sistema de ficheiros virtual (processos) |
 | `/var` | Dados variáveis (logs, cache, fila, etc.) |
 
-### Locais de Arquivos Temporários
+### Locais de Ficheiros Temporários
 
 | Diretório | Comportamento |
 |---|---|
@@ -69,14 +69,14 @@ import {
 | `-mindepth N` | Profundidade mínima de busca |
 | `-mount` | Não mergulhar em FS montados |
 | `-fstype TYPE` | Restringir a tipo de FS |
-| `-user USERNAME` | Arquivos de um proprietário |
-| `-group GROUPNAME` | Arquivos de um grupo |
-| `-readable` | Arquivos legíveis pelo usuário atual |
-| `-writable` | Arquivos graváveis pelo usuário atual |
-| `-executable` | Arquivos executáveis pelo usuário atual |
+| `-user USERNAME` | Ficheiros de um proprietário |
+| `-group GROUPNAME` | Ficheiros de um grupo |
+| `-readable` | Ficheiros legíveis pelo utilizador atual |
+| `-writable` | Ficheiros graváveis pelo utilizador atual |
+| `-executable` | Ficheiros executáveis pelo utilizador atual |
 | `-perm NNNN` | Permissão exata |
 | `-perm -NNNN` | Pelo menos essa permissão |
-| `-empty` | Arquivos/diretórios vazios |
+| `-empty` | Ficheiros/diretórios vazios |
 | `-size N[c,k,M,G]` | Tamanho específico |
 | `-size +N` / `-size -N` | Maior/menor que N |
 | `-amin N` | Acessados há N minutos |
@@ -91,9 +91,9 @@ import {
 | Parâmetro | Função |
 |---|---|
 | `-i` | Não diferenciar maiúsculas de minúsculas |
-| `-A` | Arquivos que correspondam a TODOS os padrões |
-| `-c` | Contar arquivos correspondentes |
-| `-e` | Verificar se o arquivo existe (banco de dados pode estar desatualizado) |
+| `-A` | Ficheiros que correspondam a TODOS os padrões |
+| `-c` | Contar ficheiros correspondentes |
+| `-e` | Verificar se o ficheiro existe (banco de dados pode estar desatualizado) |
 
 ### Parâmetros do updatedb (/etc/updatedb.conf)
 
@@ -123,12 +123,12 @@ import {
 | Parâmetro | Função |
 |---|---|
 | `-a` | Mostrar todos os caminhos |
-| `-t` | Tipo de arquivo (alias, keyword, function, builtin, file) |
+| `-t` | Tipo de ficheiro (alias, keyword, function, builtin, file) |
 
 ### Comandos Comuns de Busca
 
 ```bash
-# find — buscar arquivos .jpg no diretório atual
+# find — buscar ficheiros .jpg no diretório atual
 find . -name '*.jpg'
 
 # find — busca case-insensitive
@@ -174,14 +174,14 @@ type -t ll
 
 ## Exercícios Exploratórios
 
-### Exercício Exploratório 1 — locate com arquivos existentes
+### Exercício Exploratório 1 — locate com ficheiros existentes
 
-**Enunciado:** Quando locate é usado, os resultados são puxados de um banco de dados gerado por updatedb. No entanto, este banco de dados pode estar desatualizado, fazendo com que o locate mostre arquivos que não existem mais. Como fazer com que locate mostre apenas arquivos existentes em sua saída?
+**Enunciado:** O locate retira os resultados de uma base de dados gerada pelo updatedb. Essa base pode ficar desatualizada e o locate acabar por listar ficheiros que já não existem. Como limitar o locate aos ficheiros que ainda existem?
 
 
 
 <SolutionBlock>
-Adicione o parâmetro -e a locate:
+Acrescenta o parâmetro -e ao locate:
 ```bash
 locate -e PATTERN
 ```
@@ -191,12 +191,12 @@ locate -e PATTERN
 
 ### Exercício Exploratório 2 — find com maxdepth e mount
 
-**Enunciado:** Encontre qualquer arquivo no diretório ou subdiretórios atuais até 2 níveis abaixo, excluindo sistemas de arquivos montados, que contenham o padrão Status ou statute em seus nomes.
+**Enunciado:** Localiza qualquer ficheiro no diretório atual ou nos subdiretórios, até 2 níveis abaixo, excluindo sistemas de ficheiros montados, cujo nome contenha o padrão Status ou statute.
 
 
 
 <SolutionBlock>
-Lembre-se de que para -maxdepth também devemos levar em conta o diretório atual, de forma que queremos três níveis (o atual, mais 2 níveis para baixo):
+Atenção: o -maxdepth conta também o diretório atual, pelo que o número certo é 3 (o próprio mais 2 níveis abaixo):
 ```bash
 find . -maxdepth 3 -mount -iname "*statu*"
 ```
@@ -206,12 +206,12 @@ find . -maxdepth 3 -mount -iname "*statu*"
 
 ### Exercício Exploratório 3 — find com fstype, permissões e tempo
 
-**Enunciado:** Limitando a pesquisa aos sistemas de arquivos ext4, encontre quaisquer arquivos sob /mnt que tenham no mínimo permissões de execução para o grupo, sejam legíveis para o usuário atual e tenham tido qualquer atributo alterado nas últimas 2 horas.
+**Enunciado:** Restrito aos sistemas de ficheiros ext4, encontra todos os ficheiros sob /mnt com, no mínimo, permissão de execução para o grupo, legíveis pelo utilizador atual e com algum atributo alterado nas últimas 2 horas.
 
 
 
 <SolutionBlock>
-Use o parâmetro -fstype para limitar a tipos específicos de sistemas de arquivos. Um arquivo legível pelo usuário atual teria ao menos 4 no primeiro dígito de permissões, e um executável pelo grupo teria ao menos 1 no segundo dígito:
+O -fstype restringe a tipos concretos de sistemas de ficheiros. Um ficheiro legível pelo utilizador atual exige pelo menos 4 no primeiro dígito das permissões; um executável pelo grupo exige pelo menos 1 no segundo dígito:
 ```bash
 find /mnt -fstype ext4 -perm -410 -cmin -120
 ```
@@ -219,9 +219,9 @@ find /mnt -fstype ext4 -perm -410 -cmin -120
 
 
 
-### Exercício Exploratório 4 — Arquivos vazios antigos
+### Exercício Exploratório 4 — Ficheiros vazios antigos
 
-**Enunciado:** Encontre arquivos vazios que foram criados há mais de 30 dias e estão pelo menos dois níveis abaixo do diretório atual.
+**Enunciado:** Localiza ficheiros vazios criados há mais de 30 dias e situados pelo menos dois níveis abaixo do diretório atual.
 
 
 
@@ -233,14 +233,14 @@ find . -empty -mtime +30 -mindepth 3
 
 
 
-### Exercício Exploratório 5 — Arquivos legíveis por grupo
+### Exercício Exploratório 5 — Ficheiros legíveis por grupo
 
-**Enunciado:** Considere que os usuários carol e john fazem parte do grupo mkt. Encontre no diretório pessoal de john quaisquer arquivos que também possam ser lidos por carol.
+**Enunciado:** Os utilizadores carol e john pertencem ao grupo mkt. No diretório pessoal de john, encontra todos os ficheiros que carol também consegue ler.
 
 
 
 <SolutionBlock>
-Considerando que os dois são membros do mesmo grupo, precisamos de pelo menos um r (4) nas permissões de grupo:
+Sendo ambos membros do mesmo grupo, basta exigir pelo menos um r (4) nas permissões de grupo:
 ```bash
 find /home/john -perm -040
 ```
