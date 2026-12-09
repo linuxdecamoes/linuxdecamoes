@@ -234,6 +234,12 @@ location /api/ {
 }
 ```
 
+> **Nota (2026-12-09):** o pipeline de deploy tenta aplicar estes headers de
+> forma idempotente (inserção no `location /api/` + `nginx -t` + reload, com
+> revert por backup se falhar). Exige root ou `sudo` sem password no utilizador
+> SSH do CI; se não houver (caso atual: uid 1001 sem sudo), o pipeline salta com
+> aviso e o patch fica pendente para aplicação manual na VPS com o snippet abaixo.
+
 Requisitos adicionais do Terminal Lab na VPS:
 
 1. **Imagem sandbox:** `docker build -t linuxdecamoes/sandbox:latest backend/sandbox/`
