@@ -98,9 +98,12 @@ jobs:
               [ -f "$f" ] || continue
               if grep -q "location /api/" "$f"; then NGINX_CONF="$f"; break; fi
             done
-            # Escrita em /etc/nginx e reload exigem root; sudo -n se aplicável.
+            # Escrita em /etc/nginx e reload exigem root; sudo -n apenas se
+            # for realmente sem password (sudo -n true de facto).
             SUDO=""
-            if [ "$(id -u)" != "0" ] && command -v sudo >/dev/null 2>&1; then SUDO="sudo -n"; fi
+            if [ "$(id -u)" != "0" ] && command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+              SUDO="sudo -n"
+            fi
             if [ -n "$NGINX_CONF" ]; then
               echo "  ficheiro: $NGINX_CONF"
               grep -n -A 12 "location /api/" "$NGINX_CONF" || true
@@ -109,14 +112,18 @@ jobs:
               # handshake WS falha a nivel HTTP (close 1006 no browser).
               CAN_PATCH=0
               if [ "$(id -u)" = "0" ] || [ -n "$SUDO" ]; then CAN_PATCH=1; fi
+              # A deteção tem de ser AO NÍVEL DO BLOCO: o ficheiro pode ter
+              # "proxy_set_header Upgrade" noutro location sem ser o /api/.
+              API_BLOCK=$(awk '/location \/api\//{f=1} f{print} f&&/}/{exit}' "$NGINX_CONF")
               if [ "$CAN_PATCH" != "1" ]; then
                 echo "  AVISO: sem root/sudo — patch NGINX pendente (aplicar a mao na VPS)"
-              elif ! grep -q "proxy_set_header Upgrade" "$NGINX_CONF"; then
+              elif ! echo "$API_BLOCK" | grep -q "proxy_set_header Upgrade"; then
                 echo "  a inserir headers de upgrade WS..."
                 $SUDO cp "$NGINX_CONF" /tmp/nginx-api-conf.bak
                 printf '%s\n' '        proxy_http_version 1.1;' '        proxy_set_header Upgrade $http_upgrade;' '        proxy_set_header Connection "upgrade";' '        proxy_set_header Host $host;' '        proxy_set_header X-Real-IP $remote_addr;' '        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;' '        proxy_set_header X-Forwarded-Proto $scheme;' '        proxy_read_timeout 3600s;' '        proxy_send_timeout 3600s;' > /tmp/ws-headers.conf
                 $SUDO sed -i "/location \/api\/ {/r /tmp/ws-headers.conf" "$NGINX_CONF"
-                if ! grep -q "proxy_set_header Upgrade" "$NGINX_CONF"; then
+                API_BLOCK=$(awk '/location \/api\//{f=1} f{print} f&&/}/{exit}' "$NGINX_CONF")
+                if ! echo "$API_BLOCK" | grep -q "proxy_set_header Upgrade"; then
                   echo "  AVISO: sed nao matchou 'location /api/ {' — patch nao aplicado"
                   $SUDO cp /tmp/nginx-api-conf.bak "$NGINX_CONF"
                 fi
