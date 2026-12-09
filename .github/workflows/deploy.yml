@@ -84,8 +84,18 @@ jobs:
               echo "  imagem ja existe, a saltar"
             fi
 
+            echo "▶ Diagnostico do reverse proxy (quem escuta em 80/443)..."
+            (ss -tlnp 2>/dev/null || netstat -tlnp 2>/dev/null) | head -n 25
+            for prog in nginx caddy traefik haproxy; do
+              if command -v $prog >/dev/null 2>&1; then echo "  presente: $prog"; fi
+            done
+            if command -v nginx >/dev/null 2>&1; then
+              echo "  --- nginx -T (localizacoes/proxy) ---"
+              nginx -T 2>/dev/null | grep -n "configuration file\|server_name\|location\|proxy_pass\|listen" | head -n 60
+            fi
+
             echo "▶ NGINX: diagnostico do location /api/..."
-            NGINX_CONF=$(grep -rl "location /api/" /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null | head -n 1 || true)
+            NGINX_CONF=$(grep -rl "location /api/" /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ /etc/nginx/nginx.conf 2>/dev/null | head -n 1 || true)
             if [ -n "$NGINX_CONF" ]; then
               echo "  ficheiro: $NGINX_CONF"
               grep -n -A 12 "location /api/" "$NGINX_CONF" || true
@@ -97,6 +107,10 @@ jobs:
                 cp "$NGINX_CONF" /tmp/nginx-api-conf.bak
                 printf '%s\n' '        proxy_http_version 1.1;' '        proxy_set_header Upgrade $http_upgrade;' '        proxy_set_header Connection "upgrade";' '        proxy_set_header Host $host;' '        proxy_set_header X-Real-IP $remote_addr;' '        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;' '        proxy_set_header X-Forwarded-Proto $scheme;' '        proxy_read_timeout 3600s;' '        proxy_send_timeout 3600s;' > /tmp/ws-headers.conf
                 sed -i "/location \/api\/ {/r /tmp/ws-headers.conf" "$NGINX_CONF"
+                if ! grep -q "proxy_set_header Upgrade" "$NGINX_CONF"; then
+                  echo "  AVISO: sed nao matchou 'location /api/ {' — patch nao aplicado"
+                  cp /tmp/nginx-api-conf.bak "$NGINX_CONF"
+                fi
                 if nginx -t; then
                   systemctl reload nginx && echo "  patch aplicado e nginx recarregado"
                 else
