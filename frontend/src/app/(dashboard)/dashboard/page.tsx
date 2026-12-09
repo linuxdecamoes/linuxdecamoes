@@ -63,7 +63,10 @@ export default async function DashboardPage() {
 
         {/* Sequência */}
         <div className="md:col-span-3 lg:col-span-3 min-h-[160px]">
-          <StreakCard streak={studyProgress?.streak_consecutive_days ?? 0} />
+          <StreakCard
+            streak={studyProgress?.streak_consecutive_days ?? 0}
+            studyDates={studyProgress?.study_dates ?? []}
+          />
         </div>
 
         {/* Quizzes */}

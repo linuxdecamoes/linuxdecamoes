@@ -271,6 +271,8 @@ export type GlobalProgress = {
   due_quiz_count: number;
   total_quizzes_taken: number;
   total_quizzes_correct: number;
+  /** Dias (ISO, ascendente) com atividade real nos últimos 30 dias. */
+  study_dates: string[];
 };
 
 export async function getManualProgress(

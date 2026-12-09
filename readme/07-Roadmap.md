@@ -26,7 +26,7 @@
 | # | Item | Descrição | Complexidade | Dependências |
 |---|------|-----------|:------------:|--------------|
 | 1 | ~~**Fase 6 — Quizzes (dados)**~~ | ~~Gerar quizzes para 30 tópicos restantes~~ — **Concluído 2026-07-23** (92/92, 460 quizzes) | ~~🟡 Média~~ | ✅ |
-| 2 | **Bugs do dashboard** | Corrigir cartão Streak: dias `Q` duplicados, `activeDays` hardcoded em vez de calculado a partir dos dados reais | 🟢 Baixa | Nenhuma |
+| 2 | ~~**Bugs do dashboard**~~ | ~~Corrigir cartão Streak~~ — **Corrigido 2026-12-09**: timeline do cartão agora reflete dias reais de estudo (`study_dates` do backend = união de quizzes + tarefas de lab, últimos 30 dias); corrigido bug pré-existente que partia todo o endpoint de progresso (datetime aware vs colunas naive — o `catch` silencioso escondia o erro: hero em «—») | ~~🟢 Baixa~~ | ✅ |
 | 3 | **Fase 7 — Terminal Lab** | Implementado localmente (sandbox + terminal E2E verificado) e **D13 assistente de tarefas MVP** (3 objectivos × 5 tarefas verificáveis na sandbox, progresso persistido). Pendente: deploy VPS | 🟠 Alta | Docker sock na VPS, `CLERK_JWKS_URL`, imagem `linuxdecamoes/sandbox` |
 | 4 | ~~P0 — Licença conteúdo LPI~~ → **P2 — Autoria declarada e provada** | Dono confirma autoria própria; varrimento de similaridade executado duas vezes (`scripts/similarity_scan.py` vs PDFs oficiais LPI EN+PT): 95/145 tópicos originais, 45 baixa sobreposição, 5 residuais justificados (títulos de objetivos + output de máquina); 16 tópicos flags reescritos em expressão própria PT-PT (2026-12-09). Ver `docs/similarity-review-2026-12-09.md` | 🟢 Baixa | — (pendente só carta opcional à LPI) |
 | 5 | **Auditoria SEO/Growth — em execução** | Plano A–G: `docs/superpowers/specs/2026-12-09-audit-estrategico-seo-growth-design.md`. Executado 2026-12-09: D1 (varrimento + reescrita), D5 marca («Sandbox Linux», zero «Kubernetes» na UI), D6 (114/114 títulos ≤ 60 chars), D7 (SearchAction `/manuals?q=` funcional), **D13 MVP** (assistente de tarefas verificáveis no `/lab`, E2E verificado; pendentes do item: streaks, OG image, medição). Pendente: D4 (GSC + analytics), deploy Fase 7 (D5) — **aguarda verificação do dono** | 🟠 Alta | GSC + analytics privativo (D4); deploy VPS |
@@ -85,7 +85,7 @@ Três correções fundamentais no mesmo dia: (1) tokens OKLCH migrados para `@th
 ### Prioridade Alta — MVP funcional
 
 - [x] **Quizzes completos**: 92/92 tópicos com quizzes gerados; quiz-taker funcional com spaced repetition SM-2
-- [ ] **Dashboard sem bugs**: cartão Streak reflete dados reais; zero hardcoded values
+- [x] **Dashboard sem bugs**: cartão Streak reflete dados reais (quizzes + lab); endpoint de progresso corrigido (naive/aware)
 
 ### Prioridade Média — Qualidade e documentação
 

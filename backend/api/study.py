@@ -3,11 +3,25 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, cast, Date
 from db.base import get_db
-from models.models import Manual, Topic, UserProgress, User, QuizResult
+from models.models import (
+    LabTaskProgress,
+    Manual,
+    QuizResult,
+    Topic,
+    User,
+    UserProgress,
+)
 from pydantic import BaseModel
 from rag.service import search
 
 router = APIRouter(prefix="/study", tags=["study"])
+
+
+def _utcnow_naive() -> datetime:
+    """Datetime UTC sem timezone — as colunas DateTime do modelo são naive;
+    passar um datetime aware ao asyncpg rebenta com
+    «can't subtract offset-naive and offset-aware datetimes»."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 OBJECTIVE_MAP = {
@@ -146,6 +160,10 @@ class GlobalProgressResponse(BaseModel):
     due_quiz_count: int = 0
     total_quizzes_taken: int = 0
     total_quizzes_correct: int = 0
+    # Dias (ISO, ascendente) com atividade real de estudo — quizzes OU
+    # tarefas de lab verificadas — dos últimos 30 dias. Alimenta a timeline
+    # do cartão Sequência com dados reais (não hardcoded).
+    study_dates: list[str] = []
 
 
 # ---------------------------------------------------------------------------
@@ -327,7 +345,7 @@ async def complete_topic(
 
     if progress.quiz_passed:
         progress.status = "completed"
-        progress.completed_at = datetime.now(timezone.utc)
+        progress.completed_at = _utcnow_naive()
 
     await db.commit()
     await db.refresh(progress)
@@ -414,7 +432,7 @@ async def get_global_progress(clerk_id: str, db: AsyncSession = Depends(get_db))
         ))
 
     # ── Quiz stats ──────────────────────────────────────────────────────
-    now_utc = datetime.now(timezone.utc)
+    now_utc = _utcnow_naive()
     today = now_utc.date()
 
     # Due quizzes count
@@ -440,19 +458,38 @@ async def get_global_progress(clerk_id: str, db: AsyncSession = Depends(get_db))
     )
     total_quizzes_correct = total_correct_result.scalar() or 0
 
-    # Consecutive day streak (backward from today)
+    # Dias com atividade real: quizzes feitos OU tarefas de lab verificadas.
+    # A timeline do cartão Sequência e o streak usam esta união — nada de
+    # datas hardcoded nem de uma só fonte de atividade.
     quiz_date_rows = await db.execute(
         select(func.distinct(cast(QuizResult.created_at, Date)))
         .where(QuizResult.user_id == user.id)
-        .order_by(cast(QuizResult.created_at, Date).desc())
     )
-    dates = [row[0] for row in quiz_date_rows.fetchall()]
+    lab_date_rows = await db.execute(
+        select(func.distinct(cast(LabTaskProgress.completed_at, Date)))
+        .where(
+            LabTaskProgress.user_id == user.id,
+            LabTaskProgress.completed_at.is_not(None),
+        )
+    )
+    dates = sorted(
+        {row[0] for row in quiz_date_rows.fetchall()}
+        | {row[0] for row in lab_date_rows.fetchall()},
+        reverse=True,
+    )
+
+    # Streak: dias consecutivos a contar de trás para a frente, a partir de hoje.
     streak = 0
     for i, d in enumerate(dates):
         if d == today - timedelta(days=i):
             streak += 1
         else:
             break
+
+    # Janela de 30 dias para a timeline (ascendente, só dias com atividade).
+    window_start = today - timedelta(days=29)
+    study_dates = [d.isoformat() for d in dates if d >= window_start]
+    study_dates.reverse()
 
     return GlobalProgressResponse(
         manuals=summaries,
@@ -462,4 +499,5 @@ async def get_global_progress(clerk_id: str, db: AsyncSession = Depends(get_db))
         due_quiz_count=due_quiz_count,
         total_quizzes_taken=total_quizzes_taken,
         total_quizzes_correct=total_quizzes_correct,
+        study_dates=study_dates,
     )
