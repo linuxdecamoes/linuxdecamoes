@@ -23,10 +23,11 @@ export function LearnSection() {
         $ cat manuais/*
       </p>
       <h2 className="mb-4 text-center font-heading text-2xl font-bold text-foreground sm:text-3xl">
-        Aprende com os manuais oficiais
+        Aprende com conteúdo original em português
       </h2>
       <p className="mb-12 text-center text-base text-muted-foreground">
-        Estuda diretamente dos manuais oficiais do LPI, traduzidos e organizados em português.
+        Manuais escritos pela comunidade em português europeu, alinhados com os
+        objetivos públicos dos exames Linux Essentials e LPIC-1.
       </p>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

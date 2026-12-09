@@ -17,7 +17,7 @@ import { GithubIcon } from "@/components/icons"
 export const metadata: Metadata = {
   title: "Sobre",
   description:
-    "Conhece o projeto Linux de Camões: plataforma open-source de aprendizagem de Linux, baseada nos manuais oficiais de certificação LPI. Open source, MIT License, em português europeu.",
+    "Conhece o projeto Linux de Camões: plataforma open-source de aprendizagem de Linux em português europeu, com conteúdo original alinhado aos objetivos públicos do Linux Essentials e LPIC-1. Open source, MIT License.",
   keywords: [
     "Linux de Camões", "sobre", "projeto open-source", "aprendizagem Linux",
     "LPI", "certificação", "MIT License", "PT-PT",
@@ -53,7 +53,7 @@ const missionCards = [
     icon: Target,
     title: "Missão",
     description:
-      "Preparar qualquer pessoa para os exames de certificação do LPI e outras entidades reconhecidas, com conteúdo baseado nos manuais oficiais.",
+      "Preparar qualquer pessoa para os exames de certificação Linux (Linux Essentials, LPIC-1), com conteúdo original escrito em português europeu.",
     color: "var(--primary)",
   },
   {

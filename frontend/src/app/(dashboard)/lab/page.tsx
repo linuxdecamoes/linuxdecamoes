@@ -32,7 +32,7 @@ export default async function LabPage() {
         </div>
         <nav className="flex-1 space-y-1 overflow-y-auto p-4">
           <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Manuais LPI
+            Manuais Linux
           </p>
           {manuals.map((manual) => (
             <Link

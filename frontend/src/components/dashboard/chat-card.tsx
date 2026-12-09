@@ -13,7 +13,7 @@ export function ChatCard() {
             Chat IA
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Tira dúvidas com IA baseada nos manuais
+            Tira dúvidas com IA e fontes citadas
           </p>
         </div>
 

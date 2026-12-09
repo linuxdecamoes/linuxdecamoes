@@ -22,7 +22,7 @@ export default async function StudyPage() {
           Estudo
         </h1>
         <p className="mt-1 text-muted-foreground">
-          Progresso global nos manuais LPI
+          Progresso global nos manuais Linux
         </p>
       </div>
 

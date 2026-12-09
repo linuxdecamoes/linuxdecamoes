@@ -26,9 +26,9 @@ export function HeroSection() {
             className="mt-6 max-w-md text-base leading-7 text-muted-foreground"
             style={{ animation: "slideUp 0.6s ease-out 0.2s both" }}
           >
-            Não precisas de saber nada de antemão. Estuda pelos manuais
-            oficiais, pratica com quizzes inteligentes e, se quiseres,
-            prepara-te para a certificação LPI.
+            Não precisas de saber nada de antemão. Estuda conteúdo original em
+            português europeu, pratica com quizzes inteligentes e, se quiseres,
+            prepara-te para os exames Linux Essentials e LPIC-1.
           </p>
 
           <div

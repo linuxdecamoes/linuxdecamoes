@@ -74,7 +74,7 @@ export default function Image() {
                 border: "1px solid rgba(138,180,216,0.3)",
               }}
             >
-              Manuais LPI
+              Manuais Linux
             </div>
             <div
               style={{

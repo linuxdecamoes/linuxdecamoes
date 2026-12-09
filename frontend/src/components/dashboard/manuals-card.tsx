@@ -10,7 +10,7 @@ export function ManualsCard() {
 
         <div>
           <h2 className="text-lg font-bold text-foreground">
-            Manuais LPI
+            Manuais Linux
           </h2>
           <p className="text-xs text-muted-foreground">
             114 tópicos pesquisáveis

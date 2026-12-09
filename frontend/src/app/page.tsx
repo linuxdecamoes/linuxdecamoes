@@ -11,11 +11,11 @@ import { getManuals } from "@/lib/api"
 export const metadata: Metadata = {
   title: "Aprende Linux, ao teu ritmo, em português",
   description:
-    "A plataforma de aprendizagem de Linux baseada nos manuais oficiais. Estuda, pratica e prepara-te para os exames de certificação LPI com IA interativa e quizzes inteligentes.",
+    "A plataforma de aprendizagem de Linux em português europeu: conteúdo original, quizzes SM-2, IA com fontes e laboratório no browser. Prepara-te para os exames Linux Essentials e LPIC-1.",
   openGraph: {
     title: "Linux de Camões — Aprende Linux em português",
     description:
-      "A plataforma de aprendizagem de Linux baseada nos manuais oficiais, feita para qualquer pessoa que queira aprender Linux, do zero ou até à certificação.",
+      "A plataforma de aprendizagem de Linux em português europeu, feita para qualquer pessoa que queira aprender Linux, do zero ou até à certificação.",
     type: "website",
   },
 }

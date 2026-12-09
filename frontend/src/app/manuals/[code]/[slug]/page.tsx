@@ -114,7 +114,7 @@ export default async function TopicPage({
       {
         "@type": "ListItem",
         position: 1,
-        name: "Manuais LPI",
+        name: "Manuais",
         item: `${SITE_URL}/manuals`,
       },
       {

@@ -33,7 +33,7 @@ const footerSections = [
   {
     title: "Recursos",
     links: [
-      { href: "/manuals", label: "Manuais LPI" },
+      { href: "/manuals", label: "Manuais Linux" },
       { href: "/lab", label: "Sandbox Kubernetes" },
       { href: "/dashboard/chat", label: "Motor RAG" },
     ],
@@ -63,8 +63,14 @@ export function LandingFooter() {
               <span>Linux de Camões</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Plataforma open-source de aprendizagem de Linux, baseada nos
-              manuais oficiais de certificação LPI.
+              Plataforma open-source de aprendizagem de Linux em português
+              europeu, com conteúdo original, quizzes e laboratório no browser.
+            </p>
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-muted-foreground/80">
+              Projeto independente, não afiliado nem endossado pelo Linux
+              Professional Institute (LPI). «Linux Essentials» e «LPIC-1» são
+              marcas dos respetivos proprietários, usadas apenas para
+              identificar os exames de estudo.
             </p>
           </div>
 

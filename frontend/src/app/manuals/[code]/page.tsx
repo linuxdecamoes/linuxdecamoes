@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   return {
     title: manual.title,
-    description: `${manual.description} — ${manual.topics.length} tópicos do manual oficial ${manual.code} do LPI (${levelLabel}).`,
+    description: `${manual.description} — ${manual.topics.length} tópicos alinhados ao exame ${manual.code} (${levelLabel}).`,
     keywords: [
       "manuais LPI", manual.title, `LPI ${manual.code}`, levelLabel,
       "certificação Linux", "tópicos Linux", "estudo Linux", "PT-PT",
@@ -33,7 +33,7 @@ export async function generateMetadata({
     robots: { index: true, follow: true },
     alternates: { canonical: `/manuals/${code}` },
     openGraph: {
-      title: `${manual.title} — Manuais LPI`,
+      title: `${manual.title} — Manuais Linux`,
       description: `${manual.description} — ${manual.topics.length} tópicos do manual oficial ${manual.code} da certificação ${levelLabel}.`,
       type: "website",
       locale: "pt_PT",
@@ -41,7 +41,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${manual.title} — Manuais LPI`,
+      title: `${manual.title} — Manuais Linux`,
       description: `${manual.description} — ${manual.topics.length} tópicos de estudo.`,
       images: ["/opengraph-image"],
     },
@@ -80,7 +80,7 @@ export default async function ManualDetailPage({
       {
         "@type": "ListItem",
         position: 1,
-        name: "Manuais LPI",
+        name: "Manuais",
         item: `${SITE_URL}/manuals`,
       },
       {

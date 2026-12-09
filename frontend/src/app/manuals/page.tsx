@@ -14,28 +14,28 @@ import { manuals } from "@/lib/manuals"
 import { ManualsExplorer } from "@/components/manuals/manuals-explorer"
 
 export const metadata: Metadata = {
-  title: "Manuais LPI",
+  title: "Manuais Linux em português europeu",
   description:
-    "114 tópicos dos manuais oficiais do Linux Professional Institute (LPI), traduzidos, enriquecidos e pesquisáveis com inteligência artificial. Estuda Linux Essentials e LPIC-1 em português europeu.",
+    "114 tópicos de conteúdo original em português europeu, alinhados com os objetivos públicos do Linux Essentials e LPIC-1, pesquisáveis com inteligência artificial.",
   keywords: [
-    "manuais LPI", "Linux Essentials", "LPIC-1", "certificação Linux",
-    "tópicos Linux", "estudo Linux", "manuais oficiais LPI", "PT-PT",
+    "manuais Linux", "Linux Essentials", "LPIC-1", "certificação Linux",
+    "tópicos Linux", "estudo Linux", "manuais linux português", "PT-PT",
   ],
   robots: { index: true, follow: true },
   alternates: { canonical: "/manuals" },
   openGraph: {
-    title: "Manuais LPI — Linux de Camões",
+    title: "Manuais Linux — Linux de Camões",
     description:
-      "114 tópicos dos manuais oficiais do Linux Professional Institute (LPI), traduzidos e pesquisáveis com IA.",
+      "114 tópicos de conteúdo original em português europeu, pesquisáveis com IA.",
     type: "website",
     locale: "pt_PT",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Manuais LPI" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Manuais Linux" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manuais LPI — Linux de Camões",
+    title: "Manuais Linux — Linux de Camões",
     description:
-      "114 tópicos dos manuais oficiais LPI, traduzidos e pesquisáveis com IA.",
+      "114 tópicos de conteúdo original em português europeu, pesquisáveis com IA.",
     images: ["/opengraph-image"],
   },
 }
@@ -121,22 +121,23 @@ export default function ManualsPage() {
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-muted-foreground">
               <BookOpen className="h-3.5 w-3.5" aria-hidden />
-              Manuais oficiais LPI em português
+              Manuais Linux em português europeu
             </span>
 
             <h1
               className="mt-6 font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
               style={{ animation: "slideUp 0.6s ease-out 0.1s both" }}
             >
-              Manuais LPI
+              Manuais Linux
             </h1>
 
             <p
               className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-muted-foreground"
               style={{ animation: "slideUp 0.6s ease-out 0.2s both" }}
             >
-              {totalTopics} tópicos dos manuais oficiais do Linux Professional Institute,
-              traduzidos, enriquecidos e pesquisáveis com inteligência artificial.
+              {totalTopics} tópicos de conteúdo original em português europeu,
+              alinhados com os objetivos públicos do Linux Essentials e LPIC-1,
+              pesquisáveis com inteligência artificial.
             </p>
 
             <div

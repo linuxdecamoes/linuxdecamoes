@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: `%s — ${SITE_NAME}`,
   },
   description:
-    "Plataforma open-source de aprendizagem de Linux baseada nos manuais oficiais de certificação LPI. Estuda, pratica com IA interativa e prepara-te para os exames com quizzes inteligentes.",
+    "Plataforma open-source de aprendizagem de Linux em português europeu: conteúdo original alinhado com os objetivos públicos do Linux Essentials e LPIC-1, quizzes SM-2, IA com fontes e laboratório no browser.",
   keywords: [
     "Linux", "LPI", "certificação Linux", "LPIC-1", "Linux Essentials",
     "aprendizagem Linux", "comandos Linux", "administração sistemas",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} — Plataforma de Aprendizagem de Linux`,
     description:
-      "Plataforma open-source de aprendizagem de Linux baseada nos manuais oficiais de certificação LPI. Estuda, pratica com IA interativa e prepara-te para os exames com quizzes inteligentes.",
+      "Plataforma open-source de aprendizagem de Linux em português europeu: conteúdo original alinhado com os objetivos públicos do Linux Essentials e LPIC-1, quizzes SM-2, IA com fontes e laboratório no browser.",
     url: SITE_URL,
     locale: "pt_PT",
     images: [
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} — Plataforma de Aprendizagem de Linux`,
     description:
-      "Plataforma open-source de aprendizagem de Linux baseada nos manuais oficiais de certificação LPI.",
+      "Plataforma open-source de aprendizagem de Linux em português europeu, com conteúdo original alinhado aos objetivos públicos do Linux Essentials e LPIC-1.",
     images: ["/opengraph-image"],
     creator: "@linuxdecamoes",
     site: "@linuxdecamoes",
@@ -104,7 +104,7 @@ export default function RootLayout({
     name: SITE_NAME,
     url: SITE_URL,
     description:
-      "Plataforma open-source de aprendizagem de Linux baseada nos manuais oficiais de certificação LPI.",
+      "Plataforma open-source de aprendizagem de Linux em português europeu, com conteúdo original alinhado aos objetivos públicos do Linux Essentials e LPIC-1.",
     inLanguage: "pt-PT",
     potentialAction: {
       "@type": "SearchAction",

@@ -10,7 +10,7 @@ export function TopicsCard() {
           Tópicos
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Dos manuais oficiais LPI
+          Conteúdo original em português
         </p>
       </div>
 

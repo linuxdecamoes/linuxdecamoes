@@ -20,7 +20,7 @@ function ChatContent() {
     {
       role: "assistant",
       content:
-        "Olá! Sou o assistente IA do Linux de Camões. Posso ajudar-te com dúvidas sobre Linux baseadas nos manuais oficiais LPI. Pergunta o que quiseres!",
+        "Olá! Sou o assistente IA do Linux de Camões. Posso ajudar-te com dúvidas sobre Linux, com fontes dos manuais Linux de Camões. Pergunta o que quiseres!",
     },
   ]);
   const searchParams = useSearchParams();
