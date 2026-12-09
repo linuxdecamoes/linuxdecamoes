@@ -28,6 +28,8 @@
 | 1 | ~~**Fase 6 — Quizzes (dados)**~~ | ~~Gerar quizzes para 30 tópicos restantes~~ — **Concluído 2026-07-23** (92/92, 460 quizzes) | ~~🟡 Média~~ | ✅ |
 | 2 | **Bugs do dashboard** | Corrigir cartão Streak: dias `Q` duplicados, `activeDays` hardcoded em vez de calculado a partir dos dados reais | 🟢 Baixa | Nenhuma |
 | 3 | **Fase 7 — Terminal Lab** | Implementar sandbox Linux por utilizador (ver spec 2026-12-09); ramo `feat/terminal-sandbox-linux` em curso | 🟠 Alta | Docker sock na VPS, `CLERK_JWKS_URL`, imagem `linuxdecamoes/sandbox` |
+| 4 | **P0 — Licença conteúdo LPI** | Materiais LPI são CC BY-NC-ND 4.0; repo MIT + site distribuem traduções derivadas → decidir estratégia (D1 da auditoria 2026-12-09) e contactar LPI antes de qualquer expansão de conteúdo | 🔴 Crítica | Decisão humana; carta à LPI |
+| 5 | **Auditoria SEO/Growth executada** | Plano A–G entregue: `docs/superpowers/specs/2026-12-09-audit-estrategico-seo-growth-design.md` (diagnóstico, 30 keywords, mapa de páginas, backlog D1–D19, roadmap, KPIs) | 🟠 Alta | GSC + analytics privativo (D4); deploy Fase 7 (D5) |
 
 ### 🟠 Média prioridade
 
