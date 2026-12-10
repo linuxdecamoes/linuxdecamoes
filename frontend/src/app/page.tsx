@@ -6,7 +6,7 @@ import { LearnSection } from "@/components/learn-section"
 import { PracticeSection } from "@/components/practice-section"
 import { CertifySection } from "@/components/certify-section"
 import { CommunitySection } from "@/components/community-section"
-import { getManuals } from "@/lib/api"
+import { manuals } from "@/lib/manuals"
 
 export const metadata: Metadata = {
   // absolute: a rota raiz não herda o template do layout (comportamento Next 16)
@@ -22,23 +22,24 @@ export const metadata: Metadata = {
 }
 
 async function getStats() {
-  const [manualsResult, githubResult] = await Promise.allSettled([
-    getManuals(),
-    fetch("https://api.github.com/repos/linuxdecamoes/linuxdecamoes", {
+  // Contagens vêm do manifesto (fonte de verdade commitada): pedir ao backend
+  // aqui gravava zeros no build (o backend não existe durante o docker build)
+  // e os cartões de estatísticas ficavam ausentes na home até à 1ª regeração.
+  const githubResult = await fetch(
+    "https://api.github.com/repos/linuxdecamoes/linuxdecamoes",
+    {
       headers: { Accept: "application/vnd.github+json" },
       next: { revalidate: 3600 },
-    }).then((res) => (res.ok ? res.json() : null)),
-  ])
+    },
+  )
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null)
 
-  const manuals = manualsResult.status === "fulfilled" ? manualsResult.value : []
-  const totalManuais = manuals.length
-  const totalTopicos = manuals.reduce((sum, m) => sum + (m.total_topics ?? 0), 0)
-  const stars =
-    githubResult.status === "fulfilled" && githubResult.value
-      ? (githubResult.value.stargazers_count as number)
-      : null
-
-  return { totalManuais, totalTopicos, stars }
+  return {
+    totalManuais: manuals.length,
+    totalTopicos: manuals.reduce((sum, m) => sum + m.topics.length, 0),
+    stars: githubResult ? (githubResult.stargazers_count as number) : null,
+  }
 }
 
 export default async function Home() {
