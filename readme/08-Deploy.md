@@ -244,6 +244,14 @@ location /api/ {
 > reload se falhar — os outros sites ficam intocados) e rollback. O snippet
 > acima fica como referência.
 
+> **Cert (2026-12-10):** a renovação automática usa authenticator webroot
+> (`/var/www/certbot`), mas o vhost não servia `.well-known/acme-challenge/`
+> (404 nos dois domínios) — foi a causa da expiração do cert a 22/10/2026.
+> Aplicar `sudo bash scripts/nginx-acme-webroot.sh` (mesmo padrão de âmbito
+> estrito: só `linuxdecamoes.conf`, backup, `nginx -t`, rollback) e depois
+> `sudo certbot renew --cert-name linuxdecamoes.com` +
+> `sudo systemctl reload nginx`. O timer do certbot passa a renovar sozinho.
+
 Requisitos adicionais do Terminal Lab na VPS:
 
 1. **Imagem sandbox:** `docker build -t linuxdecamoes/sandbox:latest backend/sandbox/`
