@@ -63,3 +63,28 @@ Conclusão: foram eventos do lado do Google (indexação destravou a 01/12; desc
 ## 5. Registo no vault
 
 - `agents.md` §8.2 (entrada 2026-12-10) e `readme/07-Roadmap.md` (itens 3 e 5).
+
+## 6. Resolução das 106 URLs em 404 (fecho 2026-12-10, com capturas do dono)
+
+Lista completa das 106 URLs (capturas do GSC): quase todas caminhos do sistema
+de ficheiros (`/etc/…`, `/dev/…`, `/proc/…`, `/boot/grub/…`) + fragmentos de
+shell (`/=`, `/*`, `/+=`) + `/manuals/030/hello`, `/manuals/010/hello.sh` +
+`/cdn-cgi/l/email-protection` + `http://linuxdecamoes.com/`.
+
+- **Origem verificada:** crawl completo das 124 páginas do sitemap → **zero**
+  hrefs para esses caminhos no site atual; o repo nunca os teve como links
+  (`git log -S`). São URLs legadas de versões antigas do site, ainda no grafo
+  de links do Google — sem correção possível em código; o Google abandona-as
+  ao longo de semanas.
+- **`/cdn-cgi/l/email-protection` (1 URL, bug real):** a Cloudflare obfusca os
+  emails em texto claro (`privacidade@linuxdecamoes.pt` em `/privacidade`;
+  `info@lpi.org` dentro de um exemplo de código em 030). O href obfuscado dá
+  **404 até com fragmento válido** (endpoint de decode não servido neste zone)
+  e quebra a exibição dos exemplos de código. Correção completa: **desligar
+  «Email Address Obfuscation» no zone linuxdecamoes.com** (dashboard Cloudflare
+  → Scrape Protection) — operação do dono; afeta só este zone.
+- **97 «bloqueado pelo robots»:** ruído conhecido — 121 URLs desallowed encontradas a
+  crawlar o site público (114 = variantes `/dashboard/chat?q=…` do link
+  «Perguntar à IA» por tópico + 7 páginas da app). Inofensivo; decisão do dono
+  de manter o link `<a>` (acessibilidade) já registada.
+
