@@ -47,7 +47,7 @@ export const changelog: ChangelogEntry[] = [
     isoDate: "2026-07-28",
     highlights: [
       "Primeira versão pública do Linux de Camões",
-      "Manuais oficiais de certificação LPI, com tópicos e quizzes inteligentes",
+      "Manuais de preparação para os exames Linux (conteúdo original em PT-PT), com tópicos e quizzes inteligentes",
       "Chat com IA para tirar dúvidas sobre os conteúdos",
       "Dashboard de progresso de estudo",
     ],

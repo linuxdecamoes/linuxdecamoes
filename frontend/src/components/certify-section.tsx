@@ -76,7 +76,7 @@ export function CertifySection({ totalManuais, totalTopicos, stars }: CertifySec
           const statCards = [
             ...(hasManualStats
               ? [
-                  { key: "manuais", icon: Layers, value: totalManuais, label: "Manuais Oficiais" },
+                  { key: "manuais", icon: Layers, value: totalManuais, label: "Manuais Disponíveis" },
                   { key: "topicos", icon: BookOpen, value: totalTopicos, label: "Tópicos Estudáveis" },
                 ]
               : []),
