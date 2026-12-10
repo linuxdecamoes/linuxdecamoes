@@ -46,7 +46,18 @@ const sections = [
   {
     title: "2. Responsável pelo tratamento",
     paragraphs: [
-      "O Linux de Camões é um projeto open-source de comunidade. O responsável pelo tratamento de dados pessoais é a equipa de gestão do projeto, contactável através do email privacidade@linuxdecamoes.pt.",
+      <>
+        O Linux de Camões é um projeto open-source de comunidade. O responsável
+        pelo tratamento de dados pessoais é a equipa de gestão do projeto,
+        contactável através das{" "}
+        <a
+          href="https://github.com/linuxdecamoes/linuxdecamoes/issues"
+          className="text-primary underline underline-offset-4"
+        >
+          issues no GitHub
+        </a>{" "}
+        do projeto.
+      </>,
     ],
   },
   {
@@ -105,7 +116,20 @@ const sections = [
       "Opor-te a determinado tratamento.",
     ],
     paragraphsAfter: [
-      "Para exercer estes direitos, contacta-nos através do email privacidade@linuxdecamoes.pt. Tens ainda o direito de apresentar uma reclamação junto da autoridade de controlo competente (em Portugal, a CNPD).",
+      <>
+        Para exercer estes direitos, abre uma{" "}
+        <a
+          href="https://github.com/linuxdecamoes/linuxdecamoes/issues"
+          className="text-primary underline underline-offset-4"
+        >
+          issue no GitHub
+        </a>{" "}
+        com um pedido mínimo — não incluas dados pessoais sensíveis nem
+        anexos; a equipa tratará do pedido e, quando precisar de identificar o
+        titular, combinará um canal privado para troca dessa informação. Tens
+        ainda o direito de apresentar uma reclamação junto da autoridade de
+        controlo competente (em Portugal, a CNPD).
+      </>,
     ],
   },
   {
@@ -123,7 +147,17 @@ const sections = [
   {
     title: "11. Contacto",
     paragraphs: [
-      "Para qualquer questão relativa a esta Política de Privacidade ou ao tratamento dos teus dados, contacta-nos através do email privacidade@linuxdecamoes.pt.",
+      <>
+        Para qualquer questão relativa a esta Política de Privacidade ou ao
+        tratamento dos teus dados, usa as{" "}
+        <a
+          href="https://github.com/linuxdecamoes/linuxdecamoes/issues"
+          className="text-primary underline underline-offset-4"
+        >
+          issues no GitHub
+        </a>{" "}
+        do projeto — é o canal oficial de contacto da equipa.
+      </>,
     ],
   },
 ]
@@ -144,7 +178,7 @@ export default function PrivacidadePage() {
               Política de Privacidade
             </h1>
             <p className="mt-4 text-sm text-muted-foreground">
-              Última atualização: 2 de agosto de 2026
+              Última atualização: 10 de dezembro de 2026
             </p>
           </div>
         </section>
