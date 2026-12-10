@@ -1,4 +1,9 @@
 fastapi==0.115.0
+# Pydantic tem de ficar pinado: o fastapi 0.115.0 nao e compativel com o
+# pydantic 2.14 (modelos de body eram reclassificados como query params ->
+# 422 em todos os endpoints com body). Incidente de 2026-12-10: deploy
+# reconstruiu a imagem sem pin e partiu /api/chat e /api/search em producao.
+pydantic==2.9.2
 uvicorn[standard]==0.30.0
 sqlalchemy==2.0.35
 alembic==1.13.0
