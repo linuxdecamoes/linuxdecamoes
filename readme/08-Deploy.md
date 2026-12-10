@@ -234,11 +234,15 @@ location /api/ {
 }
 ```
 
-> **Nota (2026-12-09):** o pipeline de deploy tenta aplicar estes headers de
-> forma idempotente (inserção no `location /api/` + `nginx -t` + reload, com
-> revert por backup se falhar). Exige root ou `sudo` sem password no utilizador
-> SSH do CI; se não houver (caso atual: uid 1001 sem sudo), o pipeline salta com
-> aviso e o patch fica pendente para aplicação manual na VPS com o snippet abaixo.
+> **Nota (2026-12-09, atualizada 2026-12-10):** o pipeline de deploy tenta
+> aplicar estes headers de forma idempotente, mas **só ao vhost
+> `linuxdecamoes.conf`** (âmbito estrito — a VPS partilha o NGINX por outros
+> sites) e exige root ou `sudo` sem password; sem eles (caso atual: uid 1001
+> sem sudo) salta com aviso. Aplicação manual recomendada:
+> `sudo bash scripts/nginx-ws-headers.sh` — idempotente, com validação de
+> âmbito (`server_name`), backup, `nginx -t` global antes do reload (sem
+> reload se falhar — os outros sites ficam intocados) e rollback. O snippet
+> acima fica como referência.
 
 Requisitos adicionais do Terminal Lab na VPS:
 

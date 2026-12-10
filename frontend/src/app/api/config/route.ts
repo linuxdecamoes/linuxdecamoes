@@ -11,6 +11,12 @@ import { NextResponse } from "next/server";
  - `API_BASE_URL`: base pública da API (ex.: http://localhost:8000 em dev).
  - fallback `NEXT_PUBLIC_API_URL` (leitura indirecta para não ser inlined).
  - vazio ⇒ same-origin (produção via NGINX, que faz proxy de /api/ → 8000).
+ *
+ * Nota de produção (diagnóstico 2026-12-10): o NGINX faz proxy de todo
+ * `/api/*` para o FastAPI, por que esta rota fica encoberta em produção
+ * (404 do backend). O cliente (terminal-session/lab-tasks) trata isso com
+ * fallback same-origin — exatamente o comportamento pretendido em produção.
+ * Em dev (sem NGINX) a rota responde normalmente.
  */
 export const dynamic = "force-dynamic";
 

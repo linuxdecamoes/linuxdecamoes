@@ -77,6 +77,9 @@ jobs:
             git fetch origin
             git reset --hard origin/$(git rev-parse --abbrev-ref HEAD)
 
+            echo "▶ A regenerar as datas do sitemap (content-dates)..."
+            bash scripts/content-dates.sh || echo "  AVISO: content-dates nao regenerado"
+
             echo "▶ Imagem sandbox do Terminal Lab (construir se faltar)..."
             if ! docker image inspect linuxdecamoes/sandbox:latest >/dev/null 2>&1; then
               docker build -t linuxdecamoes/sandbox:latest backend/sandbox/
@@ -91,12 +94,18 @@ jobs:
               if command -v $prog >/dev/null 2>&1; then echo "  presente: $prog"; fi
             done
             echo "▶ NGINX: diagnostico do location /api/..."
+            # ÂMBITO ESTRICTO: só o vhost linuxdecamoes.com — o NGINX desta VPS
+            # serve outros sites; o glob antigo patchava o primeiro ficheiro com
+            # "location /api/", que poderia ser a config de outro site.
             # sites-enabled contém symlinks para sites-available: grep -r NÃO
             # os segue, daí a deteção por glob explícito.
             NGINX_CONF=""
-            for f in /etc/nginx/sites-enabled/* /etc/nginx/conf.d/* /etc/nginx/nginx.conf; do
+            for f in /etc/nginx/sites-enabled/linuxdecamoes.conf /etc/nginx/sites-enabled/*linuxdecamoes*; do
               [ -f "$f" ] || continue
-              if grep -q "location /api/" "$f"; then NGINX_CONF="$f"; break; fi
+              if grep -q "server_name linuxdecamoes.com" "$f" && grep -q "location /api/" "$f"; then
+                NGINX_CONF="$f"
+                break
+              fi
             done
             # Escrita em /etc/nginx e reload exigem root; sudo -n apenas se
             # for realmente sem password (sudo -n true de facto).
@@ -115,8 +124,11 @@ jobs:
               # A deteção tem de ser AO NÍVEL DO BLOCO: o ficheiro pode ter
               # "proxy_set_header Upgrade" noutro location sem ser o /api/.
               API_BLOCK=$(awk '/location \/api\//{f=1} f{print} f&&/}/{exit}' "$NGINX_CONF")
+              BLOCKS=$(grep -c "location /api/ {" "$NGINX_CONF" || true)
               if [ "$CAN_PATCH" != "1" ]; then
-                echo "  AVISO: sem root/sudo — patch NGINX pendente (aplicar a mao na VPS)"
+                echo "  AVISO: sem root/sudo — patch NGINX pendente (aplicar scripts/nginx-ws-headers.sh a mao na VPS)"
+              elif [ "$BLOCKS" != "1" ]; then
+                echo "  AVISO: $BLOCKS blocos 'location /api/ {' (esperava 1) — patch automatizado saltado; aplicar scripts/nginx-ws-headers.sh a mao"
               elif ! echo "$API_BLOCK" | grep -q "proxy_set_header Upgrade"; then
                 echo "  a inserir headers de upgrade WS..."
                 $SUDO cp "$NGINX_CONF" /tmp/nginx-api-conf.bak
