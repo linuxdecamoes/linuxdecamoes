@@ -237,6 +237,8 @@ O FastAPI processa a base vetorial de chunks LPI:
 | 2026-12-10 | **Follow-up pós-deploy (dono na VPS):** headers WS do Terminal Lab **aplicados** (`scripts/nginx-ws-headers.sh` → NGINX-OK, scope estrito ao vhost). Cert da origem: causa da expiração (22/10) identificada — renovação webroot quebrada porque o vhost não servia `.well-known/acme-challenge/` (404 nos dois domínios; o `renew --dry-run` do dono confirmou). Novo `scripts/nginx-acme-webroot.sh` (mesmo padrão: scope estrito, backup, `nginx -t`, rollback) + push; pendente dono: `sudo bash scripts/nginx-acme-webroot.sh` + `sudo certbot renew --cert-name linuxdecamoes.com` + `sudo systemctl reload nginx`. | 🟡 WS ok / cert pendente dono |
 | 2026-12-10 | **Limpeza de oficialidade + órfãos (passo de marca a pedido do dono):** verificação A–Z de referências de marca — mantidas todas as menções nominativas (disclaimer LPI, nomes de manuais, keywords SEO) e o `kubeai` da BD (vestígio documentado, não visível); corrigidas alegações de oficialidade remanescentes: cartão «Manuais Oficiais»→«Manuais Disponíveis» (#certificar), metadata `/manuals/[code]` «manual oficial N»→«manual N (X), em português europeu», changelog v0.1.0 «Manuais oficiais de certificação LPI»→«Manuais de preparação … (conteúdo original em PT-PT)», MDX 010 «Solução (oficial)»→«Solução comentada»; apagados **26 MDX órfãos** (duplicados numerados `001-1-…`/`032-1-…` pré-renomeação dos slugs — zero referências, barrel não os importa, nenhuma página os gerava). Decisões do dono: **nomes dos módulos mantidos** (URLs indexadas — mudar slugs carissimo em SEO) e **Fase 3 «LPIC-2» mantém «Em planeamento»** (cadeado, honesto). Lint 0 erros; build 136/136. | ✅ |
 | 2026-12-10 | **Contacto da /privacidade (email morto):** a página publicava `privacidade@linuxdecamoes.pt` — domínio `.pt` não delegado (sem NS/A) e `.com` com MX null (RFC 7505): canal inexistente para direitos RGPD, exposto a todos após desligar a obfuscação de emails da Cloudflare. Decisão do dono: contacto via **issues do GitHub** (links nas secções 2, 8 e 11 + orientação RGPD: sem dados pessoais sensíveis em issues públicas; identificação do titular combinada em canal privado); data de atualização 2026-12-10. Exemplos de tutorial `info@lpi.org` neutralizados → `exemplo@exemplo.pt` (2 MDX). Deployado e verificado em produção. | ✅ |
+| 2026-12-10 | **Fecho do backlog do roadmap + plano do dashboard profissional e aprendizagem guiada:** dono pede dashboard mais profissional e ensinamento guiado pelo cmd completo (guia passo a passo tipo chat de assistente IA) e manda fechar antes o backlog planeado: issues do GitHub **ativadas** (estavam desativadas — destravam o canal RGPD publicado em `/privacidade` e a base do D9); `CONTRIBUTING.md` criado (D9); cobertura real de quizzes medida na BD de produção = **86/114 tópicos** (o «92/92» do roadmap estava desatualizado) e geração dos 28 em falta arrancada na VPS (script idempotente; `rag/llm.py` passa a ler `GROQ_QUIZ_MODEL` por env, fallback `llama-3.1-8b-instant`); infra da Fase 7 confirmada concluída (handshake WS 101 + cert da origem renovado até 2027-03-10 + 301 nos dois domínios). Pesquisa de referências (tutores IA socráticos: Taskade 2026, Gemini Guided Learning, tutor course-aware arXiv 2604.11836, playbook Fora Soft 2026; dashboards LMS: Originux, SproutLabs, Enabling Insights; OverTheWire Bandit observado no browser) → spec + plano faseados F0–F5 (`docs/superpowers/{specs,plans}/2026-12-10-dashboard-profissional-e-aprendizagem-guiada*`): dashboard profissional (CTA «Continuar», progresso por manual, fila de acções, heatmap 30 dias, onboarding) + tutor conversacional passo a passo no `/lab` (pedagogia socrática, dicas graduadas, RAG com fontes, validação na sandbox, thread persistido). | ✅ Plano / 🟡 quizzes a gerar |
+| 2026-12-10 | **⚠️ Duas regressões de produção detectadas ao fechar o backlog:** (1) **422 em todos os endpoints com body Pydantic** (`/api/chat`, `/api/search`, submissão de quizzes): `requirements.txt` pinava `fastapi==0.115.0` mas **pydantic não estava pinado** — o deploy de hoje reconstruiu a imagem e trouxe pydantic 2.14.4, incompatível com FastAPI 0.115 (modelos de body reclassificados como query params: `422 missing, loc ["query","req"]`). Correção: `pydantic==2.9.2` pinado + comentário explicativo; verificar `/api/chat` após deploy. Lição: dependência transitiva sem pin + `docker compose up --build` = quebra silenciosa de deploy. (2) **Chave Groq inválida:** o script de geração de quizzes falhou **todos** os tópicos com `401 Invalid API Key` — a chave no env do contentor está revogada/expirada (afeta o chat de produção). Bloqueado até o dono criar chave nova em console.groq.com, atualizar o env do backend na VPS e reiniciar; geração dos 28 quizzes pendente desta chave. | ✅ pin pydantic / 🟡 chave Groq pendente dono |
 
 ---
 
@@ -273,17 +275,19 @@ O roadmap priorizado vive em [[07-Roadmap]]. Qualquer tarefa nova deve ser aí r
 
 ## 10. Próximos Passos (pendentes)
 
-1. 🟠 **Fase 7 — Terminal Lab (VPS, pendente do dono):** deploy de produção
-   feito (imagem sandbox construída na VPS + JWKS no compose). Falta: headers
-   de upgrade WS no NGINX da VPS (snippet em `readme/08-Deploy.md` §9; o
-   utilizador SSH do CI é uid 1001 sem sudo) e renovar o cert TLS de
-   `www.linuxdecamoes.com` (expirado).
-2. ⏳ **Fase 6 — Quizzes (dados):** gerar quizzes para 30 tópicos restantes (rate limit Groq `openai/gpt-oss-20b` — optar por `llama-3.1-8b-instant` ou esperar reset diário de 200k TPD). Script `generate_all_quizzes.py` pronto a executar.
-2. 🟠 **Acessibilidade:** `focus-visible:` ring nos cartões-click; `aria-live` no provisionamento; corrigir cartão Streak (dias `Q` duplicados, `activeDays` hardcoded).
-3. 🟠 **D13 — continuação:** streaks de tarefas, OG image de partilha de resultado e medição da taxa de conclusão (depende de D4: Umami/GSC).
-4. 🟡 **D9 remanescente:** CONTRIBUTING visível + issues abertas + pushed_at
-   fresco — exige push para `master` (bloqueado até verificação do dono).
-5. 🟡 Decidir teto 1920px vs breakpoints 2K/4K explícitos.
+1. 🟠 **Dashboard profissional + aprendizagem guiada por assistente IA:** spec
+   + plano faseados criados 2026-12-10
+   (`docs/superpowers/{specs,plans}/2026-12-10-dashboard-profissional-e-aprendizagem-guiada*`);
+   execução faseada F1–F5 pendente de arranque.
+2. ⏳ **Fase 6 — Quizzes (dados):** cobertura real 86/114 (medida 2026-12-10 na
+   BD de produção); geração dos 28 em falta a correr na VPS; confirmar 114/114
+   (ou lista de falhas) e registar. Fallback: `GROQ_QUIZ_MODEL=llama-3.1-8b-instant`.
+3. 🟠 **D13 — continuação:** absorvida pela Fase 4 do plano novo (streaks, OG
+   image de partilha, medição — depende de D4: Umami/GSC).
+4. 🟠 **Acessibilidade remanescente:** `aria-live` no provisionamento do Lab.
+5. 🟡 **pgvector:** migração FAISS → PostgreSQL (item próprio do roadmap).
+6. 🟡 Decidir teto 1920px vs breakpoints 2K/4K explícitos.
+7. 🟡 **Dono:** reenviar sitemap no GSC (Indexação de páginas → Sitemaps).
 
 ---
 
