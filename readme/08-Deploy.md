@@ -245,10 +245,13 @@ location /api/ {
 > acima fica como referência.
 
 > **Cert (2026-12-10):** a renovação automática usa authenticator webroot
-> (`/var/www/certbot`), mas o vhost não servia `.well-known/acme-challenge/`
-> (404 nos dois domínios) — foi a causa da expiração do cert a 22/10/2026.
-> Aplicar `sudo bash scripts/nginx-acme-webroot.sh` (mesmo padrão de âmbito
-> estrito: só `linuxdecamoes.conf`, backup, `nginx -t`, rollback) e depois
+> (`/var/www/certbot`), mas havia duas falhas: o vhost não servia
+> `.well-known/acme-challenge/` (404) **e não tinha bloco de porta 80** — o
+> desafio HTTP-01 caía no catchall (`server_name _`) com 404 nos dois
+> domínios. Causa da expiração do cert a 22/10/2026. Aplicar
+> `sudo bash scripts/nginx-acme-webroot.sh` (scope estrito: só
+> `linuxdecamoes.conf`; adiciona o location no 443 e um bloco `:80` com
+> redirect para https; backup, `nginx -t`, rollback) e depois
 > `sudo certbot renew --cert-name linuxdecamoes.com` +
 > `sudo systemctl reload nginx`. O timer do certbot passa a renovar sozinho.
 
