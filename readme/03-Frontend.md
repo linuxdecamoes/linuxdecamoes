@@ -34,8 +34,7 @@ Next.js 16.2.10 (App Router, Turbopack), React 19, Tailwind v4, shadcn/ui (`@bas
 | /dashboard/chat | Client | Chat RAG (respostas fundamentadas) | ✅ |
 | /dashboard/quizzes | Protegida | Lista de quizzes disponíveis | ✅ |
 | /dashboard/quizzes/[manual]/[slug] | Client | Quiz interativo SM-2 (repetição espaçada) | 🟡 parcial |
-| /dashboard/lab | Client | Terminal interativo (em desenvolvimento) | ⏳ |
-| /api/mdx-topics | API | Metadados de tópicos MDX | ✅ |
+| /lab | Client | Terminal interativo (sandbox Linux) | ✅ produção |
 
 **Notas:**
 - `/dashboard/quizzes`: 62/92 tópicos com quizzes gerados (30 pendentes por rate limit Groq).
