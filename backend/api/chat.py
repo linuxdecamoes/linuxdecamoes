@@ -1,9 +1,14 @@
 """
 Endpoint de Chat IA com RAG + Groq.
 POST /api/chat — recebe pergunta, pesquisa RAG, gera resposta com LLM.
-"""
-from __future__ import annotations
 
+Sem `from __future__ import annotations`: os endpoints deste router são
+embrulhados pelo slowapi (`@limiter.limit`), cujo wrapper não copia
+`__globals__`; com annotations diferidas o FastAPI tentava resolver os
+modelos Pydantic nos globals do slowapi e rebentava no arranque
+(`PydanticUndefinedAnnotation: name 'SearchRequest' is not defined`).
+Incidente de 2026-12-10 — ver agents.md §8.2.
+"""
 from pydantic import BaseModel
 from fastapi import APIRouter, HTTPException, Request
 
