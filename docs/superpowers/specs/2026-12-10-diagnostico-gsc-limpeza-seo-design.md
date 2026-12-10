@@ -83,6 +83,12 @@ shell (`/=`, `/*`, `/+=`) + `/manuals/030/hello`, `/manuals/010/hello.sh` +
   e quebra a exibição dos exemplos de código. Correção completa: **desligar
   «Email Address Obfuscation» no zone linuxdecamoes.com** (dashboard Cloudflare
   → Scrape Protection) — operação do dono; afeta só este zone.
+  **Executado e verificado em produção (2026-12-10):** `/privacidade`,
+  `/manuals/030/referencias-e-recursos-incorporados-do-html`,
+  `/manuals/010/habilidades-ict-e-trabalhando-no-linux` e
+  `/manuals/030/031-3-nocoes-basicas-de-http` servem os emails como texto
+  literal, sem nenhum anchor `__cf_email__`/`/cdn-cgi/…` no HTML — a URL 404
+  deixa de ser descoberta e sai do relatório do GSC sozinha.
 - **97 «bloqueado pelo robots»:** ruído conhecido — 121 URLs desallowed encontradas a
   crawlar o site público (114 = variantes `/dashboard/chat?q=…` do link
   «Perguntar à IA» por tópico + 7 páginas da app). Inofensivo; decisão do dono
