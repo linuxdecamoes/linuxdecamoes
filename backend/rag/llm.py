@@ -4,8 +4,15 @@ Utiliza o modelo openai/gpt-oss-20b para gerar respostas e quizzes com contexto 
 """
 from __future__ import annotations
 
+import os
+
 from groq import Groq
 from core.config import settings
+
+# Modelo usado na geração de quizzes. Configurável por env para poder escapar
+# dos rate limits de Groq sem tocar no código (roadmap: fallback
+# `llama-3.1-8b-instant`, quota independente do chat).
+QUIZ_MODEL = os.getenv("GROQ_QUIZ_MODEL", "openai/gpt-oss-20b")
 
 SYSTEM_PROMPT = """\
 Tu és um assistente especializado nos manuais LPI (Linux Professional Institute).
@@ -97,7 +104,7 @@ def generate_quizzes(chunks: list[dict], n: int = 5) -> list[dict]:
 
     client = Groq(api_key=settings.GROQ_API_KEY)
     response = client.chat.completions.create(
-        model="openai/gpt-oss-20b",
+        model=QUIZ_MODEL,
         messages=[
             {"role": "system", "content": QUIZ_GENERATION_SYSTEM},
             {
